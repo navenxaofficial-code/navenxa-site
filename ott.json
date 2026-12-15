@@ -2,6 +2,23 @@
  "updated": "16 Dec 2026",
  "items": [
   {
+   "title": "Rayavalasa",
+   "providers": [
+    "VI movies and tv",
+    "Zee5"
+   ],
+   "label": "థియేటర్ రిలీజ్: 11 Dec 2026",
+   "poster": "https://image.tmdb.org/t/p/w92/pj2zb8GeIhX73O2r0Yl7bawenW0.jpg"
+  },
+  {
+   "title": "Itllu Arjuna",
+   "providers": [
+    "JioHotstar"
+   ],
+   "label": "OTT లో: 11 Dec 2026",
+   "poster": "https://image.tmdb.org/t/p/w92/305TOBJYCjuZriRu9FrbRHOprPX.jpg"
+  },
+  {
    "title": "Summer Holidays",
    "providers": [
     "Sony Liv"
@@ -10,45 +27,44 @@
    "poster": "https://image.tmdb.org/t/p/w92/cud7NYBCaB5nmljeBGGPnrjYlMj.jpg"
   },
   {
+   "title": "Bhogi",
+   "providers": [
+    "Amazon Prime Video"
+   ],
+   "label": "OTT లో: 10 Dec 2026",
+   "poster": "https://image.tmdb.org/t/p/w92/uxHWjikvXrrIKwovfOBE3W3dPFY.jpg"
+  },
+  {
+   "title": "DNK",
+   "providers": [
+    "Netflix"
+   ],
+   "label": "OTT లో: 10 Dec 2026",
+   "poster": "https://image.tmdb.org/t/p/w92/3KrtkdQJa8QHnydwBOaaQ9oW3Lk.jpg"
+  },
+  {
+   "title": "Srimathi",
+   "providers": [
+    "Zee5"
+   ],
+   "label": "OTT లో: 4 Dec 2026",
+   "poster": "https://image.tmdb.org/t/p/w92/9InqxdLj1dPNosFTzBTnLnfeB49.jpg"
+  },
+  {
+   "title": "Aadarsha Kutumbam House No 47",
+   "providers": [
+    "Netflix"
+   ],
+   "label": "OTT లో: 27 Nov 2026",
+   "poster": "https://image.tmdb.org/t/p/w92/uOo2T5pZmW4APO6o95yLycvTonU.jpg"
+  },
+  {
    "title": "Garividi Lakshmi",
    "providers": [
     "Amazon Prime Video"
    ],
    "label": "OTT లో: 25 Nov 2026",
    "poster": "https://image.tmdb.org/t/p/w92/qhZ01fVnKZ39zSboOgHWZ648wxa.jpg"
-  },
-  {
-   "title": "#Cult",
-   "providers": [
-    "Amazon Prime Video"
-   ],
-   "label": "OTT లో: 18 Nov 2026",
-   "poster": "https://image.tmdb.org/t/p/w92/zSRlij0VRLLpK12iKK4bUFdA2R2.jpg"
-  },
-  {
-   "title": "Maya Lady",
-   "providers": [
-    "Amazon Prime Video"
-   ],
-   "label": "థియేటర్ రిలీజ్: 13 Nov 2026",
-   "poster": "https://image.tmdb.org/t/p/w92/7AYYwhj2YnlXJ3sX3sN8xTcOQe7.jpg"
-  },
-  {
-   "title": "Ranabaali",
-   "providers": [
-    "Netflix"
-   ],
-   "label": "OTT లో: 13 Nov 2026",
-   "poster": "https://image.tmdb.org/t/p/w92/cXaCyYYbafVyMrs8rwKmxezBYPJ.jpg"
-  },
-  {
-   "title": "Baa Baa Black Sheep",
-   "providers": [
-    "Amazon Prime Video",
-    "Sun Nxt"
-   ],
-   "label": "OTT లో: 6 Nov 2026",
-   "poster": "https://image.tmdb.org/t/p/w92/cnQYZLchDlwMqOGsjflyvuidXMm.jpg"
   }
  ]
 }
