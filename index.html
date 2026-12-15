@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NAVENXA | తెలుగులో Educational వీడియోలు</title>
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDgwIDEwODAiPjxyZWN0IHdpZHRoPSIxMDgwIiBoZWlnaHQ9IjEwODAiIGZpbGw9IiMwMDAiLz48cGF0aCBkPSJNMzMwIDc2MCBMMzMwIDMyMCBMNzUwIDc2MCBMNzUwIDMyMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9Ijg2IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48Y2lyY2xlIGN4PSI3NTAiIGN5PSIyNTAiIHI9IjU4IiBmaWxsPSIjRkY4QzAwIi8+PC9zdmc+">
+  <link rel="canonical" href="https://navenxa.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NAVENXA">
+  <meta property="og:title" content="NAVENXA | తెలుగులో Educational వీడియోలు">
+  <meta property="og:description" content="హెల్త్, డబ్బు, టెక్, సైన్స్, రోజువారీ విషయాలు. మనం నమ్మే మాటల్లో ఏది నిజమో సింపుల్ తెలుగులో, సోర్స్‌తో చెప్పే వీడియోలు.">
+  <meta property="og:url" content="https://navenxa.com/">
+  <meta property="og:image" content="https://navenxa.com/navenxa-banner.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="NAVENXA | తెలుగులో Educational వీడియోలు">
+  <meta name="twitter:image" content="https://navenxa.com/navenxa-banner.png">
+  <meta name="description" content="హెల్త్, డబ్బు, టెక్, సైన్స్, రోజువారీ విషయాలు. మనం నమ్మే మాటల్లో ఏది నిజమో సింపుల్ తెలుగులో, సోర్స్‌తో చెప్పే వీడియోలు.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;500;600&family=Noto+Sans+Telugu:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #050505;
+      --glass: rgba(255,255,255,0.06);
+      --glass-strong: rgba(255,255,255,0.10);
+      --edge: rgba(255,255,255,0.14);
+      --text: #ffffff;
+      --muted: rgba(255,255,255,0.68);
+      --accent: #C3E03A;   /* lime, the bright version of the olive accent for dark backgrounds */
+      --accent-2: #8FB020;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Inter", "Noto Sans Telugu", Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    /* Glowing background blobs behind the glass */
+    body::before, body::after {
+      content: "";
+      position: fixed;
+      z-index: -1;
+      width: 60vw; height: 60vw;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.35;
+      pointer-events: none;
+    }
+    body::before { background: var(--accent-2); top: -20vw; left: -15vw; }
+    body::after  { background: #3b4a10; bottom: -25vw; right: -15vw; }
+
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+    /* Glass panel */
+    .glass {
+      background: linear-gradient(145deg, var(--glass-strong), var(--glass));
+      border: 1px solid var(--edge);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      border-radius: 22px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.08);
+    }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(5,5,5,0.55);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--edge);
+    }
+    header .wrap { display: flex; align-items: center; justify-content: space-between; padding-top: 14px; padding-bottom: 14px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-family: "Oswald", "Noto Sans Telugu", Arial, sans-serif; font-weight: 700; letter-spacing: 0.12em; font-size: 20px; }
+    .brand svg { width: 60px; height: 60px; }
+    .brand-stack { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .brand-stack .name { font-family: "Oswald", "Noto Sans Telugu", Arial, sans-serif; font-weight: 700; font-size: 18px; letter-spacing: 0.22em; }
+    nav a { margin-left: 26px; font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+    nav a:hover { color: var(--text); }
+
+    /* Hero */
+    .hero { padding: 120px 0 90px; }
+    .eyebrow { display: inline-block; color: var(--accent); font-size: 13px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; margin-bottom: 26px; }
+    h1 {
+      font-family: "Oswald", "Noto Sans Telugu", Arial, sans-serif;
+      font-weight: 700;
+      font-size: clamp(56px, 11vw, 132px);
+      line-height: 0.95;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+    }
+    h1 .dim { color: rgba(255,255,255,0.38); display: block; }
+    h1 .lime { color: var(--accent); display: block; text-shadow: 0 0 40px rgba(195,224,58,0.35); }
+    .lead { font-size: clamp(17px, 2vw, 21px); color: var(--muted); max-width: 620px; margin-top: 30px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 12px;
+      margin-top: 40px; padding: 16px 28px; border-radius: 999px;
+      background: var(--accent); color: #000; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; font-size: 14px;
+      box-shadow: 0 10px 40px rgba(195,224,58,0.25);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 14px 50px rgba(195,224,58,0.35); }
+    .btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--edge); box-shadow: none; margin-left: 12px; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px; align-items: center; }
+    .btn-row .btn { margin-top: 0; }
+    .btn-row .btn.ghost { margin-left: 0; }
+
+    /* Featured card in hero */
+    .featured { margin-top: 70px; padding: 34px; display: flex; flex-direction: column; gap: 14px; max-width: 620px; }
+    .tag { display: inline-block; align-self: flex-start; font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); border: 1px solid rgba(195,224,58,0.5); padding: 6px 12px; border-radius: 999px; }
+    .featured h3 { font-family: "Oswald", "Noto Sans Telugu", Arial, sans-serif; font-size: 30px; font-weight: 500; }
+    .meta { color: var(--muted); font-size: 14px; }
+
+    /* Sections */
+    section { padding: 100px 0; }
+    .section-head { display: flex; align-items: baseline; gap: 18px; margin-bottom: 44px; }
+    .section-num { font-family: "Oswald", "Noto Sans Telugu", Arial, sans-serif; font-size: 64px; font-weight: 700; color: var(--accent); line-height: 1; }
+    .section-label { font-size: 13px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); }
+    h2 { font-family: "Oswald", "Noto Sans Telugu", Arial, sans-serif; font-size: clamp(40px, 6vw, 72px); font-weight: 700; text-transform: uppercase; line-height: 1; margin-bottom: 18px; }
+
+    /* Value cards */
+    .values { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; }
+    .value { padding: 34px; }
+    .value .num { font-family: "Oswald", "Noto Sans Telugu", Arial, sans-serif; font-size: 48px; color: var(--accent); line-height: 1; }
+    .value h3 { font-family: "Oswald", "Noto Sans Telugu", Arial, sans-serif; font-size: 22px; text-transform: uppercase; margin: 14px 0 10px; font-weight: 500; }
+    .value p { color: var(--muted); font-size: 16px; }
+
+    /* Guides */
+    .guides { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; }
+    .guide { overflow: hidden; display: flex; flex-direction: column; transition: transform .25s ease; }
+    .guide:hover { transform: translateY(-6px); }
+    .guide .thumb { height: 200px; background: linear-gradient(135deg, #1b2a08, #3a5a10 50%, #0a0a0a); position: relative; }
+    .guide .thumb::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 30% 20%, rgba(195,224,58,0.35), transparent 60%); }
+    .guide .body { padding: 26px 28px 30px; display: flex; flex-direction: column; gap: 12px; }
+    .guide h3 { font-family: "Oswald", "Noto Sans Telugu", Arial, sans-serif; font-size: 26px; font-weight: 500; line-height: 1.15; }
+    .guide .go { color: var(--accent); font-size: 14px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; margin-top: 6px; }
+
+    /* Video */
+    .video { padding: 14px; }
+    .video-frame {
+      position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden;
+      background: radial-gradient(circle at center, rgba(195,224,58,0.18), #050505 70%);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .play { width: 84px; height: 84px; border-radius: 50%; background: var(--accent); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 60px rgba(195,224,58,0.45); }
+    .play::after { content: ""; border-style: solid; border-width: 15px 0 15px 26px; border-color: transparent transparent transparent #000; margin-left: 6px; }
+    .video-frame span { position: absolute; bottom: 20px; left: 24px; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+
+    /* Newsletter */
+    .news { padding: 56px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+    .news > div { min-width: 0; }
+    .news p { color: var(--muted); font-size: 18px; }
+    form { display: flex; gap: 12px; }
+    input[type=email] {
+      flex: 1; min-width: 0; padding: 18px 20px; border-radius: 999px;
+      border: 1px solid var(--edge); background: rgba(0,0,0,0.5); color: var(--text); font-size: 16px; font-family: inherit; outline: none;
+    }
+    input[type=email]:focus { border-color: var(--accent); }
+    button {
+      padding: 18px 28px; border: none; border-radius: 999px; background: var(--accent); color: #000;
+      font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; font-size: 14px; cursor: pointer; font-family: inherit;
+    }
+    .note { font-size: 13px; color: var(--muted); margin-top: 12px; }
+
+    /* Illustrations */
+    .figure { max-width: 1100px; margin: 0 auto; padding: 28px; }
+    @media (max-width: 760px) { .figure { padding: 18px; margin: 0 16px; } .figure-caption { font-size: 14px; } }
+    .figure svg { display: block; width: 100%; height: auto; }
+    .figure-caption { text-align: center; color: var(--muted); font-size: 15px; margin-top: 16px; letter-spacing: 0.04em; }
+    /* Guide dialog */
+    dialog.guide-dialog {
+      width: min(760px, 92vw); max-height: 88vh; padding: 0; border: 1px solid var(--edge); border-radius: 22px;
+      background: rgba(12,12,12,0.85); color: var(--text);
+      backdrop-filter: blur(22px) saturate(140%); -webkit-backdrop-filter: blur(22px) saturate(140%);
+      box-shadow: 0 30px 90px rgba(0,0,0,0.7);
+    }
+    dialog.guide-dialog::backdrop { background: rgba(0,0,0,0.6); backdrop-filter: blur(4px); }
+    .guide-inner { padding: 44px 44px 40px; overflow-y: auto; max-height: 88vh; }
+    .guide-inner h2 { font-size: clamp(34px, 5vw, 52px); margin: 14px 0 16px; }
+    .guide-inner p { color: var(--muted); margin-bottom: 14px; font-size: 17px; }
+    .guide-inner ol { margin: 18px 0 8px 0; padding: 0; list-style: none; counter-reset: pt; }
+    .guide-inner li { counter-increment: pt; display: grid; grid-template-columns: 54px 1fr; gap: 14px; padding: 18px 0; border-top: 1px solid var(--line, var(--edge)); }
+    .guide-inner li::before { content: counter(pt, decimal-leading-zero); font-family: "Oswald", "Noto Sans Telugu", Arial, sans-serif; font-size: 30px; color: var(--accent); line-height: 1.1; }
+    .guide-inner li strong { display: block; font-family: "Oswald", "Noto Sans Telugu", Arial, sans-serif; font-weight: 500; font-size: 22px; text-transform: uppercase; margin-bottom: 4px; }
+    .guide-inner li span { color: var(--muted); font-size: 16px; }
+    .guide-cta { margin-top: 30px; padding: 26px; border: 1px solid var(--edge); border-radius: 18px; background: rgba(255,255,255,0.04); }
+    .guide-cta h3 { font-family: "Oswald", "Noto Sans Telugu", Arial, sans-serif; font-size: 26px; text-transform: uppercase; font-weight: 500; margin-bottom: 8px; }
+    .guide-cta p { margin-bottom: 18px; }
+    .guide-close { position: absolute; top: 16px; right: 18px; background: transparent; border: 1px solid var(--edge); color: var(--text); width: 40px; height: 40px; border-radius: 50%; font-size: 20px; cursor: pointer; padding: 0; }
+    .guide-wrap { position: relative; }
+
+    /* Latest videos (auto-updated) */
+    .video-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; margin-bottom: 36px; }
+    .vcard { overflow: hidden; display: flex; flex-direction: column; transition: transform .25s ease; }
+    .vcard:hover { transform: translateY(-6px); }
+    .vcard img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; background: #111; }
+    .vcard .body { padding: 20px 22px 24px; display: flex; flex-direction: column; gap: 8px; }
+    .vcard h3 { font-family: "Oswald", "Noto Sans Telugu", Arial, sans-serif; font-size: 22px; font-weight: 500; line-height: 1.2; }
+    .vcard .meta { font-size: 13px; }
+    .vcard .go { color: var(--accent); font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; margin-top: 4px; }
+
+    .vrow-title { font-family: "Oswald", "Noto Sans Telugu", Arial, sans-serif; font-size: 20px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin: 6px 0 16px; }
+    .video-grid.shorts { grid-template-columns: repeat(auto-fill, minmax(180px, 220px)); }
+    .video-grid.shorts .vcard img { aspect-ratio: 9 / 16; }
+    .video-grid.shorts .vcard h3 { font-size: 17px; }
+
+    /* About section */
+    .about-panel { padding: 56px; display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; align-items: start; }
+    .about-panel h2 { margin-bottom: 22px; }
+    .about-panel p { color: var(--muted); font-size: 18px; margin-bottom: 16px; }
+    .about-panel .lead-strong { color: var(--text); font-size: 20px; font-weight: 500; }
+    .about-facts { display: grid; gap: 14px; }
+    .about-fact { padding: 22px 24px; border: 1px solid var(--edge); border-radius: 16px; background: rgba(255,255,255,0.03); }
+    .about-fact .num { font-family: "Oswald", "Noto Sans Telugu", Arial, sans-serif; font-size: 13px; letter-spacing: 0.18em; color: var(--accent); text-transform: uppercase; }
+    .about-fact h3 { font-family: "Oswald", "Noto Sans Telugu", Arial, sans-serif; font-size: 22px; font-weight: 500; text-transform: uppercase; margin: 6px 0 4px; }
+    .about-fact p { font-size: 15px; margin: 0; }
+    @media (max-width: 760px) { .about-panel { grid-template-columns: 1fr; padding: 36px; } }
+
+    /* Translator tile */
+    header .wrap { gap: 16px; flex-wrap: wrap; }
+    .lang-tile { display: flex; align-items: center; gap: 10px; padding: 6px 14px; border-radius: 14px; margin-left: auto; }
+    .lang-label { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+    #google_translate_element { min-width: 150px; }
+    .goog-te-gadget { font-family: Inter, Arial, sans-serif !important; font-size: 13px !important; color: var(--muted) !important; }
+    .goog-te-gadget-simple { background: rgba(0,0,0,0.5) !important; border: 1px solid var(--edge) !important; border-radius: 10px !important; padding: 6px 10px !important; }
+    .goog-te-gadget-simple .goog-te-menu-value span { color: var(--text) !important; }
+    .goog-te-gadget-simple .goog-te-menu-value span:last-child { display: none !important; }
+    .goog-te-gadget-icon { display: none !important; }
+    .goog-logo-link, .goog-te-gadget span { display: none !important; }
+    .goog-te-banner-frame.skiptranslate, iframe.goog-te-banner-frame { display: none !important; }
+    body { top: 0 !important; position: static !important; }
+    .goog-te-menu-frame, .goog-te-menu-frame * { font-family: Inter, Arial, sans-serif !important; }
+
+    /* Footer */
+    footer { border-top: 1px solid var(--edge); padding: 56px 0 40px; margin-top: 40px; }
+    footer .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 28px; align-items: flex-start; }
+    footer .links a { margin-right: 26px; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+    footer .links a:hover { color: var(--text); }
+    footer .copy { margin-top: 36px; font-size: 13px; color: rgba(255,255,255,0.45); }
+
+    @media (max-width: 760px) {
+      nav { display: none; }
+      .news { grid-template-columns: 1fr; padding: 36px; }
+      form { flex-direction: column; }
+      .btn.ghost { margin-left: 0; margin-top: 12px; }
+      .hero { padding-top: 80px; }
+    }
+  
+    /* ---- Dialog centering (the global margin reset was pushing it to the left) ---- */
+    dialog.guide-dialog { margin: auto; inset: 0; height: fit-content; }
+
+    /* ---- Tablet ---- */
+    @media (min-width: 761px) and (max-width: 1024px) {
+      .wrap { padding: 0 32px; }
+      .hero { padding: 96px 0 72px; }
+      .values, .guides { grid-template-columns: repeat(2, 1fr); }
+      .guide-inner { padding: 36px 32px; }
+      nav a { margin-left: 18px; }
+      .news { grid-template-columns: 1fr; gap: 28px; }
+      .news > div { min-width: 0; }
+      form { flex-wrap: wrap; }
+      form input[type=email] { min-width: 220px; }
+    }
+
+    /* ---- Mobile ---- */
+    @media (max-width: 760px) {
+      header .wrap { padding-top: 12px; padding-bottom: 12px; row-gap: 12px; }
+      .brand svg { width: 48px; height: 48px; }
+      .brand-stack .name { font-size: 15px; }
+      .lang-tile { margin-left: 0; width: 100%; justify-content: space-between; }
+      nav { display: flex; flex-wrap: wrap; justify-content: center; width: 100%; gap: 6px 16px; }
+      nav a { margin-left: 0; font-size: 12px; letter-spacing: 0.1em; }
+      .hero { padding: 56px 0 56px; }
+      .eyebrow { font-size: 12px; margin-bottom: 18px; }
+      .lead { font-size: 16px; }
+      .btn { padding: 14px 22px; font-size: 13px; }
+      .btn.ghost { margin-left: 0; }
+      .btn-row { flex-direction: column; align-items: stretch; }
+      .btn-row .btn { text-align: center; justify-content: center; }
+      .featured { padding: 24px; margin-top: 44px; }
+      .featured h3 { font-size: 24px; }
+      section { padding: 64px 0; }
+      .section-num { font-size: 48px; }
+      .values, .guides { grid-template-columns: 1fr; }
+      .value { padding: 26px; }
+      .guide .thumb { height: 170px; }
+      .video-frame span { font-size: 11px; left: 16px; }
+      .news { padding: 28px; gap: 24px; }
+      form { flex-direction: column; }
+      input[type=email], button { width: 100%; }
+      footer .row { flex-direction: column; align-items: flex-start; }
+      footer .links a { margin-right: 18px; margin-bottom: 10px; display: inline-block; }
+      dialog.guide-dialog { width: 94vw; max-height: 92vh; border-radius: 18px; }
+      .guide-inner { padding: 30px 20px 26px; max-height: 92vh; }
+      .guide-inner h2 { font-size: 30px; }
+      .guide-inner p { font-size: 16px; }
+      .guide-inner li { grid-template-columns: 40px 1fr; gap: 10px; padding: 14px 0; }
+      .guide-inner li::before { font-size: 22px; }
+      .guide-inner li strong { font-size: 19px; }
+      .guide-cta { padding: 20px; }
+      .figure { padding: 14px; margin: 0 14px; }
+    }
+
+    /* Small phones */
+    @media (max-width: 380px) {
+      .wrap { padding: 0 16px; }
+      h1 { font-size: 46px; }
+      .brand { font-size: 17px; }
+    }
+
+    /* ---- 2026-12 redesign: Telugu educational ---- */
+    h1, h2 { text-transform: none; }
+    h1 { font-size: clamp(52px, 9vw, 112px); line-height: 1.12; }
+    h2 { font-size: clamp(34px, 5vw, 56px); line-height: 1.2; }
+    .btn, button { text-transform: none; letter-spacing: 0.02em; font-size: 15px; }
+    nav a, footer .links a { text-transform: none; letter-spacing: 0.04em; font-size: 15px; }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 56px; align-items: center; }
+    .hero .btn-row { margin-top: 36px; }
+
+    .fwd { margin: 0; max-width: 440px; justify-self: end; width: 100%; }
+    .fwd-bubble { background: #1f2c22; border-radius: 4px 18px 18px 18px; padding: 16px 18px 18px; box-shadow: 0 18px 50px rgba(0,0,0,0.5); position: relative; }
+    .fwd-label { display: flex; align-items: center; gap: 6px; font-size: 12px; font-style: italic; color: rgba(255,255,255,0.55); margin-bottom: 8px; }
+    .fwd-label svg { width: 14px; height: 14px; }
+    .fwd-claim { font-size: 19px; line-height: 1.55; }
+    .fwd-verdict { margin: -6px 0 0 28px; padding: 22px 20px 18px; border: 1px solid var(--edge); border-radius: 18px; background: rgba(12,12,12,0.9); position: relative; }
+    .stamp { position: absolute; top: -18px; right: 18px; transform: rotate(-6deg); font-family: "Noto Sans Telugu", Arial, sans-serif; font-weight: 700; font-size: 20px; color: #ff5a4f; border: 3px solid #ff5a4f; border-radius: 8px; padding: 2px 12px; background: #050505; }
+    .fwd-verdict p { color: var(--muted); font-size: 16px; }
+    .fwd-actions { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 16px 0 0 28px; }
+    .fwd-link { white-space: nowrap; color: var(--accent); font-weight: 600; font-size: 15px; }
+    .fwd-link:hover { text-decoration: underline; }
+    .fwd-next { padding: 10px 18px; background: transparent; color: var(--text); border: 1px solid var(--edge); font-weight: 600; }
+    .fwd-next:hover { border-color: var(--accent); }
+    .fwd.flip .stamp { animation: stampIn .45s cubic-bezier(.2,1.6,.4,1) both; }
+    @keyframes stampIn { from { opacity: 0; transform: rotate(-6deg) scale(1.8); } to { opacity: 1; transform: rotate(-6deg) scale(1); } }
+    @media (prefers-reduced-motion: reduce) { .fwd.flip .stamp { animation: none; } .vcard, .btn { transition: none; } }
+
+    .topics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; margin-top: 28px; }
+    .topic { border-top: 2px solid var(--accent); padding-top: 18px; }
+    .topic h3 { font-size: 22px; font-weight: 700; margin-bottom: 8px; }
+    .topic p { color: var(--muted); font-size: 16px; }
+
+    .steps { list-style: none; counter-reset: st; display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; margin-top: 28px; }
+    .steps li { counter-increment: st; display: flex; flex-direction: column; gap: 6px; }
+    .steps li::before { content: counter(st); font-family: "Oswald", Arial, sans-serif; font-size: 44px; font-weight: 700; color: var(--accent); line-height: 1; }
+    .steps strong { font-size: 20px; }
+    .steps span { color: var(--muted); font-size: 16px; }
+
+    .send { padding: 48px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; align-items: center; }
+    .send p { color: var(--muted); font-size: 17px; max-width: 520px; }
+    .send .btn-row { margin-top: 0; justify-content: flex-end; }
+    .disclaimer { margin-top: 28px; font-size: 14px; color: var(--muted); max-width: 640px; }
+    #videos h2 { margin-bottom: 10px; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+    @media (max-width: 760px) { .fwd-next { width: auto; } }
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 48px; }
+      .fwd { justify-self: start; }
+      .topics, .steps { grid-template-columns: 1fr; gap: 28px; }
+      .send { grid-template-columns: 1fr; padding: 30px; }
+      .send .btn-row { justify-content: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="wrap">
+      <a class="brand brand-stack" href="#top" aria-label="Navenxa home">
+        <svg viewBox="0 0 1080 1080" aria-hidden="true">
+          <path d="M330 760 L330 320 L750 760 L750 320" fill="none" stroke="#FFFFFF" stroke-width="86" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="750" cy="250" r="58" fill="#FF8C00"/>
+        </svg>
+        <span class="name">NAVENXA</span>
+      </a>
+      <div class="lang-tile glass" aria-label="Translate this page">
+        <span class="lang-label">Language</span>
+        <div id="google_translate_element"></div>
+      </div>
+      <nav>
+        <a href="#videos">వీడియోలు</a>
+        <a href="#how">ఎలా చెక్ చేస్తాం</a>
+        <a href="#" onclick="openDlg('dlg-about'); return false;">మా గురించి</a>
+        <a href="https://www.youtube.com/@navenxa?sub_confirmation=1" target="_blank" rel="noopener">Subscribe</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <div class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <h1>
+            <span class="dim">సింపుల్‌గా.</span>
+            <span class="dim">సోర్స్‌తో.</span>
+            <span class="lime">తెలుగులో.</span>
+          </h1>
+          <p class="lead">హెల్త్, డబ్బు, టెక్, సైన్స్, రోజువారీ విషయాలు. మనం నమ్మే మాటల్లో ఏది నిజమో సింపుల్ తెలుగులో, సోర్స్‌తో చెప్పే వీడియోలు.</p>
+          <div class="btn-row">
+            <a class="btn" href="#videos">వీడియోలు చూడండి</a>
+            <a class="btn ghost" href="https://www.youtube.com/@navenxa?sub_confirmation=1" target="_blank" rel="noopener">YouTube లో Subscribe</a>
+          </div>
+        </div>
+
+        <figure class="fwd" aria-live="polite">
+          <div class="fwd-bubble">
+            <div class="fwd-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5l7 7-7 7v-4.1c-5 0-8.5 1.6-11 5.1 1-5 4-10 11-11V5z" fill="currentColor"/></svg>Forwarded many times</div>
+            <p class="fwd-claim" id="fwdClaim"></p>
+          </div>
+          <div class="fwd-verdict">
+            <span class="stamp" id="fwdStamp"></span>
+            <p id="fwdFact"></p>
+          </div>
+          <div class="fwd-actions">
+            <a class="fwd-link" id="fwdLink" href="https://www.youtube.com/@navenxa" target="_blank" rel="noopener">వీడియో చూడండి</a>
+            <button type="button" class="fwd-next" id="fwdNext">ఇంకో నమ్మకం</button>
+          </div>
+        </figure>
+      </div>
+    </div>
+
+    <!-- Latest video -->
+    <section id="videos">
+      <div class="wrap">
+        <h2>తాజా వీడియోలు</h2>
+        <p class="meta" style="font-size:18px; margin-bottom:34px;">ప్రతి వారం కొత్త వీడియోలు. ఒక్కో నమ్మకం వెనక అసలు నిజం.</p>
+        <div id="latest-videos" aria-live="polite">
+          <p class="meta">వీడియోలు లోడ్ అవుతున్నాయి...</p>
+        </div>
+        <div class="btn-row"><a class="btn" href="https://www.youtube.com/@navenxa/videos" target="_blank" rel="noopener">అన్ని వీడియోలు YouTube లో</a></div>
+      </div>
+    </section>
+
+    <section id="topics">
+      <div class="wrap">
+        <h2>ఏ విషయాలు?</h2>
+        <div class="topics">
+          <div class="topic">
+            <h3>హెల్త్ నమ్మకాలు</h3>
+            <p>ఇంట్లో పెద్దలు చెప్పే మాటలు, డాక్టర్లు నిజంగా ఏమంటారు. బి12, విటమిన్ డి, కంటి పవర్, రోజుకు 10,000 అడుగులు.</p>
+          </div>
+          <div class="topic">
+            <h3>డబ్బు కథలు</h3>
+            <p>తులసి, డాలీ కథలతో డబ్బు లెక్కలు. అద్దె vs EMI, రోజుకు 1% అలవాటు, పొదుపు.</p>
+          </div>
+          <div class="topic">
+            <h3>వైరల్ మెసేజ్‌లు</h3>
+            <p>వాట్సాప్‌లో తిరిగే వార్తలు, ఫోటోలు, AI వీడియోలు. ఏది ఫేక్, ఏది నిజం.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="how">
+      <div class="wrap">
+        <h2>ఎలా చెక్ చేస్తాం?</h2>
+        <ol class="steps">
+          <li><strong>నమ్మకం తీసుకుంటాం</strong><span>మనం రోజూ వినే మాట, లేదా వాట్సాప్‌లో వచ్చిన మెసేజ్.</span></li>
+          <li><strong>సోర్స్‌లు చూస్తాం</strong><span>సైంటిఫిక్ స్టడీలు, ప్రభుత్వ డేటా, PIB Fact Check, నిపుణుల మాట.</span></li>
+          <li><strong>సింపుల్‌గా చెప్తాం</strong><span>ఒక నిమిషం Short లో, లేదా పూర్తి వీడియోలో. సోర్స్ లింక్స్ డిస్క్రిప్షన్‌లో ఉంటాయి.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="send">
+      <div class="wrap">
+        <div class="glass send">
+          <div>
+            <h2>మీకు వచ్చిన మెసేజ్ నిజమా?</h2>
+            <p>అనుమానం ఉన్న మెసేజ్ ఏదైనా ఉంటే Instagram లో DM చేయండి, లేదా వీడియో కింద కామెంట్ చేయండి. తర్వాతి వీడియో దాని మీదే కావచ్చు.</p>
+          </div>
+          <div class="btn-row">
+            <a class="btn" href="https://www.instagram.com/navenxaofficial/" target="_blank" rel="noopener">Instagram లో DM చేయండి</a>
+            <a class="btn ghost" href="https://www.youtube.com/@navenxa?sub_confirmation=1" target="_blank" rel="noopener">YouTube లో Subscribe</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="row">
+        <div class="brand">
+          <svg viewBox="0 0 1080 1080" aria-hidden="true">
+            <path d="M330 760 L330 320 L750 760 L750 320" fill="none" stroke="#FFFFFF" stroke-width="86" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="750" cy="250" r="58" fill="#FF8C00"/>
+          </svg>
+          NAVENXA
+        </div>
+        <div class="links">
+          <a href="https://www.youtube.com/@navenxa" target="_blank" rel="noopener">YouTube</a>
+          <a href="https://www.instagram.com/navenxaofficial/" target="_blank" rel="noopener">Instagram</a>
+          <a href="#videos">వీడియోలు</a>
+          <a href="#how">ఎలా చెక్ చేస్తాం</a>
+          <a href="#" onclick="openDlg('dlg-about'); return false;">మా గురించి</a>
+        </div>
+      </div>
+      <p class="disclaimer">ఈ వీడియోలు అవగాహన కోసం మాత్రమే. హెల్త్ విషయాల్లో డాక్టర్‌ని, డబ్బు విషయాల్లో నిపుణుడిని సంప్రదించండి.</p>
+      <div class="copy">© 2026 Navenxa. <a href="mailto:collab@navenxa.com">collab@navenxa.com</a></div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var CHANNEL_ID = "UCTNHMGxOIB8P5uA3OqU7CjQ";
+      var FEED = "https://www.youtube.com/feeds/videos.xml?channel_id=" + CHANNEL_ID;
+      var API = "https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent(FEED);
+      var KEY = "navenxa-latest-videos-v2";
+      var TTL = 3 * 60 * 60 * 1000;
+      var box = document.getElementById("latest-videos");
+
+      function esc(t) { var d = document.createElement("div"); d.textContent = t; return d.innerHTML; }
+      function decode(t) { var x = document.createElement("textarea"); x.innerHTML = t || ""; return x.value; }
+      function vid(link) { var m = link.match(/(?:v=|shorts\/)([\w-]{6,})/); return m ? m[1] : ""; }
+      function isShort(v) { return /\/shorts\//.test(v.link) || /#shorts/i.test(v.title); }
+
+      function card(v) {
+        var title = decode(v.title).replace(/\s*#shorts\b/ig, "").trim();
+        var date = new Date(v.pubDate.replace(" ", "T") + "Z").toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+        var thumb = v.thumbnail || ("https://i.ytimg.com/vi/" + vid(v.link) + "/hqdefault.jpg");
+        return '<a class="vcard glass" href="' + esc(v.link) + '" target="_blank" rel="noopener">' +
+                 '<img src="' + esc(thumb) + '" alt="' + esc(title) + '" loading="lazy">' +
+                 '<div class="body"><h3>' + esc(title) + '</h3>' +
+                 '<div class="meta">' + esc(date) + '</div>' +
+                 '<span class="go">Watch now →</span></div></a>';
+      }
+
+      function render(items) {
+        if (!items || !items.length) { fallback(); return; }
+        var longs = items.filter(function (v) { return !isShort(v); }).slice(0, 3);
+        var shorts = items.filter(isShort).slice(0, 3);
+        var html = "";
+        if (longs.length) html += '<div class="vrow-title">పూర్తి వీడియోలు</div><div class="video-grid">' + longs.map(card).join("") + '</div>';
+        if (shorts.length) html += '<div class="vrow-title">Shorts</div><div class="video-grid shorts">' + shorts.map(card).join("") + '</div>';
+        box.innerHTML = html;
+      }
+
+      function fallback() {
+        box.innerHTML = '<div class="glass" style="padding:34px;"><p class="meta">వీడియోలు లోడ్ కాలేదు. <a class="go" href="https://www.youtube.com/channel/UCTNHMGxOIB8P5uA3OqU7CjQ" target="_blank" rel="noopener" style="color:var(--accent);">YouTube లో చూడండి →</a></p></div>';
+      }
+
+      try {
+        var cached = JSON.parse(localStorage.getItem(KEY) || "null");
+        if (cached && (Date.now() - cached.time) < TTL) { render(cached.items); return; }
+      } catch (e) {}
+
+      fetch(API).then(function (r) { return r.json(); }).then(function (data) {
+        if (data && data.status === "ok" && data.items) {
+          try { localStorage.setItem(KEY, JSON.stringify({ time: Date.now(), items: data.items })); } catch (e) {}
+          render(data.items);
+        } else { fallback(); }
+      }).catch(fallback);
+    })();
+  </script>
+
+
+  <dialog class="guide-dialog" id="dlg-about" aria-labelledby="dlg-about-title">
+    <div class="guide-wrap">
+      <button class="guide-close" type="button" onclick="closeDlg('dlg-about')" aria-label="Close">×</button>
+      <div class="guide-inner">
+        <span class="tag">About</span>
+        <h2 id="dlg-about-title">NAVENXA గురించి</h2>
+        <p class="lead-strong">NAVENXA ఒక తెలుగు Educational ఛానెల్. మనం రోజూ వినే మాటలు, వాట్సాప్ మెసేజ్‌లు, ఇంట్లో పెద్దలు చెప్పే నమ్మకాల్లో ఏది నిజమో సింపుల్‌గా చెప్తాం.</p>
+        <p>ప్రతి వీడియోలో చెప్పే విషయం స్టడీస్, ప్రభుత్వ డేటా, నిపుణుల సోర్స్‌ల నుంచే. సోర్స్ లింక్స్ ప్రతి వీడియో డిస్క్రిప్షన్‌లో ఉంటాయి.</p>
+        <p>నా పేరు వెంకట్. AI, టెక్ అంటే ఇష్టం. ఉద్యోగం చేస్తూనే ఈ ఛానెల్ నడుపుతున్నాను. వీడియోల్లో వినిపించేది నా గొంతే.</p>
+        <ol>
+          <li><div><strong>ఏం చేస్తాం</strong><span>హెల్త్, డబ్బు, టెక్, సైన్స్, రోజువారీ విషయాలపై Shorts, పూర్తి వీడియోలు, చిన్న కథలు.</span></div></li>
+          <li><div><strong>ఎవరి కోసం</strong><span>ప్రపంచంలో ఎక్కడున్నా తెలుగు మాట్లాడే అందరి కోసం.</span></div></li>
+          <li><div><strong>ఎప్పుడు</strong><span>ప్రతి వారం కొత్త వీడియోలు, ఎక్కువగా సాయంత్రం 7 గంటలకు.</span></div></li>
+        </ol>
+        <div class="guide-cta">
+          <h3>Stay with the journey</h3>
+          <p>Subscribe for weekly videos, and follow along on Instagram for quick tips between uploads.</p>
+          <div class="btn-row">
+            <a class="btn" href="https://www.youtube.com/channel/UCTNHMGxOIB8P5uA3OqU7CjQ" target="_blank" rel="noopener">Subscribe on YouTube →</a>
+            <a class="btn" href="https://www.instagram.com/navenxaofficial/" target="_blank" rel="noopener">Follow on Instagram →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+
+  <script>
+    function openDlg(id) {
+      var d = document.getElementById(id);
+      if (d.showModal) { d.showModal(); } else { d.setAttribute('open', ''); }
+      d.scrollTop = 0;
+    }
+    function closeDlg(id) {
+      var d = document.getElementById(id);
+      if (d.close) { d.close(); } else { d.removeAttribute('open'); }
+    }
+    document.querySelectorAll('dialog.guide-dialog').forEach(function (d) {
+      d.addEventListener('click', function (e) { if (e.target === d) { d.close(); } });
+    });
+  </script>
+
+  <script>
+    (function () {
+      var items = [
+        { claim: "చేపలు తిన్నాక పాలు తాగితే బొల్లి (తెల్ల మచ్చలు) వస్తుంది. ఇంట్లో అందరికీ చెప్పండి!", stamp: "నిజం కాదు", fact: "బొల్లి ఒక ఆటోఇమ్యూన్ సమస్య. పాలు, చేపలు కలిపి తింటే వస్తుందని ఏ సైంటిఫిక్ స్టడీ చూపించలేదు.", link: "https://www.youtube.com/@navenxa/shorts" },
+        { claim: "వాట్సాప్‌లో 3 బ్లూ టిక్స్ వస్తే మీ మెసేజ్ ప్రభుత్వం చదివినట్టు. జాగ్రత్త!", stamp: "ఫేక్", fact: "వాట్సాప్‌లో మూడో టిక్ అనేదే లేదు. ఇది ఫేక్ అని PIB Fact Check చెప్పింది.", link: "https://www.youtube.com/@navenxa/shorts" },
+        { claim: "పప్పు, ఆకుకూరలు బాగా తింటే బి12 సరిపోతుంది. సప్లిమెంట్లు అవసరం లేదు.", stamp: "నిజం కాదు", fact: "బి12 ని మొక్కలు కాదు, బ్యాక్టీరియా తయారు చేస్తాయి. ఇది ఎక్కువగా పాలు, పెరుగు, గుడ్లు, మాంసం, చేపల్లో దొరుకుతుంది.", link: "https://www.youtube.com/shorts/jCaDErqmwEw" }
+      ];
+      var i = 0, fig = document.querySelector(".fwd");
+      function show() {
+        var it = items[i];
+        document.getElementById("fwdClaim").textContent = it.claim;
+        document.getElementById("fwdStamp").textContent = it.stamp;
+        document.getElementById("fwdFact").textContent = it.fact;
+        document.getElementById("fwdLink").href = it.link;
+        fig.classList.remove("flip"); void fig.offsetWidth; fig.classList.add("flip");
+      }
+      document.getElementById("fwdNext").addEventListener("click", function () { i = (i + 1) % items.length; show(); });
+      show();
+    })();
+  </script>
+
+
+
+  <script>
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({
+        pageLanguage: 'te',
+        includedLanguages: 'en,te,ta,hi,ml',
+        layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+        autoDisplay: false
+      }, 'google_translate_element');
+    }
+  </script>
+  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+</body>
+</html>
