@@ -21,14 +21,16 @@
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;500;600&family=Noto+Sans+Telugu:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #050505;
+      --bg: #14161B;
       --glass: rgba(255,255,255,0.06);
       --glass-strong: rgba(255,255,255,0.10);
       --edge: rgba(255,255,255,0.14);
       --text: #ffffff;
       --muted: rgba(255,255,255,0.68);
-      --accent: #C3E03A;   /* lime, the bright version of the olive accent for dark backgrounds */
-      --accent-2: #8FB020;
+      --accent: #FF8C00;   /* brand orange, same as the N dot in the logo */
+      --yellow: #FFD23F;   /* thumbnail title yellow */
+      --red: #E5322D;      /* thumbnail red tag */
+      --accent-2: #FF7A00;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
@@ -51,8 +53,8 @@
       opacity: 0.35;
       pointer-events: none;
     }
-    body::before { background: var(--accent-2); top: -20vw; left: -15vw; }
-    body::after  { background: #3b4a10; bottom: -25vw; right: -15vw; }
+    body::before { background: var(--accent-2); top: -28vw; left: 20vw; opacity: 0.22; }
+    body::after  { background: #8A3A00; bottom: -30vw; right: -20vw; opacity: 0.25; }
 
     a { color: inherit; text-decoration: none; }
     .wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
@@ -70,7 +72,7 @@
     /* Header */
     header {
       position: sticky; top: 0; z-index: 10;
-      background: rgba(5,5,5,0.55);
+      background: rgba(20,22,27,0.72);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--edge);
@@ -95,16 +97,16 @@
       text-transform: uppercase;
     }
     h1 .dim { color: rgba(255,255,255,0.38); display: block; }
-    h1 .lime { color: var(--accent); display: block; text-shadow: 0 0 40px rgba(195,224,58,0.35); }
+    h1 .lime { color: var(--yellow); display: block; text-shadow: 0 0 40px rgba(255,140,0,0.35); }
     .lead { font-size: clamp(17px, 2vw, 21px); color: var(--muted); max-width: 620px; margin-top: 30px; }
     .btn {
       display: inline-flex; align-items: center; gap: 12px;
       margin-top: 40px; padding: 16px 28px; border-radius: 999px;
       background: var(--accent); color: #000; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; font-size: 14px;
-      box-shadow: 0 10px 40px rgba(195,224,58,0.25);
+      box-shadow: 0 10px 40px rgba(255,140,0,0.25);
       transition: transform .2s ease, box-shadow .2s ease;
     }
-    .btn:hover { transform: translateY(-2px); box-shadow: 0 14px 50px rgba(195,224,58,0.35); }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 14px 50px rgba(255,140,0,0.35); }
     .btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--edge); box-shadow: none; margin-left: 12px; }
     .btn-row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px; align-items: center; }
     .btn-row .btn { margin-top: 0; }
@@ -112,7 +114,7 @@
 
     /* Featured card in hero */
     .featured { margin-top: 70px; padding: 34px; display: flex; flex-direction: column; gap: 14px; max-width: 620px; }
-    .tag { display: inline-block; align-self: flex-start; font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); border: 1px solid rgba(195,224,58,0.5); padding: 6px 12px; border-radius: 999px; }
+    .tag { display: inline-block; align-self: flex-start; font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); border: 1px solid rgba(255,140,0,0.5); padding: 6px 12px; border-radius: 999px; }
     .featured h3 { font-family: "Oswald", "Noto Sans Telugu", Arial, sans-serif; font-size: 30px; font-weight: 500; }
     .meta { color: var(--muted); font-size: 14px; }
 
@@ -135,7 +137,7 @@
     .guide { overflow: hidden; display: flex; flex-direction: column; transition: transform .25s ease; }
     .guide:hover { transform: translateY(-6px); }
     .guide .thumb { height: 200px; background: linear-gradient(135deg, #1b2a08, #3a5a10 50%, #0a0a0a); position: relative; }
-    .guide .thumb::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 30% 20%, rgba(195,224,58,0.35), transparent 60%); }
+    .guide .thumb::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 30% 20%, rgba(255,140,0,0.35), transparent 60%); }
     .guide .body { padding: 26px 28px 30px; display: flex; flex-direction: column; gap: 12px; }
     .guide h3 { font-family: "Oswald", "Noto Sans Telugu", Arial, sans-serif; font-size: 26px; font-weight: 500; line-height: 1.15; }
     .guide .go { color: var(--accent); font-size: 14px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; margin-top: 6px; }
@@ -144,10 +146,10 @@
     .video { padding: 14px; }
     .video-frame {
       position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden;
-      background: radial-gradient(circle at center, rgba(195,224,58,0.18), #050505 70%);
+      background: radial-gradient(circle at center, rgba(255,140,0,0.18), #14161B 70%);
       display: flex; align-items: center; justify-content: center;
     }
-    .play { width: 84px; height: 84px; border-radius: 50%; background: var(--accent); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 60px rgba(195,224,58,0.45); }
+    .play { width: 84px; height: 84px; border-radius: 50%; background: var(--accent); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 60px rgba(255,140,0,0.45); }
     .play::after { content: ""; border-style: solid; border-width: 15px 0 15px 26px; border-color: transparent transparent transparent #000; margin-left: 6px; }
     .video-frame span { position: absolute; bottom: 20px; left: 24px; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
 
@@ -175,7 +177,7 @@
     /* Guide dialog */
     dialog.guide-dialog {
       width: min(760px, 92vw); max-height: 88vh; padding: 0; border: 1px solid var(--edge); border-radius: 22px;
-      background: rgba(12,12,12,0.85); color: var(--text);
+      background: rgba(24,26,32,0.92); color: var(--text);
       backdrop-filter: blur(22px) saturate(140%); -webkit-backdrop-filter: blur(22px) saturate(140%);
       box-shadow: 0 30px 90px rgba(0,0,0,0.7);
     }
@@ -202,7 +204,7 @@
     .vcard .body { padding: 20px 22px 24px; display: flex; flex-direction: column; gap: 8px; }
     .vcard h3 { font-family: "Oswald", "Noto Sans Telugu", Arial, sans-serif; font-size: 22px; font-weight: 500; line-height: 1.2; }
     .vcard .meta { font-size: 13px; }
-    .vcard .go { color: var(--accent); font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; margin-top: 4px; }
+    .vcard .go { color: var(--accent); font-size: 14px; font-weight: 600; letter-spacing: 0.02em; text-transform: none; margin-top: 4px; }
 
     .vrow-title { font-family: "Oswald", "Noto Sans Telugu", Arial, sans-serif; font-size: 20px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin: 6px 0 16px; }
     .video-grid.shorts { grid-template-columns: repeat(auto-fill, minmax(180px, 220px)); }
@@ -327,8 +329,8 @@
     .fwd-label { display: flex; align-items: center; gap: 6px; font-size: 12px; font-style: italic; color: rgba(255,255,255,0.55); margin-bottom: 8px; }
     .fwd-label svg { width: 14px; height: 14px; }
     .fwd-claim { font-size: 19px; line-height: 1.55; }
-    .fwd-verdict { margin: -6px 0 0 28px; padding: 22px 20px 18px; border: 1px solid var(--edge); border-radius: 18px; background: rgba(12,12,12,0.9); position: relative; }
-    .stamp { position: absolute; top: -18px; right: 18px; transform: rotate(-6deg); font-family: "Noto Sans Telugu", Arial, sans-serif; font-weight: 700; font-size: 20px; color: #ff5a4f; border: 3px solid #ff5a4f; border-radius: 8px; padding: 2px 12px; background: #050505; }
+    .fwd-verdict { margin: -6px 0 0 28px; padding: 22px 20px 18px; border: 1px solid var(--edge); border-radius: 18px; background: rgba(24,26,32,0.94); position: relative; }
+    .stamp { position: absolute; top: -18px; right: 18px; transform: rotate(-6deg); font-family: "Noto Sans Telugu", Arial, sans-serif; font-weight: 700; font-size: 19px; color: #fff; background: var(--red); border-radius: 8px; padding: 4px 14px; box-shadow: 0 8px 24px rgba(229,50,45,0.35); }
     .fwd-verdict p { color: var(--muted); font-size: 16px; }
     .fwd-actions { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 16px 0 0 28px; }
     .fwd-link { white-space: nowrap; color: var(--accent); font-weight: 600; font-size: 15px; }
@@ -365,6 +367,35 @@
       .send { grid-template-columns: 1fr; padding: 30px; }
       .send .btn-row { justify-content: flex-start; }
     }
+
+    /* OTT right rail */
+    .with-rail { max-width: 1320px; margin: 0 auto; padding: 0 24px; display: grid; grid-template-columns: minmax(0,1fr) 320px; gap: 44px; align-items: start; }
+    .main-col .wrap { max-width: none; padding: 0; }
+    .ott-rail { position: sticky; top: 96px; padding: 100px 0 40px; }
+    .ott-box { padding: 24px 22px 20px; }
+    .ott-box h2 { font-size: 22px; line-height: 1.35; }
+    .ott-sub { color: var(--accent); font-size: 13px; font-weight: 600; margin: 4px 0 14px; }
+    .ott-list { list-style: none; max-height: calc(100vh - 330px); overflow-y: auto; margin-right: -8px; padding-right: 8px; }
+    .ott-list li { display: grid; grid-template-columns: 46px 1fr; gap: 12px; padding: 10px 0; border-top: 1px solid var(--edge); }
+    .ott-list li:first-child { border-top: 0; }
+    .ott-list img, .ott-noposter { width: 46px; height: 69px; border-radius: 6px; object-fit: cover; background: #22252c; display: block; }
+    .ott-list strong { display: block; font-size: 15px; line-height: 1.35; }
+    .ott-chips { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0 2px; }
+    .ott-chips span { font-size: 11px; font-weight: 600; padding: 1px 8px; border-radius: 999px; background: rgba(255,140,0,0.14); color: var(--accent); border: 1px solid rgba(255,140,0,0.4); }
+    .ott-when { font-size: 12px; color: var(--muted); }
+    .ott-list li.ott-empty { display: block; color: var(--muted); font-size: 14px; }
+    .ott-all { display: inline-block; margin-top: 14px; color: var(--accent); font-weight: 600; font-size: 15px; }
+    .ott-all:hover { text-decoration: underline; }
+    .ott-credit { margin-top: 10px; font-size: 11px; color: var(--muted); }
+    .ott-credit a { text-decoration: underline; }
+    @media (max-width: 1100px) {
+      .with-rail { display: flex; flex-direction: column; gap: 0; padding: 0; max-width: none; }
+      .main-col { display: contents; }
+      .main-col .wrap { max-width: 1100px; padding: 0 24px; }
+      #videos { order: 1; } .ott-rail { order: 2; } #topics { order: 3; } #how { order: 4; } #send { order: 5; }
+      .ott-rail { position: static; padding: 0 24px; max-width: 720px; width: 100%; margin: 0 auto; }
+      .ott-list { max-height: none; overflow: visible; }
+    }
   </style>
 </head>
 <body>
@@ -385,6 +416,7 @@
       <nav>
         <a href="#videos">వీడియోలు</a>
         <a href="#how">ఎలా చెక్ చేస్తాం</a>
+        <a href="/ott/">OTT సినిమాలు</a>
         <a href="#" onclick="openDlg('dlg-about'); return false;">మా గురించి</a>
         <a href="https://www.youtube.com/@navenxa?sub_confirmation=1" target="_blank" rel="noopener">Subscribe</a>
       </nav>
@@ -425,6 +457,8 @@
       </div>
     </div>
 
+    <div class="with-rail">
+      <div class="main-col">
     <!-- Latest video -->
     <section id="videos">
       <div class="wrap">
@@ -482,6 +516,20 @@
         </div>
       </div>
     </section>
+      </div>
+
+      <aside class="ott-rail" aria-labelledby="ott-title">
+        <div class="ott-box glass">
+          <h2 id="ott-title">OTT లో కొత్త తెలుగు సినిమాలు</h2>
+          <p class="ott-sub" id="ott-updated">రోజూ ఉదయం అప్‌డేట్ అవుతుంది</p>
+          <ol class="ott-list" id="ott-list">
+            <li class="ott-empty">లిస్ట్ లోడ్ అవుతోంది...</li>
+          </ol>
+          <a class="ott-all" href="/ott/">పూర్తి లిస్ట్ చూడండి</a>
+          <p class="ott-credit">Data: <a href="https://www.themoviedb.org/" target="_blank" rel="noopener">TMDB</a>, <a href="https://www.justwatch.com/" target="_blank" rel="noopener">JustWatch</a></p>
+        </div>
+      </aside>
+    </div>
 
   </main>
 
@@ -530,7 +578,7 @@
                  '<img src="' + esc(thumb) + '" alt="' + esc(title) + '" loading="lazy">' +
                  '<div class="body"><h3>' + esc(title) + '</h3>' +
                  '<div class="meta">' + esc(date) + '</div>' +
-                 '<span class="go">Watch now →</span></div></a>';
+                 '<span class="go">వీడియో చూడండి</span></div></a>';
       }
 
       function render(items) {
@@ -639,5 +687,23 @@
   </script>
   <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 
+
+  <script>
+    (function () {
+      var list = document.getElementById("ott-list");
+      if (!list) return;
+      function esc(t) { var d = document.createElement("div"); d.textContent = t || ""; return d.innerHTML; }
+      fetch("/ott.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (d) {
+        if (!d.items || !d.items.length) { list.innerHTML = '<li class="ott-empty">లిస్ట్ త్వరలో వస్తుంది.</li>'; return; }
+        if (d.updated) document.getElementById("ott-updated").textContent = "చివరి అప్‌డేట్: " + d.updated;
+        list.innerHTML = d.items.map(function (m) {
+          var img = m.poster ? '<img src="' + esc(m.poster) + '" alt="" width="46" height="69" loading="lazy">' : '<div class="ott-noposter"></div>';
+          return '<li>' + img + '<div><strong>' + esc(m.title) + '</strong><div class="ott-chips">' +
+            m.providers.map(function (p) { return '<span>' + esc(p) + '</span>'; }).join("") +
+            '</div><span class="ott-when">' + esc(m.label) + '</span></div></li>';
+        }).join("");
+      }).catch(function () { list.innerHTML = '<li class="ott-empty">లిస్ట్ లోడ్ కాలేదు. <a href="/ott/">పూర్తి లిస్ట్</a> చూడండి.</li>'; });
+    })();
+  </script>
 </body>
 </html>
