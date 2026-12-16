@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ఏ ఆహారంలో ఎంత ప్రోటీన్, ఐరన్, కాల్షియం? వెజ్, నాన్ వెజ్ న్యూట్రిషన్ టేబుల్ | NAVENXA</title>
-  <meta name="description" content="రాగులు, కందిపప్పు, పాలకూర, పాలు, చికెన్, మటన్, చేపలు. 100 గ్రాముల్లో కేలరీలు, ప్రోటీన్, ఫైబర్, ఐరన్, కాల్షియం, GI, GL ఎంత ఉంటాయో సింపుల్ తెలుగులో.">
+  <meta name="description" content="రాగులు, కందిపప్పు, పాలకూర, పాలు, చికెన్, మటన్, చేపలు. 100 గ్రాముల్లో కేలరీలు, ప్రోటీన్, ఫైబర్, ఐరన్, కాల్షియం, GI, GL ఎంత ఉంటాయో సింపుల్ తెలుగులో. BMI, రోజుకు ఎన్ని కేలరీలు కావాలో కూడా లెక్కించండి.">
   <link rel="canonical" href="https://navenxa.com/food/">
   <meta property="og:title" content="ఏ ఆహారంలో ఎంత న్యూట్రిషన్? వెజ్, నాన్ వెజ్ | NAVENXA">
   <meta property="og:description" content="రోజూ తినే 65 ఆహారాల్లో ప్రోటీన్, ఐరన్, కాల్షియం ఎంతో తెలుగులో.">
@@ -15,6 +15,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Noto+Sans+Telugu:wght@400;500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/logo.css">
+  <link rel="stylesheet" href="/assets/glass.css">
+  <script src="/assets/glass.js"></script>
   <style>
     :root { --bg:#14161B; --text:#fff; --muted:rgba(255,255,255,.68); --edge:rgba(255,255,255,.14); --accent:#FF8C00; --yellow:#FFD23F; --red:#E5322D; --veg:#2FBF71; }
     * { box-sizing:border-box; margin:0; padding:0; }
@@ -97,6 +99,35 @@
     a:focus-visible, button:focus-visible, select:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
     @media (max-width:820px) { .gx { grid-template-columns:1fr; } .facts { grid-template-columns:1fr; } .cmp .pick { grid-template-columns:1fr; } .cmp .vs { text-align:center; } }
     @media (max-width:520px) { header nav a.hide-s { display:none; } .grid { grid-template-columns:1fr; } .cmp { padding:18px; } .kind button { font-size:16px; padding:9px 16px; } }
+    .hc { margin:30px 0 8px; padding:22px; border:1px solid rgba(255,140,0,.35); border-radius:20px; background:rgba(255,140,0,.05); }
+    .hc h2 { font-size:22px; line-height:1.3; }
+    .hc-lead { color:var(--muted); margin:4px 0 14px; max-width:70ch; }
+    .hc-tabs, .hc-sex { display:flex; flex-wrap:wrap; gap:8px; }
+    .hc-tabs { margin-bottom:16px; }
+    .hc-tabs button, .hc-sex button { font:inherit; font-size:15px; font-weight:600; padding:7px 16px; border-radius:999px; cursor:pointer; border:1px solid rgba(255,140,0,.45); background:rgba(255,140,0,.1); color:var(--accent); }
+    .hc-tabs button[aria-pressed="true"], .hc-sex button[aria-pressed="true"] { background:var(--accent); color:#000; }
+    .hc-box { display:grid; grid-template-columns:1fr 1.05fr; gap:24px; }
+    .hc-box[hidden] { display:none; }
+    .hc-box form { display:grid; grid-template-columns:1fr 1fr; gap:12px 14px; align-content:start; }
+    .hc-box label { display:flex; flex-direction:column; gap:6px; font-size:14px; color:var(--muted); }
+    .hc-sex, .hc-full { grid-column:1 / -1; }
+    .hc-box input, .hc-box select { width:100%; padding:10px 13px; border-radius:12px; border:1px solid var(--edge); background:#1d2027; color:var(--text); font:inherit; font-size:16px; }
+    .hc-box input:focus, .hc-box select:focus { outline:none; border-color:var(--accent); }
+    .hc-hint { font-size:13px; color:var(--muted); }
+    .hc-out { display:flex; flex-direction:column; gap:8px; }
+    .hc-big { padding:14px 18px; border-radius:16px; background:rgba(255,210,63,.08); border:1px solid rgba(255,210,63,.4); }
+    .hc-big span { font-size:14px; color:var(--muted); display:block; }
+    .hc-big strong { font-size:30px; line-height:1.25; color:var(--yellow); display:block; }
+    .hc-big small { color:var(--muted); font-size:14px; }
+    .hc-row { display:flex; justify-content:space-between; align-items:baseline; gap:12px; padding:7px 0; border-bottom:1px solid var(--edge); }
+    .hc-row span { color:var(--muted); font-size:15px; }
+    .hc-row strong { font-size:17px; text-align:right; }
+    .hc-tip { font-size:15px; background:rgba(255,140,0,.08); border-left:3px solid var(--accent); padding:9px 13px; border-radius:0 10px 10px 0; }
+    .hc-tip:empty { display:none; }
+    .hc-how { margin-top:14px; font-size:14px; color:var(--muted); max-width:80ch; }
+    .hc-how a { color:var(--accent); }
+    @media (max-width:820px) { .hc-box { grid-template-columns:1fr; } }
+    @media (max-width:520px) { .hc { padding:16px; } .hc-box form { grid-template-columns:1fr; } .hc-row { flex-direction:column; gap:2px; } .hc-row strong { text-align:left; } }
   </style>
 </head>
 <body>
@@ -109,6 +140,55 @@
   <main class="wrap">
     <h1>ఏ ఆహారంలో <span>ఎంత న్యూట్రిషన్?</span></h1>
     <p class="sub">రోజూ తినే ఆహారాల్లో ప్రోటీన్, ఫైబర్, ఐరన్, కాల్షియం ఎంత ఉంటాయో ఒకే చోట. వెజ్ లేదా నాన్ వెజ్ ఎంచుకోండి, పేరుతో వెతకండి, లేదా "ప్రోటీన్ ఎక్కువ" లాంటి బటన్ నొక్కండి.</p>
+
+    <section class="hc" id="health" aria-labelledby="hc-title">
+      <h2 id="hc-title">మీకు రోజుకు ఎన్ని కేలరీలు? మీ BMI ఎంత?</h2>
+      <p class="hc-lead">ముందు మీ శరీరానికి ఎంత కావాలో చూడండి. తర్వాత కింద ఏ ఆహారంలో ఎన్ని కేలరీలు, ఎంత ప్రోటీన్ ఉందో చూసి ప్లాన్ చేసుకోండి.</p>
+      <div class="hc-tabs" role="group" aria-label="కాలిక్యులేటర్">
+        <button type="button" data-t="cal" aria-pressed="true">రోజుకు కేలరీలు</button>
+        <button type="button" data-t="bmi" aria-pressed="false">BMI</button>
+      </div>
+      <div class="hc-box" data-hc="cal" id="hc-cal">
+        <form>
+          <div class="hc-sex" role="group" aria-label="మీరు">
+            <button type="button" data-sex="m" aria-pressed="true">మగ</button>
+            <button type="button" data-sex="f" aria-pressed="false">ఆడ</button>
+          </div>
+          <label>వయసు (ఏళ్ళు)<input type="number" name="age" value="30" min="15" max="90" step="1" inputmode="numeric"></label>
+          <label>బరువు (కిలోలు)<input type="number" name="kg" value="70" min="30" max="250" step="0.5" inputmode="decimal"></label>
+          <label>ఎత్తు (సెం.మీ.)<input type="number" name="cm" value="170" min="120" max="230" step="1" inputmode="numeric"></label>
+          <label class="hc-full">రోజూ ఎంత కదులుతారు?<select name="act">
+            <option value="1.2">ఎక్కువ కూర్చునే పని, వ్యాయామం లేదు</option>
+            <option value="1.375" selected>వారానికి 1 నుంచి 3 రోజులు నడక/వ్యాయామం</option>
+            <option value="1.55">వారానికి 3 నుంచి 5 రోజులు వ్యాయామం</option>
+            <option value="1.725">రోజూ గట్టి వ్యాయామం</option>
+            <option value="1.9">శారీరక శ్రమ పని + వ్యాయామం</option>
+          </select></label>
+        </form>
+        <div class="hc-out" aria-live="polite">
+          <div class="hc-big"><span>బరువు ఇలాగే ఉండాలంటే (రోజుకు)</span><strong data-o="keep"></strong></div>
+          <div class="hc-row"><span>నెమ్మదిగా తగ్గాలంటే (వారానికి ~0.25 కిలో)</span><strong data-o="lose1"></strong></div>
+          <div class="hc-row"><span>తగ్గాలంటే (వారానికి ~0.5 కిలో)</span><strong data-o="lose2"></strong></div>
+          <div class="hc-row"><span>పెరగాలంటే (వారానికి ~0.25 కిలో)</span><strong data-o="gain1"></strong></div>
+          <div class="hc-row"><span>పెరగాలంటే (వారానికి ~0.5 కిలో)</span><strong data-o="gain2"></strong></div>
+          <div class="hc-row"><span>రోజుకు కావాల్సిన ప్రోటీన్ (దాదాపు)</span><strong data-o="prot"></strong></div>
+          <p class="hc-tip" data-o="tip"></p>
+        </div>
+      </div>
+      <div class="hc-box" data-hc="bmi" id="hc-bmi" hidden>
+        <form>
+          <label>బరువు (కిలోలు)<input type="number" name="kg" value="70" min="20" max="250" step="0.5" inputmode="decimal"></label>
+          <label>ఎత్తు (సెం.మీ.)<input type="number" name="cm" value="170" min="100" max="230" step="1" inputmode="numeric"></label>
+          <p class="hc-full hc-hint">అడుగుల్లో తెలుసా? 5 అడుగుల 6 అంగుళాలు = 168 సెం.మీ. (1 అంగుళం = 2.54 సెం.మీ.)</p>
+        </form>
+        <div class="hc-out" aria-live="polite">
+          <div class="hc-big"><span>మీ BMI</span><strong data-o="bmi"></strong><small data-o="cls"></small></div>
+          <div class="hc-row"><span>మీ ఎత్తుకి ఆరోగ్యకరమైన బరువు</span><strong data-o="range"></strong></div>
+          <p class="hc-tip" data-o="tip"></p>
+        </div>
+      </div>
+      <p class="hc-how">లెక్క ఎలా చేస్తాం, ఏ లిమిట్స్ వాడాం అనేది <a href="/calculators/#cal">కాలిక్యులేటర్ల పేజీ</a>లో ఉంది (Mifflin-St Jeor ఫార్ములా, ఇండియా BMI లిమిట్స్ 23/25, ICMR-NIN ప్రోటీన్). షుగర్, BP, థైరాయిడ్ ఉంటే డాక్టర్/డైటీషియన్ సలహా తీసుకోండి. <a href="#list">ఆహారాల లిస్ట్ చూడండి</a></p>
+    </section>
 
     <div class="kind" role="group" aria-label="ఆహారం రకం">
       <button type="button" data-k="veg" aria-pressed="true"><span class="dot" aria-hidden="true"></span>వెజ్</button>
@@ -256,6 +336,24 @@
       }
       A.addEventListener("change", cmp); B.addEventListener("change", cmp); cmp();
     })();
+  </script>
+  <script src="/assets/health.js"></script>
+  <script>
+    document.querySelectorAll(".hc-tabs button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        document.querySelectorAll(".hc-tabs button").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+        document.getElementById("hc-cal").hidden = b.getAttribute("data-t") !== "cal";
+        document.getElementById("hc-bmi").hidden = b.getAttribute("data-t") !== "bmi";
+      });
+    });
+    function hcHash() {
+      var h = location.hash;
+      if (h !== "#bmi" && h !== "#health" && h !== "#calories") return;
+      document.querySelector('.hc-tabs button[data-t="' + (h === "#bmi" ? "bmi" : "cal") + '"]').click();
+      document.getElementById("health").scrollIntoView({ block: "start" });
+    }
+    window.addEventListener("hashchange", hcHash);
+    hcHash();
   </script>
   <script src="/assets/nx-bot.js" defer></script>
 </body>

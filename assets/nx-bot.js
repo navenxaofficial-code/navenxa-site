@@ -25,14 +25,14 @@
     "రామనవమి": "నవమి", "శ్రీరామనవమి": "నవమి", "సంక్రాంతి": "సంక్రాంతి", "దీపావళి": "దీపావళి"
   };
   var FOOD_ALIAS = {
-    "rice": "బియ్యం", "brown rice": "దంపుడు", "atta": "గోధుమ", "wheat": "గోధుమ", "chapati": "గోధుమ", "roti": "గోధుమ", "చపాతీ": "గోధుమ",
+    "rice": "బియ్యం", "అన్నం": "బియ్యం", "రైస్": "బియ్యం", "brown rice": "దంపుడు", "atta": "గోధుమ", "wheat": "గోధుమ", "chapati": "గోధుమ", "roti": "గోధుమ", "చపాతీ": "గోధుమ",
     "ragi": "రాగులు", "jowar": "జొన్నలు", "millet": "మిల్లెట్", "oats": "ఓట్స్", "dal": "పప్పు", "toor": "కంది", "moong": "పెసలు",
     "chana": "శనగలు", "chickpea": "శనగలు", "urad": "మినుములు", "rajma": "రాజ్మా", "soya": "సోయా", "soy": "సోయా", "peanut": "వేరుశనగ", "groundnut": "వేరుశనగ",
     "potato": "ఆలుగడ్డ", "onion": "ఉల్లిపాయ", "tomato": "టమాటా", "brinjal": "వంకాయ", "okra": "బెండకాయ", "bhindi": "బెండకాయ", "cabbage": "క్యాబేజీ",
     "carrot": "క్యారెట్", "beetroot": "బీట్‌రూట్", "spinach": "పాలకూర", "palak": "పాలకూర", "drumstick": "మునగ", "banana": "అరటి", "mango": "మామిడి",
     "guava": "జామ", "papaya": "బొప్పాయి", "apple": "ఆపిల్", "orange": "కమలా", "pomegranate": "దానిమ్మ", "grapes": "ద్రాక్ష", "watermelon": "పుచ్చకాయ",
     "coconut": "కొబ్బరి", "almond": "బాదం", "badam": "బాదం", "cashew": "జీడిపప్పు", "sesame": "నువ్వులు", "flax": "అవిసె", "milk": "పాలు", "curd": "పెరుగు",
-    "yogurt": "పెరుగు", "ghee": "నెయ్యి", "paneer": "టోఫు", "tofu": "టోఫు", "chicken": "చికెన్", "mutton": "మటన్", "goat": "మటన్", "fish": "చేప",
+    "yogurt": "పెరుగు", "ghee": "నెయ్యి", "tofu": "టోఫు", "chicken": "చికెన్", "mutton": "మటన్", "goat": "మటన్", "fish": "చేప",
     "liver": "లివర్", "tuna": "ట్యూనా", "rohu": "బొచ్చె", "tilapia": "తిలాపియా", "mackerel": "మాకెరెల్", "bitter gourd": "కాకరకాయ", "sweet potato": "చిలగడదుంప"
   };
   var NUT = [
@@ -235,16 +235,33 @@
           links: [["EMI కాలిక్యులేటర్‌లో మార్చి చూడండి", "/calculators/#emi"]] };
       }
     }
-    if (isBmi || (pick(ns, "kg") && pick(ns, "cm"))) {
-      var kg = pick(ns, "kg"), cm = pick(ns, "cm");
+    var kg = pick(ns, "kg"), cm = pick(ns, "cm");
+    var isCal = has(q, ["calorie","కేలరీ","కాలరీ","క్యాలరీ","maintenance","మెయింటైన్"]) && ((kg && cm) || has(q, ["తినాలి","కావాలి","రోజుకు","per day","daily","need","బరువు","weight","తగ్గ","పెర","maintain","మెయింటైన్"]));
+    if (isCal) {
       if (kg && cm) {
-        var b = kg / Math.pow(cm / 100, 2);
-        var cat = b < 18.5 ? "తక్కువ బరువు" : b < 23 ? "నార్మల్" : b < 25 ? "అధిక బరువు (ఇండియా లిమిట్)" : "ఊబకాయం (ఇండియా లిమిట్)";
-        var lo = 18.5 * Math.pow(cm / 100, 2), hi = 22.9 * Math.pow(cm / 100, 2);
-        return { html: "<p>" + kg + " కిలోలు, " + cm + " సెం.మీ.:</p><ul><li>BMI: <b>" + n1(b) + "</b>, " + cat + "</li><li>మీ ఎత్తుకి ఆరోగ్యకరమైన బరువు: " + Math.round(lo) + " నుంచి " + Math.round(hi) + " కిలోలు</li></ul>",
-          links: [["BMI కాలిక్యులేటర్", "/calculators/#bmi"], ["రోజుకు ఎన్ని కేలరీలు?", "/calculators/#cal"]] };
+        var sex = has(q, ["ఆడ","female","woman","women","lady","స్త్రీ","అమ్మాయి","మహిళ"]) ? "f" : "m";
+        var age = pick(ns, "yrs"); if (age == null) { var an = ns.filter(function (n) { return n.t === "n" && n.v >= 15 && n.v <= 90; })[0]; age = an ? an.v : null; }
+        var guess = []; if (age == null) { age = 30; guess.push("వయసు 30"); }
+        if (!has(q, ["ఆడ","female","woman","women","lady","స్త్రీ","అమ్మాయి","మహిళ","మగ","male","man","men","అబ్బాయి"])) guess.push("మగ");
+        var c = NXHealth.calOf(sex, age, kg, cm, 1.375), r10 = function (v) { return Math.round(v / 10) * 10; };
+        var low = function (v) { return v < c.floor ? r10(c.floor) + " (ఇంతకంటే తగ్గించకండి)" : r10(v); };
+        return { html: "<p>" + (sex === "f" ? "ఆడ" : "మగ") + ", " + age + " ఏళ్ళు, " + kg + " కిలోలు, " + cm + " సెం.మీ., వారానికి 1 నుంచి 3 రోజులు నడక:</p><ul>" +
+          "<li>బరువు ఇలాగే ఉండాలంటే: <b>" + r10(c.tdee) + "</b> కేలరీలు</li><li>తగ్గాలంటే (వారానికి ~0.5 కిలో): <b>" + low(c.tdee - 500) + "</b></li>" +
+          "<li>పెరగాలంటే (వారానికి ~0.5 కిలో): <b>" + r10(c.tdee + 500) + "</b></li><li>ప్రోటీన్: " + Math.round(c.protLo) + " నుంచి " + Math.round(c.protHi) + " గ్రాములు</li></ul>" +
+          (guess.length ? "<p><small>మీరు చెప్పనివి అంచనాగా తీసుకున్నాం: " + guess.join(", ") + ". ఉదా: 25 ఏళ్ళు ఆడ 60 kg 160 cm కేలరీలు</small></p>" : "") +
+          "<p><small>షుగర్, BP, థైరాయిడ్ ఉంటే డాక్టర్ సలహా తీసుకోండి.</small></p>",
+          links: [["మీ నంబర్లతో లెక్క (ఆహారం పేజీ)", "/food/#health"], ["ఎలా లెక్కిస్తాం", "/calculators/#cal"]] };
       }
-      return { html: "<p>బరువు, ఎత్తు రాయండి. ఉదా: <b>70 kg 170 cm BMI</b></p>", links: [["BMI కాలిక్యులేటర్", "/calculators/#bmi"]] };
+      return { html: "<p>రోజుకు ఎన్ని కేలరీలు కావాలో వయసు, బరువు, ఎత్తు, ఎంత కదులుతారు అనేదాన్ని బట్టి ఉంటుంది. ఇక్కడే చెప్పాలంటే ఇలా రాయండి: <b>30 ఏళ్ళు మగ 70 kg 170 cm కేలరీలు</b></p>",
+        links: [["కేలరీ కాలిక్యులేటర్ (ఆహారం పేజీ)", "/food/#health"], ["కాలిక్యులేటర్ల పేజీ", "/calculators/#cal"]] };
+    }
+    if (isBmi || (kg && cm)) {
+      if (kg && cm) {
+        var r = NXHealth.bmiOf(kg, cm);
+        return { html: "<p>" + kg + " కిలోలు, " + cm + " సెం.మీ.:</p><ul><li>BMI: <b>" + n1(r.bmi) + "</b>, " + r.cls + "</li><li>మీ ఎత్తుకి ఆరోగ్యకరమైన బరువు: " + Math.round(r.lo) + " నుంచి " + Math.round(r.hi) + " కిలోలు</li></ul>",
+          links: [["BMI కాలిక్యులేటర్", "/food/#bmi"], ["రోజుకు ఎన్ని కేలరీలు?", "/food/#health"]] };
+      }
+      return { html: "<p>బరువు, ఎత్తు రాయండి. ఉదా: <b>70 kg 170 cm BMI</b></p>", links: [["BMI కాలిక్యులేటర్", "/food/#bmi"]] };
     }
     return null;
   }
@@ -351,7 +368,7 @@
     "@media print{#nxb,#nxb-btn{display:none!important}}";
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
-  var CHIPS = ["తర్వాతి సెలవు ఎప్పుడు?", "దీపావళి ఎప్పుడు?", "ప్రోటీన్ ఎక్కువ ఉన్న వెజ్", "రాగుల్లో కాల్షియం ఎంత?", "50 లక్షలు 8.5% 20 ఏళ్ళు EMI", "70 kg 170 cm BMI", "OTT లో కొత్త సినిమాలు", "OTP అడిగితే ఏం చేయాలి?"];
+  var CHIPS = ["తర్వాతి సెలవు ఎప్పుడు?", "దీపావళి ఎప్పుడు?", "ప్రోటీన్ ఎక్కువ ఉన్న వెజ్", "రాగుల్లో కాల్షియం ఎంత?", "50 లక్షలు 8.5% 20 ఏళ్ళు EMI", "30 ఏళ్ళు మగ 70 kg 170 cm కేలరీలు", "OTT లో కొత్త సినిమాలు", "OTP అడిగితే ఏం చేయాలి?"];
 
   var btn = document.createElement("button");
   btn.id = "nxb-btn"; btn.type = "button"; btn.setAttribute("aria-label", "NAVENXA సహాయం ఓపెన్ చేయండి"); btn.setAttribute("aria-expanded", "false");
@@ -373,7 +390,10 @@
   }
   function load() {
     if (DATA) return Promise.resolve(DATA);
-    if (!loading) loading = fetch("/search.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (d) { DATA = d; return d; });
+    if (!loading) loading = Promise.all([
+      fetch("/search.json", { cache: "no-cache" }).then(function (r) { return r.json(); }),
+      window.NXHealth ? null : new Promise(function (ok, bad) { var sc = document.createElement("script"); sc.src = "/assets/health.js"; sc.onload = ok; sc.onerror = bad; document.head.appendChild(sc); })
+    ]).then(function (x) { DATA = x[0]; return DATA; });
     return loading;
   }
   function ask(text) {

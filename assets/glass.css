@@ -1,0 +1,92 @@
+/* NAVENXA glass look, two choices like the iPhone: Tinted (default, easier to read,
+   lighter on phones) and Clear (more see-through). glass.js sets html[data-glass]. */
+
+html[data-glass] {
+  --g-bg: rgba(30,32,40,.62);
+  --g-bg-strong: rgba(27,30,37,.86);
+  --g-head: rgba(20,22,27,.78);
+  --g-blur: blur(14px) saturate(120%);
+  --g-blur-small: none;
+  --g-edge: rgba(255,255,255,.12);
+  --g-shine: inset 0 1px 0 rgba(255,255,255,.06);
+  --g-glow: .22;
+}
+html[data-glass="clear"] {
+  --g-bg: linear-gradient(150deg, rgba(255,255,255,.13), rgba(255,255,255,.035) 55%, rgba(255,255,255,.07));
+  --g-bg-strong: rgba(30,32,40,.55);
+  --g-head: rgba(20,22,27,.35);
+  --g-blur: blur(22px) saturate(180%);
+  --g-blur-small: blur(10px) saturate(160%);
+  --g-edge: rgba(255,255,255,.24);
+  --g-shine: inset 0 1px 0 rgba(255,255,255,.22), inset 0 -1px 0 rgba(255,255,255,.05);
+  --g-glow: .38;
+}
+
+/* Soft orange light behind the glass (home page has its own) */
+.nx-bg { position:fixed; inset:0; z-index:-1; pointer-events:none; overflow:hidden; }
+.nx-bg::before, .nx-bg::after { content:""; position:absolute; width:60vw; height:60vw; border-radius:50%; filter:blur(120px); opacity:var(--g-glow); }
+.nx-bg::before { background:#FF7A00; top:-26vw; left:18vw; }
+.nx-bg::after { background:#8A3A00; bottom:-30vw; right:-18vw; }
+
+/* Big panels: full glass */
+html[data-glass] .glass,
+html[data-glass] .box,
+html[data-glass] .gx,
+html[data-glass] .cmp,
+html[data-glass] .hc,
+html[data-glass] .about-fact,
+html[data-glass] .guide-cta {
+  background:var(--g-bg);
+  border-color:var(--g-edge);
+  -webkit-backdrop-filter:var(--g-blur);
+  backdrop-filter:var(--g-blur);
+  box-shadow:var(--g-shine), 0 18px 50px rgba(0,0,0,.35);
+}
+/* Many small cards: blur only in Clear, so phones stay smooth */
+html[data-glass] .card,
+html[data-glass] .month,
+html[data-glass] .stat,
+html[data-glass] .more a {
+  background:var(--g-bg);
+  border-color:var(--g-edge);
+  -webkit-backdrop-filter:var(--g-blur-small);
+  backdrop-filter:var(--g-blur-small);
+  box-shadow:var(--g-shine);
+}
+html[data-glass] header {
+  background:var(--g-head);
+  -webkit-backdrop-filter:var(--g-blur);
+  backdrop-filter:var(--g-blur);
+}
+html[data-glass] #nxb {
+  background:var(--g-bg-strong);
+  border-color:var(--g-edge);
+  -webkit-backdrop-filter:blur(24px) saturate(160%);
+  backdrop-filter:blur(24px) saturate(160%);
+}
+
+/* The switch */
+.nx-gs { display:inline-flex; align-items:center; gap:2px; padding:3px; border-radius:999px; border:1px solid rgba(255,255,255,.16); background:rgba(255,255,255,.06); vertical-align:middle; }
+.nx-gs-host { position:relative; }
+.nx-gs-host > .nx-gs { position:absolute; z-index:2; }
+.nx-gs-push > nav { padding-top:40px; }
+@media (min-width:761px) { .nx-gs-lang .lang-tile { margin-right:190px; } }
+.nx-gs button { font:600 13px/1 "Inter","Noto Sans Telugu",Arial,sans-serif; color:rgba(255,255,255,.7); background:none; border:0; border-radius:999px; padding:7px 12px; cursor:pointer; display:inline-flex; align-items:center; gap:6px; }
+.nx-gs button[aria-pressed="true"] { background:#FF8C00; color:#000; }
+.nx-gs button:focus-visible { outline:2px solid #FF8C00; outline-offset:2px; }
+.nx-gs svg { width:14px; height:14px; }
+@media (max-width:760px) { .nx-gs button { padding:6px 10px; font-size:12px; } }
+
+/* Phone setting "Reduce transparency": plain solid panels */
+@media (prefers-reduced-transparency: reduce) {
+  html[data-glass] .glass, html[data-glass] .box, html[data-glass] .gx, html[data-glass] .cmp, html[data-glass] .hc,
+  html[data-glass] .about-fact, html[data-glass] .guide-cta, html[data-glass] .card, html[data-glass] .month,
+  html[data-glass] .stat, html[data-glass] .more a, html[data-glass] header, html[data-glass] #nxb {
+    background:#1d2027; -webkit-backdrop-filter:none; backdrop-filter:none;
+  }
+  .nx-bg { display:none; }
+}
+@media print {
+  .nx-bg, .nx-gs { display:none !important; }
+  html[data-glass] .month, html[data-glass] .stat, html[data-glass] header { background:#fff !important; -webkit-backdrop-filter:none !important; backdrop-filter:none !important; box-shadow:none !important; }
+}

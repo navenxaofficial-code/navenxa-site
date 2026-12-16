@@ -15,6 +15,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Noto+Sans+Telugu:wght@400;500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/logo.css">
+  <link rel="stylesheet" href="/assets/glass.css">
+  <script src="/assets/glass.js"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"డబ్బు కాలిక్యులేటర్లు తెలుగులో","url":"https://navenxa.com/calculators/","inLanguage":"te","about":["EMI calculator","FD calculator","RD calculator","SIP calculator","PPF calculator"]}</script>
   <style>
     :root { --bg:#14161B; --text:#fff; --muted:rgba(255,255,255,.68); --edge:rgba(255,255,255,.14); --accent:#FF8C00; --yellow:#FFD23F; --red:#E5322D; }
@@ -277,6 +279,7 @@
   <footer>
     <div class="wrap">© 2026 Navenxa. All rights reserved. <a href="/">navenxa.com</a></div>
   </footer>
+  <script src="/assets/health.js"></script>
   <script>
     (function () {
       function inr(v) { return "₹" + Math.round(v).toLocaleString("en-IN"); }
@@ -333,31 +336,8 @@
           o.mat.textContent = both(bal); o.inv.textContent = both(D * y); o.int.textContent = both(bal - D * y);
           o.tip.textContent = num(f, "amt") > 150000 ? "PPF లో ఏడాదికి ₹1,50,000 కంటే ఎక్కువ వేయలేరు. అందుకే ₹1,50,000 తో లెక్కించాం." : "నెలకి దాదాపు " + inr(D / 12) + " పక్కన పెడితే ఇది అవుతుంది. సెక్షన్ 80C (పాత టాక్స్ విధానం) లో కూడా లాభం ఉంటుంది.";
         }        ,
-        bmi: function (f, o) {
-          var kg = num(f, "kg"), m = num(f, "cm") / 100, b = m > 0 ? kg / (m * m) : 0;
-          var c = b < 18.5 ? ["తక్కువ బరువు", "mid"] : b < 23 ? ["నార్మల్", "ok"] : b < 25 ? ["అధిక బరువు (ఇండియా లిమిట్)", "mid"] : ["ఊబకాయం (ఇండియా లిమిట్)", "bad"];
-          o.bmi.textContent = b.toFixed(1);
-          o.cls.textContent = c[0];
-          o.range.textContent = Math.round(18.5 * m * m) + " నుంచి " + Math.round(22.9 * m * m) + " కిలోలు";
-          var hi = 22.9 * m * m, lo = 18.5 * m * m;
-          o.tip.textContent = kg > hi ? "నార్మల్ రేంజ్‌కి దాదాపు " + Math.round(kg - hi) + " కిలోలు తగ్గాలి. నెలకి 2 కిలోలు తగ్గడం సేఫ్ వేగం." :
-            kg < lo ? "నార్మల్ రేంజ్‌కి దాదాపు " + Math.round(lo - kg) + " కిలోలు పెరగాలి. ప్రోటీన్ ఉన్న ఆహారం పెంచండి." : "మీ బరువు మీ ఎత్తుకి సరిగ్గా ఉంది. ఇలాగే కొనసాగించండి.";
-        },
-        cal: function (f, o) {
-          var sec = document.getElementById("cal"), sex = sec.querySelector('[data-sex][aria-pressed="true"]').getAttribute("data-sex");
-          var kg = num(f, "kg"), cm = num(f, "cm"), age = num(f, "age"), act = parseFloat(f.elements.act.value);
-          var bmr = 10 * kg + 6.25 * cm - 5 * age + (sex === "m" ? 5 : -161), tdee = bmr * act;
-          var floor = sex === "m" ? 1500 : 1200;
-          function r(v) { return Math.round(v / 10) * 10; }
-          function low(v) { return v < floor ? r(floor) + " (ఇంతకంటే తగ్గించకండి)" : r(v) + " కేలరీలు"; }
-          o.keep.textContent = r(tdee) + " కేలరీలు";
-          o.lose1.textContent = low(tdee - 250);
-          o.lose2.textContent = low(tdee - 500);
-          o.gain1.textContent = r(tdee + 250) + " కేలరీలు";
-          o.gain2.textContent = r(tdee + 500) + " కేలరీలు";
-          o.prot.textContent = Math.round(kg * 0.8) + " నుంచి " + Math.round(kg) + " గ్రాములు";
-          o.tip.textContent = "మీ శరీరం విశ్రాంతిలోనే రోజుకు దాదాపు " + r(bmr) + " కేలరీలు వాడుతుంది (BMR). బరువు తగ్గాలంటే తినడం తగ్గించడంతో పాటు నడక పెంచడం మేలు. రోజుకు " + floor + " కేలరీల కంటే తక్కువ తినడం డాక్టర్ సలహా లేకుండా చేయకండి.";
-        }
+        bmi: function (f, o) { NXHealth.bmi(f, o); },
+        cal: function (f, o) { NXHealth.cal(f, o, document.getElementById("cal")); }
       };
       function span(m) { var y = Math.floor(m / 12), r = m % 12; return (y ? y + " ఏళ్ళ" : "") + (y && r ? " " : "") + (r ? r + " నెలలు" : (y ? "ు" : "")); }
       function num(f, n) { var v = parseFloat(f.elements[n].value); return isFinite(v) && v >= 0 ? v : 0; }
