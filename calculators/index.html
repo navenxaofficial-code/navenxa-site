@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EMI, FD, RD, SIP, PPF కాలిక్యులేటర్ తెలుగులో | NAVENXA</title>
+  <meta name="description" content="హోమ్ లోన్, పర్సనల్ లోన్, కార్ లోన్ EMI, ఫిక్స్‌డ్ డిపాజిట్ (FD), రికరింగ్ డిపాజిట్ (RD), SIP, PPF లెక్కలు సింపుల్ తెలుగులో. మీ నంబర్లు వేసి వెంటనే చూడండి.">
+  <link rel="canonical" href="https://navenxa.com/calculators/">
+  <meta property="og:title" content="డబ్బు కాలిక్యులేటర్లు తెలుగులో: EMI, FD, RD, SIP, PPF | NAVENXA">
+  <meta property="og:description" content="లోన్ EMI, FD, RD, SIP, PPF లెక్కలు సింపుల్ తెలుగులో.">
+  <meta property="og:url" content="https://navenxa.com/calculators/">
+  <meta property="og:image" content="https://navenxa.com/navenxa-banner.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"డబ్బు కాలిక్యులేటర్లు తెలుగులో","url":"https://navenxa.com/calculators/","inLanguage":"te","about":["EMI calculator","FD calculator","RD calculator","SIP calculator","PPF calculator"]}</script>
+  <style>
+    :root { --bg:#14161B; --text:#fff; --muted:rgba(255,255,255,.68); --edge:rgba(255,255,255,.14); --accent:#FF8C00; --yellow:#FFD23F; --red:#E5322D; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--bg) radial-gradient(ellipse 80% 50% at 50% -10%, rgba(255,122,0,.22), transparent 70%) no-repeat; color:var(--text); font-family:"Inter","Noto Sans Telugu",Arial,sans-serif; line-height:1.6; }
+    a { color:inherit; }
+    .wrap { max-width:980px; margin:0 auto; padding:0 20px; }
+    header { padding:22px 0; border-bottom:1px solid var(--edge); }
+    header .wrap { display:flex; justify-content:space-between; align-items:center; gap:16px; }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:.2em; text-decoration:none; }
+    .brand svg { width:34px; height:34px; }
+    header nav a { text-decoration:none; color:var(--muted); margin-left:18px; font-size:15px; }
+    header nav a:hover { color:var(--text); }
+    h1 { font-size:clamp(30px,5.5vw,48px); line-height:1.25; margin:44px 0 10px; }
+    h1 span { color:var(--yellow); }
+    .sub { color:var(--muted); font-size:17px; max-width:660px; }
+    .tabs { display:flex; flex-wrap:wrap; gap:8px; margin:30px 0 22px; }
+    .tabs a { text-decoration:none; padding:9px 18px; border-radius:999px; border:1px solid var(--edge); font-weight:600; font-size:15px; color:var(--muted); background:rgba(255,255,255,.04); }
+    .tabs a:hover { color:var(--text); border-color:rgba(255,140,0,.6); }
+    .tabs a[aria-current="true"] { background:var(--accent); color:#000; border-color:var(--accent); }
+    .calc { display:none; }
+    .calc.on { display:block; }
+    .calc h2 { font-size:26px; line-height:1.3; }
+    .calc > p.lead { color:var(--muted); margin:6px 0 20px; max-width:66ch; }
+    .box { display:grid; grid-template-columns:1fr 1.05fr; gap:28px; padding:28px; border:1px solid var(--edge); border-radius:20px; background:rgba(255,255,255,.05); }
+    form { display:grid; grid-template-columns:1fr 1fr; gap:14px 16px; align-content:start; }
+    label { display:flex; flex-direction:column; gap:6px; font-size:14px; color:var(--muted); }
+    label.full, .presets, .check { grid-column:1 / -1; }
+    input[type=number] { width:100%; padding:11px 14px; border-radius:12px; border:1px solid var(--edge); background:rgba(0,0,0,.35); color:var(--text); font:inherit; font-size:17px; }
+    input:focus { outline:none; border-color:var(--accent); }
+    .presets { display:flex; flex-wrap:wrap; gap:8px; }
+    .presets button { font:inherit; font-size:14px; font-weight:600; padding:6px 14px; border-radius:999px; cursor:pointer; border:1px solid rgba(255,140,0,.45); background:rgba(255,140,0,.1); color:var(--accent); }
+    .presets button[aria-pressed="true"] { background:var(--accent); color:#000; }
+    .check { flex-direction:row; align-items:center; gap:10px; font-size:15px; color:var(--text); cursor:pointer; }
+    .check input { width:18px; height:18px; accent-color:var(--accent); }
+    .out { display:flex; flex-direction:column; gap:10px; }
+    .big { padding:18px 20px; border-radius:16px; background:rgba(255,210,63,.08); border:1px solid rgba(255,210,63,.4); }
+    .big span { font-size:14px; color:var(--muted); display:block; }
+    .big strong { font-size:32px; line-height:1.25; color:var(--yellow); display:block; }
+    .big small { color:var(--muted); font-size:14px; }
+    .row { display:flex; justify-content:space-between; align-items:baseline; gap:12px; padding:8px 0; border-bottom:1px solid var(--edge); }
+    .row span { color:var(--muted); }
+    .row strong { font-size:19px; text-align:right; }
+    .bar { display:flex; height:12px; border-radius:999px; overflow:hidden; background:rgba(255,255,255,.08); margin-top:6px; }
+    .bar i { display:block; height:100%; }
+    .bar i.a { background:var(--yellow); }
+    .bar i.b { background:var(--accent); }
+    .legend { display:flex; gap:16px; font-size:13px; color:var(--muted); }
+    .legend b { display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:6px; vertical-align:middle; }
+    .tip { font-size:15px; color:rgba(255,255,255,.9); background:rgba(255,140,0,.08); border-left:3px solid var(--accent); padding:10px 14px; border-radius:0 10px 10px 0; }
+    .tip:empty { display:none; }
+    .how { margin:18px 0 0; color:var(--muted); font-size:15px; max-width:72ch; }
+    .how strong { color:var(--text); }
+    .more { margin:40px 0 10px; display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    .more a { display:block; text-decoration:none; padding:20px; border:1px solid var(--edge); border-radius:16px; background:rgba(255,255,255,.04); }
+    .more a:hover { border-color:rgba(255,140,0,.6); }
+    .more strong { display:block; font-size:18px; }
+    .more span { color:var(--muted); font-size:15px; }
+    .note { margin:30px 0; font-size:14px; color:var(--muted); }
+    footer { border-top:1px solid var(--edge); padding:26px 0 40px; font-size:13px; color:var(--muted); }
+    a:focus-visible, button:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+    @media (max-width:820px) { .box { grid-template-columns:1fr; padding:20px; } .more { grid-template-columns:1fr; } }
+    @media (max-width:520px) { .row { flex-direction:column; gap:2px; } .row strong { text-align:left; } form { grid-template-columns:1fr; } header nav a.hide-s { display:none; } .big strong { font-size:28px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Navenxa home">
+        <svg viewBox="0 0 1080 1080" aria-hidden="true"><path d="M330 760 L330 320 L750 760 L750 320" fill="none" stroke="#FFFFFF" stroke-width="86" stroke-linecap="round" stroke-linejoin="round"/><circle cx="750" cy="250" r="58" fill="#FF8C00"/></svg>
+        NAVENXA
+      </a>
+      <nav><a href="/">హోమ్</a><a class="hide-s" href="/food/">ఆహారం న్యూట్రిషన్</a><a href="https://www.youtube.com/@navenxa?sub_confirmation=1" target="_blank" rel="noopener">Subscribe</a></nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <h1>డబ్బు లెక్కలు, <span>సింపుల్ తెలుగులో</span></h1>
+    <p class="sub">లోన్ EMI, FD, RD, SIP, PPF. మీ నంబర్లు మార్చగానే లెక్క వెంటనే మారుతుంది. బ్యాంక్‌కి వెళ్ళే ముందు ఒకసారి మీరే చెక్ చేసుకోండి.</p>
+
+    <nav class="tabs" aria-label="కాలిక్యులేటర్లు">
+      <a href="#emi">లోన్ EMI</a>
+      <a href="#fd">ఫిక్స్‌డ్ డిపాజిట్ (FD)</a>
+      <a href="#rd">రికరింగ్ డిపాజిట్ (RD)</a>
+      <a href="#sip">SIP</a>
+      <a href="#ppf">PPF</a>
+    </nav>
+
+    <!-- EMI -->
+    <section class="calc" id="emi">
+      <h2>లోన్ EMI కాలిక్యులేటర్</h2>
+      <p class="lead">హోమ్ లోన్, పర్సనల్ లోన్, కార్ లోన్. నెలకి ఎంత కట్టాలి, బ్యాంక్‌కి మొత్తం ఎంత వడ్డీ వెళ్తుంది.</p>
+      <div class="box">
+        <form onsubmit="return false;">
+          <div class="presets" role="group" aria-label="లోన్ రకం">
+            <button type="button" data-p="5000000,8.5,20" aria-pressed="true">హోమ్ లోన్</button>
+            <button type="button" data-p="500000,12,5" aria-pressed="false">పర్సనల్ లోన్</button>
+            <button type="button" data-p="800000,9,7" aria-pressed="false">కార్ లోన్</button>
+          </div>
+          <label class="full">లోన్ మొత్తం (₹)<input type="number" name="amt" value="5000000" min="1000" step="10000" inputmode="numeric"></label>
+          <label>వడ్డీ (% ఏడాదికి)<input type="number" name="rate" value="8.5" min="0" max="40" step="0.05" inputmode="decimal"></label>
+          <label>ఎన్ని ఏళ్ళు<input type="number" name="yrs" value="20" min="0.5" max="35" step="0.5" inputmode="decimal"></label>
+        </form>
+        <div class="out" aria-live="polite">
+          <div class="big"><span>నెల EMI</span><strong data-o="emi"></strong></div>
+          <div class="row"><span>మొత్తం వడ్డీ</span><strong data-o="int"></strong></div>
+          <div class="row"><span>మొత్తం కట్టేది (అసలు + వడ్డీ)</span><strong data-o="tot"></strong></div>
+          <div class="bar"><i class="a" data-o="barA"></i><i class="b" data-o="barB"></i></div>
+          <div class="legend"><span><b style="background:var(--yellow)"></b>అసలు</span><span><b style="background:var(--accent)"></b>వడ్డీ</span></div>
+          <p class="tip" data-o="tip"></p>
+        </div>
+      </div>
+      <p class="how"><strong>ఎలా లెక్కిస్తారు:</strong> EMI = P × r × (1+r)<sup>n</sup> ÷ ((1+r)<sup>n</sup> − 1). P అంటే లోన్ మొత్తం, r అంటే నెల వడ్డీ (ఏడాది వడ్డీ ÷ 12), n అంటే మొత్తం నెలలు. బ్యాంకులు వాడేది ఇదే ఫార్ములా. ప్రాసెసింగ్ ఫీజు, ఇన్సూరెన్స్ దీంట్లో లేవు. రేట్లు బ్యాంక్‌ని, మీ క్రెడిట్ స్కోర్‌ని బట్టి మారుతాయి.</p>
+    </section>
+
+    <!-- FD -->
+    <section class="calc" id="fd">
+      <h2>ఫిక్స్‌డ్ డిపాజిట్ (FD) కాలిక్యులేటర్</h2>
+      <p class="lead">ఒకేసారి డబ్బు బ్యాంక్‌లో వేస్తే, గడువు అయ్యాక ఎంత చేతికి వస్తుంది.</p>
+      <div class="box">
+        <form onsubmit="return false;">
+          <label class="full">డిపాజిట్ మొత్తం (₹)<input type="number" name="amt" value="100000" min="1000" step="1000" inputmode="numeric"></label>
+          <label>వడ్డీ (% ఏడాదికి)<input type="number" name="rate" value="7" min="0" max="15" step="0.05" inputmode="decimal"></label>
+          <label>ఎన్ని ఏళ్ళు<input type="number" name="yrs" value="5" min="0.25" max="10" step="0.25" inputmode="decimal"></label>
+          <label class="check"><input type="checkbox" name="senior"> సీనియర్ సిటిజన్ (చాలా బ్యాంకులు +0.50% ఇస్తాయి)</label>
+        </form>
+        <div class="out" aria-live="polite">
+          <div class="big"><span>గడువు తర్వాత చేతికి</span><strong data-o="mat"></strong></div>
+          <div class="row"><span>మీరు వేసింది</span><strong data-o="inv"></strong></div>
+          <div class="row"><span>వడ్డీ</span><strong data-o="int"></strong></div>
+          <p class="tip" data-o="tip"></p>
+        </div>
+      </div>
+      <p class="how"><strong>ఎలా లెక్కిస్తారు:</strong> చాలా బ్యాంకులు FD వడ్డీని ప్రతి 3 నెలలకు అసలులో కలుపుతాయి (క్వార్టర్లీ కాంపౌండింగ్). మొత్తం = P × (1 + r/4)<sup>4 × ఏళ్ళు</sup>. FD వడ్డీ మీ ఆదాయంలో కలుస్తుంది, మీ టాక్స్ స్లాబ్ ప్రకారం టాక్స్ పడుతుంది.</p>
+    </section>
+
+    <!-- RD -->
+    <section class="calc" id="rd">
+      <h2>రికరింగ్ డిపాజిట్ (RD) కాలిక్యులేటర్</h2>
+      <p class="lead">ప్రతి నెలా కొంచెం కొంచెం బ్యాంక్‌లో వేస్తే, చివర్లో ఎంత వస్తుంది.</p>
+      <div class="box">
+        <form onsubmit="return false;">
+          <label class="full">నెలకి వేసేది (₹)<input type="number" name="amt" value="5000" min="100" step="100" inputmode="numeric"></label>
+          <label>వడ్డీ (% ఏడాదికి)<input type="number" name="rate" value="6.7" min="0" max="15" step="0.05" inputmode="decimal"></label>
+          <label>ఎన్ని నెలలు<input type="number" name="months" value="60" min="3" max="120" step="3" inputmode="numeric"></label>
+        </form>
+        <div class="out" aria-live="polite">
+          <div class="big"><span>గడువు తర్వాత చేతికి</span><strong data-o="mat"></strong></div>
+          <div class="row"><span>మీరు వేసింది</span><strong data-o="inv"></strong></div>
+          <div class="row"><span>వడ్డీ</span><strong data-o="int"></strong></div>
+          <p class="tip" data-o="tip"></p>
+        </div>
+      </div>
+      <p class="how"><strong>ఎలా లెక్కిస్తారు:</strong> ప్రతి నెల వేసే డబ్బుకి, మిగిలిన నెలలకు క్వార్టర్లీ కాంపౌండింగ్‌తో వడ్డీ కలుపుతారు. మొదటి నెల డబ్బు ఎక్కువ కాలం, చివరి నెల డబ్బు తక్కువ కాలం పెరుగుతుంది. పోస్టాఫీస్ RD కూడా దాదాపు ఇలాగే లెక్కిస్తారు.</p>
+    </section>
+
+    <!-- SIP -->
+    <section class="calc" id="sip">
+      <h2>SIP కాలిక్యులేటర్</h2>
+      <p class="lead">ప్రతి నెలా మ్యూచువల్ ఫండ్‌లో పెడితే, ఏళ్ళ తర్వాత ఎంత అవ్వొచ్చు.</p>
+      <div class="box">
+        <form onsubmit="return false;">
+          <label class="full">నెలకి SIP (₹)<input type="number" name="amt" value="5000" min="100" step="500" inputmode="numeric"></label>
+          <label>అంచనా రిటర్న్ (% ఏడాదికి)<input type="number" name="rate" value="12" min="0" max="30" step="0.5" inputmode="decimal"></label>
+          <label>ఎన్ని ఏళ్ళు<input type="number" name="yrs" value="15" min="1" max="40" step="1" inputmode="numeric"></label>
+          <label class="full">ప్రతి ఏడాది SIP ఎంత % పెంచుతారు (స్టెప్-అప్, ఆప్షనల్)<input type="number" name="step" value="0" min="0" max="50" step="1" inputmode="numeric"></label>
+        </form>
+        <div class="out" aria-live="polite">
+          <div class="big"><span>అంచనా విలువ</span><strong data-o="mat"></strong></div>
+          <div class="row"><span>మీరు పెట్టింది</span><strong data-o="inv"></strong></div>
+          <div class="row"><span>అంచనా లాభం</span><strong data-o="int"></strong></div>
+          <div class="bar"><i class="a" data-o="barA"></i><i class="b" data-o="barB"></i></div>
+          <div class="legend"><span><b style="background:var(--yellow)"></b>మీరు పెట్టింది</span><span><b style="background:var(--accent)"></b>లాభం</span></div>
+          <p class="tip" data-o="tip"></p>
+        </div>
+      </div>
+      <p class="how"><strong>ఎలా లెక్కిస్తారు:</strong> ప్రతి నెల SIP డబ్బు, ఆ నెల నుంచి చివరి వరకు నెల నెలా కాంపౌండ్ అవుతుంది (నెల రిటర్న్ = ఏడాది రిటర్న్ ÷ 12). <strong>జాగ్రత్త:</strong> మ్యూచువల్ ఫండ్ రిటర్న్స్ గ్యారంటీ కాదు. మార్కెట్ పడితే విలువ తగ్గొచ్చు. ఇది అంచనా మాత్రమే.</p>
+    </section>
+
+    <!-- PPF -->
+    <section class="calc" id="ppf">
+      <h2>PPF కాలిక్యులేటర్</h2>
+      <p class="lead">పబ్లిక్ ప్రావిడెంట్ ఫండ్. ప్రభుత్వ గ్యారంటీ, 15 ఏళ్ళ లాక్-ఇన్, వడ్డీకి టాక్స్ లేదు.</p>
+      <div class="box">
+        <form onsubmit="return false;">
+          <label class="full">ఏడాదికి వేసేది (₹500 నుంచి ₹1,50,000)<input type="number" name="amt" value="150000" min="500" max="150000" step="500" inputmode="numeric"></label>
+          <label>వడ్డీ (% ఏడాదికి)<input type="number" name="rate" value="7.1" min="0" max="15" step="0.05" inputmode="decimal"></label>
+          <label>ఎన్ని ఏళ్ళు (15, తర్వాత 5 ఏళ్ళ చొప్పున పెంచొచ్చు)<input type="number" name="yrs" value="15" min="15" max="50" step="5" inputmode="numeric"></label>
+        </form>
+        <div class="out" aria-live="polite">
+          <div class="big"><span>గడువు తర్వాత చేతికి (టాక్స్ లేదు)</span><strong data-o="mat"></strong></div>
+          <div class="row"><span>మీరు వేసింది</span><strong data-o="inv"></strong></div>
+          <div class="row"><span>వడ్డీ</span><strong data-o="int"></strong></div>
+          <p class="tip" data-o="tip"></p>
+        </div>
+      </div>
+      <p class="how"><strong>ఎలా లెక్కిస్తారు:</strong> PPF వడ్డీ ఏడాదికి ఒకసారి కలుపుతారు. ఏప్రిల్ 5 లోపు డబ్బు వేస్తే ఆ ఏడాది మొత్తానికి వడ్డీ వస్తుంది, ఇక్కడ అలాగే లెక్కించాం. అక్టోబర్ నుంచి డిసెంబర్ 2026 వరకు ప్రభుత్వ రేటు 7.1%. ప్రభుత్వం ప్రతి 3 నెలలకు రేటు సమీక్షిస్తుంది.</p>
+    </section>
+
+    <div class="more">
+      <a href="/#calc"><strong>ఇల్లు కొనాలా? అద్దెకి ఉండాలా?</strong><span>EMI vs అద్దె + SIP, 20 ఏళ్ళ లెక్క. తులసి, డాలీ కథలోని లెక్క.</span></a>
+      <a href="https://www.youtube.com/@navenxa?sub_confirmation=1" target="_blank" rel="noopener"><strong>డబ్బు గురించి వీడియోలు</strong><span>EMI, పొదుపు, SIP గురించి సింపుల్ తెలుగు వీడియోలు. Subscribe చేయండి.</span></a>
+    </div>
+    <p class="note">ఈ కాలిక్యులేటర్లు అవగాహన కోసం మాత్రమే. అసలు వడ్డీ, ఛార్జీలు, టాక్స్ బ్యాంక్‌ని, స్కీమ్‌ని బట్టి మారుతాయి. పెద్ద నిర్ణయం తీసుకునే ముందు బ్యాంక్‌తో లేదా ఆర్థిక నిపుణుడితో మాట్లాడండి.</p>
+  </main>
+  <footer>
+    <div class="wrap">© 2026 Navenxa. <a href="/">navenxa.com</a></div>
+  </footer>
+  <script>
+    (function () {
+      function inr(v) { return "₹" + Math.round(v).toLocaleString("en-IN"); }
+      function words(v) {
+        if (v >= 1e7) return (v / 1e7).toFixed(2) + " కోట్లు";
+        if (v >= 1e5) return (v / 1e5).toFixed(2) + " లక్షలు";
+        return "";
+      }
+      function both(v) { var w = words(v); return inr(v) + (w ? " (" + w + ")" : ""); }
+      function emiOf(P, annual, n) { var r = annual / 1200; return r > 0 ? P * r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1) : P / n; }
+
+      var calcs = {
+        emi: function (f, o) {
+          var P = num(f, "amt"), rate = num(f, "rate"), n = Math.max(1, Math.round(num(f, "yrs") * 12));
+          var e = emiOf(P, rate, n), tot = e * n, intr = tot - P;
+          o.emi.textContent = inr(e);
+          o.int.textContent = both(intr);
+          o.tot.textContent = both(tot);
+          bar(o, P, intr);
+          // one extra EMI a year, paid as emi/12 more each month
+          var bal = P, r = rate / 1200, m = 0, paid = 0, extra = e / 12;
+          while (bal > 0.5 && m < n) { bal = bal * (1 + r); var pay = Math.min(bal, e + extra); bal -= pay; paid += pay; m++; }
+          var saved = tot - paid, early = n - m;
+          o.tip.textContent = (n >= 24 && early > 0) ? "చిట్కా: ఏడాదికి ఒక్క EMI ఎక్కువ కడితే (నెలకి " + inr(extra) + " అదనంగా), లోన్ " + span(early) + " ముందే అయిపోతుంది, వడ్డీ దాదాపు " + both(saved) + " మిగులుతుంది." : "";
+        },
+        fd: function (f, o) {
+          var P = num(f, "amt"), rate = num(f, "rate") + (f.elements.senior.checked ? 0.5 : 0), y = num(f, "yrs");
+          var A = P * Math.pow(1 + rate / 400, 4 * y);
+          o.mat.textContent = both(A); o.inv.textContent = both(P); o.int.textContent = both(A - P);
+          var dbl = rate > 0 ? Math.log(2) / (4 * Math.log(1 + rate / 400)) : 0;
+          o.tip.textContent = rate > 0 ? rate.toFixed(2) + "% వడ్డీతో మీ డబ్బు రెట్టింపు అవ్వడానికి దాదాపు " + dbl.toFixed(1) + " ఏళ్ళు పడుతుంది." : "";
+        },
+        rd: function (f, o) {
+          var P = num(f, "amt"), rate = num(f, "rate"), n = Math.max(1, Math.round(num(f, "months"))), A = 0;
+          for (var m = 1; m <= n; m++) A += P * Math.pow(1 + rate / 400, m / 3);
+          o.mat.textContent = both(A); o.inv.textContent = both(P * n); o.int.textContent = both(A - P * n);
+          o.tip.textContent = "రోజుకు " + inr(P / 30) + " పక్కన పెడితే చాలు, " + n + " నెలల్లో " + both(A) + " అవుతుంది.";
+        },
+        sip: function (f, o) {
+          var P = num(f, "amt"), rate = num(f, "rate"), y = Math.max(1, Math.round(num(f, "yrs"))), step = num(f, "step") / 100;
+          var i = rate / 1200, val = 0, inv = 0, sip = P;
+          for (var m = 0; m < y * 12; m++) {
+            if (m && m % 12 === 0) sip *= 1 + step;
+            val = (val + sip) * (1 + i); inv += sip;
+          }
+          o.mat.textContent = both(val); o.inv.textContent = both(inv); o.int.textContent = both(val - inv);
+          bar(o, inv, val - inv);
+          var late = 0; for (var k = 0; k < (y - 5) * 12; k++) late = (late + P) * (1 + i);
+          o.tip.textContent = (y > 5 && step === 0) ? "ఇదే SIP 5 ఏళ్ళు లేటుగా మొదలుపెడితే " + both(late) + " మాత్రమే అవుతుంది. త్వరగా మొదలుపెట్టడమే పెద్ద బలం." : "";
+        },
+        ppf: function (f, o) {
+          var D = Math.min(num(f, "amt"), 150000), rate = num(f, "rate"), y = Math.max(15, Math.round(num(f, "yrs"))), bal = 0;
+          for (var k = 0; k < y; k++) bal = (bal + D) * (1 + rate / 100);
+          o.mat.textContent = both(bal); o.inv.textContent = both(D * y); o.int.textContent = both(bal - D * y);
+          o.tip.textContent = num(f, "amt") > 150000 ? "PPF లో ఏడాదికి ₹1,50,000 కంటే ఎక్కువ వేయలేరు. అందుకే ₹1,50,000 తో లెక్కించాం." : "నెలకి దాదాపు " + inr(D / 12) + " పక్కన పెడితే ఇది అవుతుంది. సెక్షన్ 80C (పాత టాక్స్ విధానం) లో కూడా లాభం ఉంటుంది.";
+        }
+      };
+      function span(m) { var y = Math.floor(m / 12), r = m % 12; return (y ? y + " ఏళ్ళ" : "") + (y && r ? " " : "") + (r ? r + " నెలలు" : (y ? "ు" : "")); }
+      function num(f, n) { var v = parseFloat(f.elements[n].value); return isFinite(v) && v >= 0 ? v : 0; }
+      function bar(o, a, b) { var t = a + b || 1; o.barA.style.width = (a / t * 100) + "%"; o.barB.style.width = (b / t * 100) + "%"; }
+
+      Object.keys(calcs).forEach(function (id) {
+        var sec = document.getElementById(id), f = sec.querySelector("form"), o = {};
+        sec.querySelectorAll("[data-o]").forEach(function (el) { o[el.getAttribute("data-o")] = el; });
+        function run() { calcs[id](f, o); }
+        f.addEventListener("input", run);
+        sec.querySelectorAll(".presets button").forEach(function (b) {
+          b.addEventListener("click", function () {
+            var p = b.getAttribute("data-p").split(",");
+            f.elements.amt.value = p[0]; f.elements.rate.value = p[1]; f.elements.yrs.value = p[2];
+            sec.querySelectorAll(".presets button").forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
+            run();
+          });
+        });
+        run();
+      });
+
+      function show() {
+        var id = (location.hash || "#emi").slice(1);
+        if (!calcs[id]) id = "emi";
+        document.querySelectorAll(".calc").forEach(function (s) { s.classList.toggle("on", s.id === id); });
+        document.querySelectorAll(".tabs a").forEach(function (a) { a.setAttribute("aria-current", a.getAttribute("href") === "#" + id); });
+      }
+      window.addEventListener("hashchange", function () { show(); document.querySelector(".tabs").scrollIntoView({ block: "start", behavior: "smooth" }); });
+      show();
+    })();
+  </script>
+</body>
+</html>

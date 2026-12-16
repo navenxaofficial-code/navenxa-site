@@ -9,13 +9,13 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="NAVENXA">
   <meta property="og:title" content="NAVENXA | తెలుగులో Educational వీడియోలు">
-  <meta property="og:description" content="హెల్త్, డబ్బు, టెక్, సైన్స్, రోజువారీ విషయాలు. మనం నమ్మే మాటల్లో ఏది నిజమో సింపుల్ తెలుగులో, సోర్స్‌తో చెప్పే వీడియోలు.">
+  <meta property="og:description" content="హెల్త్, డబ్బు, టెక్, సైన్స్, రోజువారీ విషయాలు. మనకు ఉపయోగపడేవి సింపుల్ తెలుగులో, సోర్స్‌తో, అప్పుడప్పుడు చిన్న కథలతో చెప్పే వీడియోలు.">
   <meta property="og:url" content="https://navenxa.com/">
   <meta property="og:image" content="https://navenxa.com/navenxa-banner.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="NAVENXA | తెలుగులో Educational వీడియోలు">
   <meta name="twitter:image" content="https://navenxa.com/navenxa-banner.png">
-  <meta name="description" content="హెల్త్, డబ్బు, టెక్, సైన్స్, రోజువారీ విషయాలు. మనం నమ్మే మాటల్లో ఏది నిజమో సింపుల్ తెలుగులో, సోర్స్‌తో చెప్పే వీడియోలు.">
+  <meta name="description" content="హెల్త్, డబ్బు, టెక్, సైన్స్, రోజువారీ విషయాలు. మనకు ఉపయోగపడేవి సింపుల్ తెలుగులో, సోర్స్‌తో, అప్పుడప్పుడు చిన్న కథలతో చెప్పే వీడియోలు.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;500;600&family=Noto+Sans+Telugu:wght@400;500;700&display=swap" rel="stylesheet">
@@ -337,6 +337,7 @@
     .fwd-link:hover { text-decoration: underline; }
     .fwd-next { padding: 10px 18px; background: transparent; color: var(--text); border: 1px solid var(--edge); font-weight: 600; }
     .fwd-next:hover { border-color: var(--accent); }
+    .fwd .stamp { background: var(--yellow); color: #000; box-shadow: 0 8px 24px rgba(255,210,63,0.25); }
     .fwd.flip .stamp { animation: stampIn .45s cubic-bezier(.2,1.6,.4,1) both; }
     @keyframes stampIn { from { opacity: 0; transform: rotate(-6deg) scale(1.8); } to { opacity: 1; transform: rotate(-6deg) scale(1); } }
     @media (prefers-reduced-motion: reduce) { .fwd.flip .stamp { animation: none; } .vcard, .btn { transition: none; } }
@@ -345,6 +346,8 @@
     .topic { border-top: 2px solid var(--accent); padding-top: 18px; }
     .topic h3 { font-size: 22px; font-weight: 700; margin-bottom: 8px; }
     .topic p { color: var(--muted); font-size: 16px; }
+    .topic-link { display: block; margin-top: 8px; color: var(--accent); font-weight: 600; text-decoration: none; }
+    .topic-link:hover { text-decoration: underline; }
 
     .steps { list-style: none; counter-reset: st; display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; margin-top: 28px; }
     .steps li { counter-increment: st; display: flex; flex-direction: column; gap: 6px; }
@@ -392,7 +395,7 @@
       .with-rail { display: flex; flex-direction: column; gap: 0; padding: 0; max-width: none; }
       .main-col { display: contents; }
       .main-col .wrap { max-width: 1100px; padding: 0 24px; }
-      #videos { order: 1; } .ott-rail { order: 2; } #facts { order: 3; } #calc { order: 4; } #guard { order: 5; } #topics { order: 6; } #how { order: 7; } #send { order: 8; }
+      #videos { order: 1; } .ott-rail { order: 2; } #topics { order: 3; } #calc { order: 4; } #facts { order: 5; } #guard { order: 6; } #how { order: 7; } #send { order: 8; }
       .ott-rail { position: static; padding: 0 24px; max-width: 720px; width: 100%; margin: 0 auto; }
       .ott-list { max-height: none; overflow: visible; }
     }
@@ -444,6 +447,7 @@
     .calc-note { font-size: 15px; color: var(--muted); }
     .calc-note.warn { color: rgba(255,255,255,0.9); }
     .calc-note:empty { display: none; }
+    .calc-all { display: inline-block; margin-top: 4px; padding: 10px 18px; border-radius: 999px; background: var(--accent); color: #000; font-weight: 700; text-decoration: none; align-self: flex-start; }
 
     /* Fake message guide */
     .guard-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 30px; align-items: start; }
@@ -489,7 +493,9 @@
       </div>
       <nav>
         <a href="#videos">వీడియోలు</a>
-        <a href="#how">ఎలా చెక్ చేస్తాం</a>
+        <a href="#how">ఎలా చేస్తాం</a>
+        <a href="/calculators/">కాలిక్యులేటర్లు</a>
+        <a href="/food/">ఆహారం న్యూట్రిషన్</a>
         <a href="/ott/">OTT సినిమాలు</a>
         <a href="#" onclick="openDlg('dlg-about'); return false;">మా గురించి</a>
         <a href="https://www.youtube.com/@navenxa?sub_confirmation=1" target="_blank" rel="noopener">Subscribe</a>
@@ -507,7 +513,7 @@
             <span class="dim">సోర్స్‌తో.</span>
             <span class="lime">తెలుగులో.</span>
           </h1>
-          <p class="lead">హెల్త్, డబ్బు, టెక్, సైన్స్, రోజువారీ విషయాలు. మనం నమ్మే మాటల్లో ఏది నిజమో సింపుల్ తెలుగులో, సోర్స్‌తో చెప్పే వీడియోలు.</p>
+          <p class="lead">హెల్త్, డబ్బు, టెక్, సైన్స్, రోజువారీ విషయాలు. మనకు ఉపయోగపడేవి సింపుల్ తెలుగులో, సోర్స్‌తో, అప్పుడప్పుడు చిన్న కథలతో చెప్పే వీడియోలు.</p>
           <div class="btn-row">
             <a class="btn" href="#videos">వీడియోలు చూడండి</a>
             <a class="btn ghost" href="https://www.youtube.com/@navenxa?sub_confirmation=1" target="_blank" rel="noopener">YouTube లో Subscribe</a>
@@ -516,7 +522,7 @@
 
         <figure class="fwd" aria-live="polite">
           <div class="fwd-bubble">
-            <div class="fwd-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5l7 7-7 7v-4.1c-5 0-8.5 1.6-11 5.1 1-5 4-10 11-11V5z" fill="currentColor"/></svg>Forwarded many times</div>
+            <div class="fwd-label">మీకు తెలుసా?</div>
             <p class="fwd-claim" id="fwdClaim"></p>
           </div>
           <div class="fwd-verdict">
@@ -525,7 +531,7 @@
           </div>
           <div class="fwd-actions">
             <a class="fwd-link" id="fwdLink" href="https://www.youtube.com/@navenxa" target="_blank" rel="noopener">వీడియో చూడండి</a>
-            <button type="button" class="fwd-next" id="fwdNext">ఇంకో నమ్మకం</button>
+            <button type="button" class="fwd-next" id="fwdNext">ఇంకో విషయం</button>
           </div>
         </figure>
       </div>
@@ -545,11 +551,35 @@
       </div>
     </section>
 
-    <section id="facts">
+    <section id="topics">
       <div class="wrap">
-        <h2>నమ్మకం vs నిజం</h2>
-        <p class="meta sec-sub">కార్డ్ మీద నొక్కండి, అసలు నిజం కనిపిస్తుంది. నచ్చితే వాట్సాప్‌లో షేర్ చేయండి.</p>
-        <div class="mf-grid" id="mf-grid"></div>
+        <h2>మేము చెప్పే విషయాలు</h2>
+        <div class="topics">
+          <div class="topic">
+            <h3>హెల్త్, ఫుడ్</h3>
+            <p>విటమిన్లు, నడక, కంటి చూపు. శరీరం ఎలా పనిచేస్తుందో, డాక్టర్లు, స్టడీలు ఏం చెప్తున్నాయో. <a class="topic-link" href="/food/">ఏ ఆహారంలో ఎంత ప్రోటీన్?</a></p>
+          </div>
+          <div class="topic">
+            <h3>డబ్బు, ఫైనాన్స్</h3>
+            <p>EMI, అద్దె, SIP, పొదుపు, రోజుకు 1% అలవాటు. బ్యాంక్, UPI కొత్త రూల్స్ కూడా. <a class="topic-link" href="/calculators/">EMI, FD, SIP కాలిక్యులేటర్లు</a></p>
+          </div>
+          <div class="topic">
+            <h3>టెక్, గాడ్జెట్స్</h3>
+            <p>కొత్త గాడ్జెట్స్, ఫోన్, AI, ఇంటర్నెట్. ఏది ఎలా పనిచేస్తుందో, ఏది మనకు పనికొస్తుందో.</p>
+          </div>
+          <div class="topic">
+            <h3>కథలతో పాఠాలు</h3>
+            <p>తులసి, డాలీ లాంటి కార్టూన్ కథలతో డబ్బు, జీవితం గురించి చిన్న పాఠాలు.</p>
+          </div>
+          <div class="topic">
+            <h3>డిజిటల్ సేఫ్టీ</h3>
+            <p>ఆన్‌లైన్ మోసాలు, ఫేక్ మెసేజ్‌లు, AI వీడియోలు. మిమ్మల్ని, మీ డబ్బుని ఎలా కాపాడుకోవాలి.</p>
+          </div>
+          <div class="topic">
+            <h3>సైన్స్, రోజువారీ విషయాలు</h3>
+            <p>మన చుట్టూ జరిగేవి ఎందుకు అలా జరుగుతాయి. ఇంట్లో పెద్దలు చెప్పే మాటల వెనక అసలు సంగతి.</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -594,16 +624,25 @@
             <p class="calc-note warn" id="c-real"></p>
             <p class="calc-note" id="c-rule"></p>
             <a class="fwd-link" href="https://www.youtube.com/@navenxa/videos" target="_blank" rel="noopener">ఈ లెక్క వెనక కథ: తులసి vs డాలీ వీడియో</a>
+            <a class="calc-all" href="/calculators/">ఇంకా కాలిక్యులేటర్లు: లోన్ EMI, FD, RD, SIP, PPF</a>
           </div>
         </div>
         <p class="disclaimer">ఇది అంచనా మాత్రమే. వడ్డీ, ధరలు, రిటర్న్స్ మారుతుంటాయి. పెద్ద నిర్ణయం తీసుకునే ముందు ఆర్థిక నిపుణుడిని సంప్రదించండి.</p>
       </div>
     </section>
 
+    <section id="facts">
+      <div class="wrap">
+        <h2>నిజమా? కాదా? చిన్న క్విజ్</h2>
+        <p class="meta sec-sub">మనం రోజూ వినే మాటలు. మీరేమనుకుంటున్నారో ఆలోచించి, కార్డ్ మీద నొక్కి జవాబు చూడండి. ఫ్రెండ్స్‌కి కూడా షేర్ చేయండి.</p>
+        <div class="mf-grid" id="mf-grid"></div>
+      </div>
+    </section>
+
     <section id="guard">
       <div class="wrap">
-        <h2>ఫేక్ మెసేజ్‌ని మీరే ఎలా గుర్తుపట్టాలి?</h2>
-        <p class="meta sec-sub">ఫార్వర్డ్ చేసే ముందు ఈ 5 విషయాలు చూడండి. ఇంట్లో పెద్దవాళ్ళకి కూడా షేర్ చేయండి.</p>
+        <h2>ఆన్‌లైన్ మోసాల నుంచి జాగ్రత్త</h2>
+        <p class="meta sec-sub">ఫేక్ మెసేజ్‌లు, మోసపు లింక్‌లు గుర్తుపట్టే 5 సింపుల్ టిప్స్. ఇంట్లో పెద్దవాళ్ళకి కూడా చెప్పండి.</p>
         <div class="guard-grid">
           <ul class="guard-list">
             <li><strong>భయపెడుతోందా, తొందరపెడుతోందా?</strong><span>"వెంటనే అందరికీ పంపండి", "ఈరోజే చివరి తేదీ" అని ఉంటే ఆగండి. ఫేక్ మెసేజ్‌లు ఎక్కువగా ఇలాగే ఉంటాయి.</span></li>
@@ -618,40 +657,21 @@
             <p>డబ్బు పోయిన వెంటనే కాల్ చేస్తే, అకౌంట్ ఆపే అవకాశం ఉంటుంది. కంప్లైంట్ ఆన్‌లైన్‌లో కూడా ఇవ్వొచ్చు: <a href="https://cybercrime.gov.in" target="_blank" rel="noopener">cybercrime.gov.in</a></p>
             <h3>ప్రభుత్వం గురించిన మెసేజ్ నిజమా?</h3>
             <p>PIB Fact Check కి వాట్సాప్ చేయండి: <a href="https://wa.me/918799711259" target="_blank" rel="noopener">+91 87997 11259</a></p>
-            <h3>వేరే ఏదైనా అనుమానం?</h3>
-            <p><a href="https://www.instagram.com/navenxaofficial/" target="_blank" rel="noopener">Instagram లో మాకు పంపండి</a>. తర్వాతి వీడియో దాని మీదే కావచ్చు.</p>
+            <h3>ఇంకా ఏదైనా తెలుసుకోవాలా?</h3>
+            <p><a href="https://www.instagram.com/navenxaofficial/" target="_blank" rel="noopener">Instagram లో మమ్మల్ని అడగండి</a>. తర్వాతి వీడియో దాని మీదే కావచ్చు.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="topics">
-      <div class="wrap">
-        <h2>ఏ విషయాలు?</h2>
-        <div class="topics">
-          <div class="topic">
-            <h3>హెల్త్ నమ్మకాలు</h3>
-            <p>ఇంట్లో పెద్దలు చెప్పే మాటలు, డాక్టర్లు నిజంగా ఏమంటారు. బి12, విటమిన్ డి, కంటి పవర్, రోజుకు 10,000 అడుగులు.</p>
-          </div>
-          <div class="topic">
-            <h3>డబ్బు కథలు</h3>
-            <p>తులసి, డాలీ కథలతో డబ్బు లెక్కలు. అద్దె vs EMI, రోజుకు 1% అలవాటు, పొదుపు.</p>
-          </div>
-          <div class="topic">
-            <h3>వైరల్ మెసేజ్‌లు</h3>
-            <p>వాట్సాప్‌లో తిరిగే వార్తలు, ఫోటోలు, AI వీడియోలు. ఏది ఫేక్, ఏది నిజం.</p>
-          </div>
-        </div>
-      </div>
-    </section>
 
     <section id="how">
       <div class="wrap">
-        <h2>ఎలా చెక్ చేస్తాం?</h2>
+        <h2>మా వీడియోలు ఎలా తయారవుతాయి?</h2>
         <ol class="steps">
-          <li><strong>నమ్మకం తీసుకుంటాం</strong><span>మనం రోజూ వినే మాట, లేదా వాట్సాప్‌లో వచ్చిన మెసేజ్.</span></li>
-          <li><strong>సోర్స్‌లు చూస్తాం</strong><span>సైంటిఫిక్ స్టడీలు, ప్రభుత్వ డేటా, PIB Fact Check, నిపుణుల మాట.</span></li>
-          <li><strong>సింపుల్‌గా చెప్తాం</strong><span>ఒక నిమిషం Short లో, లేదా పూర్తి వీడియోలో. సోర్స్ లింక్స్ డిస్క్రిప్షన్‌లో ఉంటాయి.</span></li>
+          <li><strong>విషయం ఎంచుకుంటాం</strong><span>మీరు అడిగే ప్రశ్నలు, రోజూ వినే మాటలు, కొత్త రూల్స్, అందరికీ ఉపయోగపడే విషయాలు.</span></li>
+          <li><strong>సోర్స్‌లు చదువుతాం</strong><span>సైంటిఫిక్ స్టడీలు, ప్రభుత్వ డేటా, RBI లాంటి అధికారిక సంస్థలు, నిపుణుల మాట.</span></li>
+          <li><strong>సింపుల్‌గా చెప్తాం</strong><span>త్వరగా నేర్చుకోవడానికి 1 నిమిషం Shorts, లోతుగా అర్థం చేసుకోవడానికి పూర్తి వీడియోలు, అప్పుడప్పుడు చిన్న కథలు. సోర్స్ లింక్స్ డిస్క్రిప్షన్‌లో ఉంటాయి.</span></li>
         </ol>
       </div>
     </section>
@@ -660,8 +680,8 @@
       <div class="wrap">
         <div class="glass send">
           <div>
-            <h2>మీకు వచ్చిన మెసేజ్ నిజమా?</h2>
-            <p>అనుమానం ఉన్న మెసేజ్ ఏదైనా ఉంటే Instagram లో DM చేయండి, లేదా వీడియో కింద కామెంట్ చేయండి. తర్వాతి వీడియో దాని మీదే కావచ్చు.</p>
+            <h2>ఏ విషయం మీద వీడియో కావాలి?</h2>
+            <p>Subscribe చేసి రోజూ ఒక కొత్త విషయం నేర్చుకోండి. హెల్త్, డబ్బు, టెక్, సైన్స్, ఏదైనా సరే. మీకు తెలుసుకోవాలనిపించే విషయం Instagram లో DM చేయండి, లేదా వీడియో కింద కామెంట్ చేయండి. తర్వాతి వీడియో దాని మీదే కావచ్చు.</p>
           </div>
           <div class="btn-row">
             <a class="btn" href="https://www.instagram.com/navenxaofficial/" target="_blank" rel="noopener">Instagram లో DM చేయండి</a>
@@ -701,7 +721,7 @@
           <a href="https://www.youtube.com/@navenxa" target="_blank" rel="noopener">YouTube</a>
           <a href="https://www.instagram.com/navenxaofficial/" target="_blank" rel="noopener">Instagram</a>
           <a href="#videos">వీడియోలు</a>
-          <a href="#how">ఎలా చెక్ చేస్తాం</a>
+          <a href="#how">ఎలా చేస్తాం</a>
           <a href="#" onclick="openDlg('dlg-about'); return false;">మా గురించి</a>
         </div>
       </div>
@@ -770,7 +790,7 @@
       <div class="guide-inner">
         <span class="tag">About</span>
         <h2 id="dlg-about-title">NAVENXA గురించి</h2>
-        <p class="lead-strong">NAVENXA ఒక తెలుగు Educational ఛానెల్. మనం రోజూ వినే మాటలు, వాట్సాప్ మెసేజ్‌లు, ఇంట్లో పెద్దలు చెప్పే నమ్మకాల్లో ఏది నిజమో సింపుల్‌గా చెప్తాం.</p>
+        <p class="lead-strong">NAVENXA ఒక తెలుగు Educational ఛానెల్. హెల్త్, డబ్బు, టెక్, సైన్స్, రోజువారీ విషయాల్లో మనకు తెలియాల్సినవి సింపుల్ తెలుగులో నేర్పిస్తాం.</p>
         <p>ప్రతి వీడియోలో చెప్పే విషయం స్టడీస్, ప్రభుత్వ డేటా, నిపుణుల సోర్స్‌ల నుంచే. సోర్స్ లింక్స్ ప్రతి వీడియో డిస్క్రిప్షన్‌లో ఉంటాయి.</p>
         <p>నా పేరు వెంకట్. AI, టెక్ అంటే ఇష్టం. ఉద్యోగం చేస్తూనే ఈ ఛానెల్ నడుపుతున్నాను. వీడియోల్లో వినిపించేది నా గొంతే.</p>
         <ol>
@@ -809,9 +829,10 @@
   <script>
     (function () {
       var items = [
-        { claim: "చేపలు తిన్నాక పాలు తాగితే బొల్లి (తెల్ల మచ్చలు) వస్తుంది. ఇంట్లో అందరికీ చెప్పండి!", stamp: "నిజం కాదు", fact: "బొల్లి ఒక ఆటోఇమ్యూన్ సమస్య. పాలు, చేపలు కలిపి తింటే వస్తుందని ఏ సైంటిఫిక్ స్టడీ చూపించలేదు.", link: "https://www.youtube.com/@navenxa/shorts" },
-        { claim: "వాట్సాప్‌లో 3 బ్లూ టిక్స్ వస్తే మీ మెసేజ్ ప్రభుత్వం చదివినట్టు. జాగ్రత్త!", stamp: "ఫేక్", fact: "వాట్సాప్‌లో మూడో టిక్ అనేదే లేదు. ఇది ఫేక్ అని PIB Fact Check చెప్పింది.", link: "https://www.youtube.com/@navenxa/shorts" },
-        { claim: "పప్పు, ఆకుకూరలు బాగా తింటే బి12 సరిపోతుంది. సప్లిమెంట్లు అవసరం లేదు.", stamp: "నిజం కాదు", fact: "బి12 ని మొక్కలు కాదు, బ్యాక్టీరియా తయారు చేస్తాయి. ఇది ఎక్కువగా పాలు, పెరుగు, గుడ్లు, మాంసం, చేపల్లో దొరుకుతుంది.", link: "https://www.youtube.com/shorts/jCaDErqmwEw" }
+        { claim: "రోజుకు ఎన్ని అడుగులు నడిస్తే సరిపోతుంది?", stamp: "హెల్త్", fact: "10,000 అనే నంబర్ 1965 లో జపాన్‌లో ఒక మార్కెటింగ్ నుంచి వచ్చింది. స్టడీల ప్రకారం రోజుకు 6,000 నుంచి 7,500 అడుగులకే మంచి లాభం ఉంటుంది.", link: "https://www.youtube.com/shorts/7NCVQ-wtvAY" },
+        { claim: "₹1 కోటి ఫ్లాట్ కొనాలా? అద్దెకి ఉండి SIP చేయాలా?", stamp: "డబ్బు", fact: "తులసి, డాలీ కథలో 20 ఏళ్ళ లెక్క: ఫ్లాట్ విలువ ₹3.21 కోట్లు. అద్దెకి ఉండి క్రమంగా SIP చేస్తే ₹5.48 కోట్లు. గెలిపించేది క్రమశిక్షణ.", link: "#calc" },
+        { claim: "వయసు పెరిగే కొద్దీ కంటి పవర్ ఎందుకు మారుతుంది?", stamp: "సైన్స్", fact: "టీనేజ్‌లో కనుగుడ్డు పెరగడం వల్ల మైనస్ పవర్ వస్తుంది. 40 దాటాక కంటి లెన్స్ గట్టిపడి దగ్గరి అక్షరాలు మసకబారుతాయి.", link: "https://www.youtube.com/watch?v=5A1Umun404I" },
+        { claim: "బి12 అసలు ఎక్కడి నుంచి వస్తుంది?", stamp: "హెల్త్", fact: "బి12 ని మొక్కలు కాదు, బ్యాక్టీరియా తయారు చేస్తాయి. అందుకే శాకాహారులకు పాలు, పెరుగు ముఖ్యం.", link: "https://www.youtube.com/shorts/jCaDErqmwEw" }
       ];
       var i = 0, fig = document.querySelector(".fwd");
       function show() {
@@ -819,7 +840,7 @@
         document.getElementById("fwdClaim").textContent = it.claim;
         document.getElementById("fwdStamp").textContent = it.stamp;
         document.getElementById("fwdFact").textContent = it.fact;
-        document.getElementById("fwdLink").href = it.link;
+        var a = document.getElementById("fwdLink"); a.href = it.link; a.textContent = it.link.charAt(0) === "#" ? "లెక్క చూడండి" : "వీడియో చూడండి"; if (it.link.charAt(0) === "#") { a.removeAttribute("target"); } else { a.target = "_blank"; }
         fig.classList.remove("flip"); void fig.offsetWidth; fig.classList.add("flip");
       }
       document.getElementById("fwdNext").addEventListener("click", function () { i = (i + 1) % items.length; show(); });
@@ -886,11 +907,11 @@
       if (!grid) return;
       function esc(t) { var d = document.createElement("div"); d.textContent = t; return d.innerHTML; }
       grid.innerHTML = CARDS.map(function (c, i) {
-        var share = "నమ్మకం: " + c.claim + "\nనిజం: " + c.fact + "\n\nఇలాంటి నిజాలు: https://navenxa.com";
+        var share = "ఇది నిజమా? " + c.claim + "\nజవాబు: " + c.fact + "\n\nఇలాంటి విషయాలు సింపుల్ తెలుగులో: https://navenxa.com";
         var ext = c.link.charAt(0) !== "#";
         return '<div class="mf" id="mf-' + i + '"><div class="mf-inner">' +
           '<button type="button" class="mf-face mf-front" aria-expanded="false" aria-controls="mf-b-' + i + '">' +
-            '<span class="mf-q">ఇది నిజమేనా?</span><span class="mf-claim">' + esc(c.claim) + '</span><span class="mf-tap">నిజం చూడండి</span></button>' +
+            '<span class="mf-q">నిజమా? కాదా?</span><span class="mf-claim">' + esc(c.claim) + '</span><span class="mf-tap">జవాబు చూడండి</span></button>' +
           '<div class="mf-face mf-back" id="mf-b-' + i + '" aria-hidden="true">' +
             '<span class="mf-verdict' + (c.half ? ' half' : '') + '">' + esc(c.verdict) + '</span>' +
             '<p class="mf-fact">' + esc(c.fact) + '</p>' +

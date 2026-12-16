@@ -260,6 +260,8 @@ def write_sitemap(today):
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>{SITE}/</loc><lastmod>{d}</lastmod></url>
   <url><loc>{SITE}/ott/</loc><lastmod>{d}</lastmod><changefreq>daily</changefreq></url>
+  <url><loc>{SITE}/calculators/</loc><lastmod>{d}</lastmod></url>
+  <url><loc>{SITE}/food/</loc><lastmod>{d}</lastmod></url>
 </urlset>
 """
     with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
