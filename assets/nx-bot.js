@@ -335,11 +335,13 @@
   function answer(raw) {
     var q = " " + norm(raw) + " ", qx = expand(q);
     if (has(q, ["ott","సినిమా","movie","film","netflix","hotstar","zee5","ఓటీటీ"])) return ottAnswer(q, qx).then(function (o) { return o || generalAnswer(qx); });
+    if (has(q, ["సజెషన్","suggest","feedback","ఫీడ్‌బ్యాక్","ఫీడ్ బ్యాక్","టాపిక్ పంప","contact","కాంటాక్ట్","మీకు మెసేజ్","complaint"]))
+      return Promise.resolve({ html: "<p>మీ సజెషన్ లేదా వీడియో టాపిక్ ఇక్కడే రాసి పంపండి. నేరుగా మాకు ఈమెయిల్‌గా వస్తుంది.</p>", suggest: true });
     var a = greet(q.trim()) || safetyAnswer(q) || calcAnswer(q) || holidayAnswer(q, qx) || factAnswer(qx) || foodAnswer(q, qx) || calcLink(q);
     if (a) return Promise.resolve(a);
     return ottAnswer(q, qx).then(function (o) {
-      return o || generalAnswer(qx) || { html: "<p>క్షమించండి, సైట్‌లో దీని గురించి దొరకలేదు. కింద ఉన్నవి ట్రై చేయండి, లేదా Instagram లో మమ్మల్ని అడగండి. తర్వాతి వీడియో దాని మీదే కావచ్చు.</p>",
-        links: [["Instagram లో అడగండి", "https://www.instagram.com/navenxaofficial/"], ["వీడియో టాపిక్ పంపండి", "/#send"]], chips: true };
+      return o || generalAnswer(qx) || { html: "<p>క్షమించండి, సైట్‌లో దీని గురించి దొరకలేదు. ఈ టాపిక్ మీద వీడియో కావాలంటే కింద రాసి పంపండి, మాకు నేరుగా చేరుతుంది.</p>",
+        links: [["Instagram లో అడగండి", "https://www.instagram.com/navenxaofficial/"]], suggest: true };
     });
   }
 
@@ -368,7 +370,7 @@
     "@media print{#nxb,#nxb-btn{display:none!important}}";
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
-  var CHIPS = ["తర్వాతి సెలవు ఎప్పుడు?", "దీపావళి ఎప్పుడు?", "ప్రోటీన్ ఎక్కువ ఉన్న వెజ్", "రాగుల్లో కాల్షియం ఎంత?", "50 లక్షలు 8.5% 20 ఏళ్ళు EMI", "30 ఏళ్ళు మగ 70 kg 170 cm కేలరీలు", "OTT లో కొత్త సినిమాలు", "OTP అడిగితే ఏం చేయాలి?"];
+  var CHIPS = ["తర్వాతి సెలవు ఎప్పుడు?", "దీపావళి ఎప్పుడు?", "ప్రోటీన్ ఎక్కువ ఉన్న వెజ్", "రాగుల్లో కాల్షియం ఎంత?", "50 లక్షలు 8.5% 20 ఏళ్ళు EMI", "30 ఏళ్ళు మగ 70 kg 170 cm కేలరీలు", "OTT లో కొత్త సినిమాలు", "OTP అడిగితే ఏం చేయాలి?", "సజెషన్ పంపండి"];
 
   var btn = document.createElement("button");
   btn.id = "nxb-btn"; btn.type = "button"; btn.setAttribute("aria-label", "NAVENXA సహాయం ఓపెన్ చేయండి"); btn.setAttribute("aria-expanded", "false");
@@ -412,6 +414,12 @@
           if (h.charAt(0) === "/" && h.indexOf("#") !== -1 && h.split("#")[0] === location.pathname) { setTimeout(function () { window.dispatchEvent(new HashChangeEvent("hashchange")); }, 0); if (window.innerWidth < 520) close(); }
         });
       });
+      if (a.suggest) {
+        var slot = document.createElement("div"); slot.style.marginTop = "10px"; wait.appendChild(slot);
+        (window.NXSuggest ? Promise.resolve() : new Promise(function (ok, bad) { var sc = document.createElement("script"); sc.src = "/assets/suggest.js"; sc.onload = ok; sc.onerror = bad; document.head.appendChild(sc); }))
+          .then(function () { window.NXSuggest.mount(slot, true); log.scrollTop = log.scrollHeight; })
+          .catch(function () { slot.innerHTML = '<a href="https://www.instagram.com/navenxaofficial/" target="_blank" rel="noopener">Instagram లో DM చేయండి</a>'; });
+      }
       if (a.chips) chips(CHIPS.slice(0, 4));
       log.scrollTop = log.scrollHeight;
     }).catch(function () { wait.innerHTML = "<p>లోడ్ అవ్వలేదు. ఇంటర్నెట్ చెక్ చేసి మళ్ళీ ప్రయత్నించండి.</p>"; });

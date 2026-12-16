@@ -360,7 +360,8 @@
 
     .send { padding: 48px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; align-items: center; }
     .send p { color: var(--muted); font-size: 17px; max-width: 520px; }
-    .send .btn-row { margin-top: 0; justify-content: flex-end; }
+    .send .btn-row { margin-top: 24px; justify-content: flex-start; }
+    .send { align-items: start; }
     .disclaimer { margin-top: 28px; font-size: 14px; color: var(--muted); max-width: 640px; }
     #videos h2 { margin-bottom: 10px; }
     a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
@@ -679,12 +680,13 @@
         <div class="glass send">
           <div>
             <h2>ఏ విషయం మీద వీడియో కావాలి?</h2>
-            <p>Subscribe చేసి రోజూ ఒక కొత్త విషయం నేర్చుకోండి. హెల్త్, డబ్బు, టెక్, సైన్స్, ఏదైనా సరే. మీకు తెలుసుకోవాలనిపించే విషయం Instagram లో DM చేయండి, లేదా వీడియో కింద కామెంట్ చేయండి. తర్వాతి వీడియో దాని మీదే కావచ్చు.</p>
+            <p>మీకు తెలుసుకోవాలనిపించే విషయం, సైట్ గురించి సజెషన్, ఏదైనా తప్పు కనిపిస్తే ఇక్కడ రాసి పంపండి. నేరుగా మాకు చేరుతుంది. తర్వాతి వీడియో దాని మీదే కావచ్చు.</p>
+            <div class="btn-row">
+              <a class="btn ghost" href="https://www.instagram.com/navenxaofficial/" target="_blank" rel="noopener">Instagram లో DM చేయండి</a>
+              <a class="btn ghost" href="https://www.youtube.com/@navenxa?sub_confirmation=1" target="_blank" rel="noopener">YouTube లో Subscribe</a>
+            </div>
           </div>
-          <div class="btn-row">
-            <a class="btn" href="https://www.instagram.com/navenxaofficial/" target="_blank" rel="noopener">Instagram లో DM చేయండి</a>
-            <a class="btn ghost" href="https://www.youtube.com/@navenxa?sub_confirmation=1" target="_blank" rel="noopener">YouTube లో Subscribe</a>
-          </div>
+          <div data-nx-suggest></div>
         </div>
       </div>
     </section>
@@ -976,6 +978,7 @@
       run();
     })();
   </script>
+  <script src="/assets/suggest.js" defer></script>
   <script src="/assets/nx-bot.js" defer></script>
 </body>
 </html>
