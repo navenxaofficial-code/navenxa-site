@@ -1,0 +1,27 @@
+/* NAVENXA logo: the one original logo for every page. Do not change sizes, font or colours here
+   without changing it everywhere. Markup:
+   <a class="nx-logo notranslate" translate="no" href="/" aria-label="Navenxa home"><svg ...></svg><span>NAVENXA</span></a> */
+a.nx-logo, div.nx-logo {
+  display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 6px; flex: 0 0 auto; margin: 0; padding: 0;
+  color: #FFFFFF; text-decoration: none; line-height: 1.6;
+  background: none; border: 0; box-shadow: none; text-transform: none; letter-spacing: normal;
+}
+.nx-logo svg { display: block; width: 60px; height: 60px; flex: 0 0 auto; margin: 0; }
+.nx-logo svg path { stroke: #FFFFFF; }
+.nx-logo svg circle { fill: #FF8C00; }
+.nx-logo span {
+  display: block; margin: 0; padding: 0;
+  font-family: "Oswald", "Noto Sans Telugu", Arial, sans-serif; font-weight: 700; font-style: normal;
+  font-size: 18px; letter-spacing: 0.22em; line-height: 1.6; text-transform: none; color: #FFFFFF;
+}
+.nx-logo:hover, .nx-logo:hover span { color: #FFFFFF; }
+.nx-logo:focus-visible { outline: 2px solid #FF8C00; outline-offset: 4px; border-radius: 6px; }
+@media (max-width: 760px) {
+  .nx-logo svg { width: 48px; height: 48px; }
+  .nx-logo span { font-size: 15px; }
+}
+@media print {
+  .nx-logo svg path { stroke: #000000; }
+  .nx-logo span { color: #000000; }
+}

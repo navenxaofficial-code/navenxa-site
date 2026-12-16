@@ -176,9 +176,11 @@ def write_page(movies, today):
   <meta property="og:description" content="ఏ తెలుగు సినిమా ఏ OTT లో ఉందో, రోజూ అప్‌డేట్ అయ్యే లిస్ట్.">
   <meta property="og:url" content="{SITE}/ott/">
   <meta property="og:image" content="{SITE}/navenxa-banner.png">
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDgwIDEwODAiPjxyZWN0IHdpZHRoPSIxMDgwIiBoZWlnaHQ9IjEwODAiIGZpbGw9IiMwMDAiLz48cGF0aCBkPSJNMzMwIDc2MCBMMzMwIDMyMCBMNzUwIDc2MCBMNzUwIDMyMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9Ijg2IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48Y2lyY2xlIGN4PSI3NTAiIGN5PSIyNTAiIHI9IjU4IiBmaWxsPSIjRkY4QzAwIi8+PC9zdmc+">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Noto+Sans+Telugu:wght@400;500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/logo.css">
   <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
   <style>
     :root {{ --bg:#14161B; --text:#fff; --muted:rgba(255,255,255,.68); --edge:rgba(255,255,255,.14); --accent:#FF8C00; --yellow:#FFD23F; }}
@@ -219,10 +221,7 @@ def write_page(movies, today):
 <body>
   <header>
     <div class="wrap">
-      <a class="brand" href="/" aria-label="Navenxa home">
-        <svg viewBox="0 0 1080 1080" aria-hidden="true"><path d="M330 760 L330 320 L750 760 L750 320" fill="none" stroke="#FFFFFF" stroke-width="86" stroke-linecap="round" stroke-linejoin="round"/><circle cx="750" cy="250" r="58" fill="#FF8C00"/></svg>
-        NAVENXA
-      </a>
+      <a class="nx-logo notranslate" translate="no" href="/" aria-label="Navenxa home"><svg viewBox="0 0 1080 1080" aria-hidden="true"><path d="M330 760 L330 320 L750 760 L750 320" fill="none" stroke="#FFFFFF" stroke-width="86" stroke-linecap="round" stroke-linejoin="round"/><circle cx="750" cy="250" r="58" fill="#FF8C00"/></svg><span>NAVENXA</span></a>
       <nav><a href="/">హోమ్</a><a class="hide-s" href="/#videos">వీడియోలు</a><a href="https://www.youtube.com/@navenxa?sub_confirmation=1" target="_blank" rel="noopener">Subscribe</a></nav>
     </div>
   </header>
@@ -246,6 +245,7 @@ def write_page(movies, today):
       <p>© {today.year} Navenxa</p>
     </div>
   </footer>
+  <script src="/assets/nx-bot.js" defer></script>
 </body>
 </html>
 """
@@ -262,6 +262,7 @@ def write_sitemap(today):
   <url><loc>{SITE}/ott/</loc><lastmod>{d}</lastmod><changefreq>daily</changefreq></url>
   <url><loc>{SITE}/calculators/</loc><lastmod>{d}</lastmod></url>
   <url><loc>{SITE}/food/</loc><lastmod>{d}</lastmod></url>
+  <url><loc>{SITE}/calendar/</loc><lastmod>{d}</lastmod></url>
 </urlset>
 """
     with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
