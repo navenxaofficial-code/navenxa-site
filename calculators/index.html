@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>EMI, FD, RD, SIP, PPF కాలిక్యులేటర్ తెలుగులో | NAVENXA</title>
-  <meta name="description" content="హోమ్ లోన్, పర్సనల్ లోన్, కార్ లోన్ EMI, ఫిక్స్‌డ్ డిపాజిట్ (FD), రికరింగ్ డిపాజిట్ (RD), SIP, PPF లెక్కలు సింపుల్ తెలుగులో. మీ నంబర్లు వేసి వెంటనే చూడండి.">
+  <title>EMI, FD, SIP, PPF, BMI, కేలరీ కాలిక్యులేటర్ తెలుగులో | NAVENXA</title>
+  <meta name="description" content="హోమ్ లోన్, పర్సనల్ లోన్, కార్ లోన్ EMI, ఫిక్స్‌డ్ డిపాజిట్ (FD), రికరింగ్ డిపాజిట్ (RD), SIP, PPF లెక్కలు, BMI, రోజుకు ఎన్ని కేలరీలు తినాలి, సింపుల్ తెలుగులో. మీ నంబర్లు వేసి వెంటనే చూడండి.">
   <link rel="canonical" href="https://navenxa.com/calculators/">
   <meta property="og:title" content="డబ్బు కాలిక్యులేటర్లు తెలుగులో: EMI, FD, RD, SIP, PPF | NAVENXA">
   <meta property="og:description" content="లోన్ EMI, FD, RD, SIP, PPF లెక్కలు సింపుల్ తెలుగులో.">
@@ -41,8 +41,11 @@
     form { display:grid; grid-template-columns:1fr 1fr; gap:14px 16px; align-content:start; }
     label { display:flex; flex-direction:column; gap:6px; font-size:14px; color:var(--muted); }
     label.full, .presets, .check { grid-column:1 / -1; }
+    select { width:100%; padding:11px 14px; border-radius:12px; border:1px solid var(--edge); background:#1d2027; color:var(--text); font:inherit; font-size:15px; }
+    .calc-hint { grid-column:1 / -1; font-size:13px; color:var(--muted); }
+    .how a { color:var(--accent); }
     input[type=number] { width:100%; padding:11px 14px; border-radius:12px; border:1px solid var(--edge); background:rgba(0,0,0,.35); color:var(--text); font:inherit; font-size:17px; }
-    input:focus { outline:none; border-color:var(--accent); }
+    input:focus, select:focus { outline:none; border-color:var(--accent); }
     .presets { display:flex; flex-wrap:wrap; gap:8px; }
     .presets button { font:inherit; font-size:14px; font-weight:600; padding:6px 14px; border-radius:999px; cursor:pointer; border:1px solid rgba(255,140,0,.45); background:rgba(255,140,0,.1); color:var(--accent); }
     .presets button[aria-pressed="true"] { background:var(--accent); color:#000; }
@@ -89,8 +92,8 @@
     </div>
   </header>
   <main class="wrap">
-    <h1>డబ్బు లెక్కలు, <span>సింపుల్ తెలుగులో</span></h1>
-    <p class="sub">లోన్ EMI, FD, RD, SIP, PPF. మీ నంబర్లు మార్చగానే లెక్క వెంటనే మారుతుంది. బ్యాంక్‌కి వెళ్ళే ముందు ఒకసారి మీరే చెక్ చేసుకోండి.</p>
+    <h1>డబ్బు, ఆరోగ్యం లెక్కలు <span>సింపుల్ తెలుగులో</span></h1>
+    <p class="sub">లోన్ EMI, FD, RD, SIP, PPF, BMI, కేలరీలు. మీ నంబర్లు మార్చగానే లెక్క వెంటనే మారుతుంది. బ్యాంక్‌కి వెళ్ళే ముందు ఒకసారి మీరే చెక్ చేసుకోండి.</p>
 
     <nav class="tabs" aria-label="కాలిక్యులేటర్లు">
       <a href="#emi">లోన్ EMI</a>
@@ -98,6 +101,8 @@
       <a href="#rd">రికరింగ్ డిపాజిట్ (RD)</a>
       <a href="#sip">SIP</a>
       <a href="#ppf">PPF</a>
+      <a href="#bmi">BMI</a>
+      <a href="#cal">రోజుకు ఎన్ని కేలరీలు?</a>
     </nav>
 
     <!-- EMI -->
@@ -211,6 +216,59 @@
       <p class="how"><strong>ఎలా లెక్కిస్తారు:</strong> PPF వడ్డీ ఏడాదికి ఒకసారి కలుపుతారు. ఏప్రిల్ 5 లోపు డబ్బు వేస్తే ఆ ఏడాది మొత్తానికి వడ్డీ వస్తుంది, ఇక్కడ అలాగే లెక్కించాం. అక్టోబర్ నుంచి డిసెంబర్ 2026 వరకు ప్రభుత్వ రేటు 7.1%. ప్రభుత్వం ప్రతి 3 నెలలకు రేటు సమీక్షిస్తుంది.</p>
     </section>
 
+    <!-- BMI -->
+    <section class="calc" id="bmi">
+      <h2>BMI కాలిక్యులేటర్</h2>
+      <p class="lead">మీ బరువు, ఎత్తుకి సరిపోతుందో లేదో చూసే సింపుల్ లెక్క. భారతీయులకు సరిపోయే లిమిట్స్‌తో.</p>
+      <div class="box">
+        <form onsubmit="return false;">
+          <label>బరువు (కిలోలు)<input type="number" name="kg" value="70" min="20" max="250" step="0.5" inputmode="decimal"></label>
+          <label>ఎత్తు (సెం.మీ.)<input type="number" name="cm" value="170" min="100" max="230" step="1" inputmode="numeric"></label>
+          <p class="calc-hint">అడుగుల్లో తెలుసా? 5 అడుగుల 6 అంగుళాలు = 168 సెం.మీ. (1 అంగుళం = 2.54 సెం.మీ.)</p>
+        </form>
+        <div class="out" aria-live="polite">
+          <div class="big"><span>మీ BMI</span><strong data-o="bmi"></strong><small data-o="cls"></small></div>
+          <div class="row"><span>మీ ఎత్తుకి ఆరోగ్యకరమైన బరువు</span><strong data-o="range"></strong></div>
+          <p class="tip" data-o="tip"></p>
+        </div>
+      </div>
+      <p class="how"><strong>ఎలా లెక్కిస్తారు:</strong> BMI = బరువు (కిలోలు) ÷ ఎత్తు (మీటర్లు)². భారతీయులకు అదే BMI దగ్గర పొట్ట కొవ్వు, షుగర్ రిస్క్ ఎక్కువ. అందుకే WHO ఆసియా-పసిఫిక్ (2000), ఇండియా కన్సెన్సస్ (2009) గైడ్‌లైన్స్ ప్రకారం 23 నుంచి 24.9 అధిక బరువు, 25 దాటితే ఊబకాయం. 18.5 నుంచి 22.9 నార్మల్ (WHO అంతర్జాతీయ లిమిట్స్: 25 నుంచి అధిక బరువు, 30 నుంచి ఊబకాయం). BMI కండరాలు, కొవ్వు తేడా చూపించదు. నడుము చుట్టుకొలత కూడా చూడండి: మగవాళ్ళకి 90 సెం.మీ., ఆడవాళ్ళకి 80 సెం.మీ. దాటకూడదు.</p>
+    </section>
+
+    <!-- Calories -->
+    <section class="calc" id="cal">
+      <h2>రోజుకు ఎన్ని కేలరీలు తినాలి?</h2>
+      <p class="lead">బరువు తగ్గాలన్నా, పెరగాలన్నా, ఇలాగే ఉండాలన్నా రోజుకు దాదాపు ఎన్ని కేలరీలు అవసరమో.</p>
+      <div class="box">
+        <form onsubmit="return false;">
+          <div class="presets" role="group" aria-label="మీరు">
+            <button type="button" data-sex="m" aria-pressed="true">మగ</button>
+            <button type="button" data-sex="f" aria-pressed="false">ఆడ</button>
+          </div>
+          <label>వయసు (ఏళ్ళు)<input type="number" name="age" value="30" min="15" max="90" step="1" inputmode="numeric"></label>
+          <label>బరువు (కిలోలు)<input type="number" name="kg" value="70" min="30" max="250" step="0.5" inputmode="decimal"></label>
+          <label>ఎత్తు (సెం.మీ.)<input type="number" name="cm" value="170" min="120" max="230" step="1" inputmode="numeric"></label>
+          <label class="full">రోజూ ఎంత కదులుతారు?<select name="act">
+            <option value="1.2">ఎక్కువ కూర్చునే పని, వ్యాయామం లేదు</option>
+            <option value="1.375" selected>వారానికి 1 నుంచి 3 రోజులు నడక/వ్యాయామం</option>
+            <option value="1.55">వారానికి 3 నుంచి 5 రోజులు వ్యాయామం</option>
+            <option value="1.725">రోజూ గట్టి వ్యాయామం</option>
+            <option value="1.9">శారీరక శ్రమ పని + వ్యాయామం</option>
+          </select></label>
+        </form>
+        <div class="out" aria-live="polite">
+          <div class="big"><span>బరువు ఇలాగే ఉండాలంటే (రోజుకు)</span><strong data-o="keep"></strong></div>
+          <div class="row"><span>నెమ్మదిగా తగ్గాలంటే (వారానికి ~0.25 కిలో)</span><strong data-o="lose1"></strong></div>
+          <div class="row"><span>తగ్గాలంటే (వారానికి ~0.5 కిలో)</span><strong data-o="lose2"></strong></div>
+          <div class="row"><span>పెరగాలంటే (వారానికి ~0.25 కిలో)</span><strong data-o="gain1"></strong></div>
+          <div class="row"><span>పెరగాలంటే (వారానికి ~0.5 కిలో)</span><strong data-o="gain2"></strong></div>
+          <div class="row"><span>రోజుకు కావాల్సిన ప్రోటీన్ (దాదాపు)</span><strong data-o="prot"></strong></div>
+          <p class="tip" data-o="tip"></p>
+        </div>
+      </div>
+      <p class="how"><strong>ఎలా లెక్కిస్తారు:</strong> ముందు Mifflin-St Jeor ఫార్ములాతో శరీరం విశ్రాంతిలో వాడే కేలరీలు (BMR): మగవాళ్ళకి 10 × బరువు + 6.25 × ఎత్తు − 5 × వయసు + 5, ఆడవాళ్ళకి చివర −161. దాన్ని మీరు కదిలే దాన్ని బట్టి 1.2 నుంచి 1.9 తో గుణిస్తారు. రోజుకు దాదాపు 500 కేలరీలు తక్కువ తింటే వారానికి అర కిలో తగ్గుతారు. ప్రోటీన్: ICMR-NIN ప్రకారం కిలో బరువుకి 0.83 గ్రాములు, ఎక్కువగా అన్నం/పప్పు మీద ఆధారపడే డైట్‌కి 1 గ్రాము. ఏ ఆహారంలో ఎన్ని కేలరీలో <a href="/food/">ఆహారం న్యూట్రిషన్ పేజీ</a>లో చూడండి. షుగర్, BP, థైరాయిడ్ లాంటివి ఉంటే డాక్టర్/డైటీషియన్ సలహా తీసుకోండి.</p>
+    </section>
+
     <div class="more">
       <a href="/#calc"><strong>ఇల్లు కొనాలా? అద్దెకి ఉండాలా?</strong><span>EMI vs అద్దె + SIP, 20 ఏళ్ళ లెక్క. తులసి, డాలీ కథలోని లెక్క.</span></a>
       <a href="https://www.youtube.com/@navenxa?sub_confirmation=1" target="_blank" rel="noopener"><strong>డబ్బు గురించి వీడియోలు</strong><span>EMI, పొదుపు, SIP గురించి సింపుల్ తెలుగు వీడియోలు. Subscribe చేయండి.</span></a>
@@ -218,7 +276,7 @@
     <p class="note">ఈ కాలిక్యులేటర్లు అవగాహన కోసం మాత్రమే. అసలు వడ్డీ, ఛార్జీలు, టాక్స్ బ్యాంక్‌ని, స్కీమ్‌ని బట్టి మారుతాయి. పెద్ద నిర్ణయం తీసుకునే ముందు బ్యాంక్‌తో లేదా ఆర్థిక నిపుణుడితో మాట్లాడండి.</p>
   </main>
   <footer>
-    <div class="wrap">© 2026 Navenxa. <a href="/">navenxa.com</a></div>
+    <div class="wrap">© 2026 Navenxa. All rights reserved. <a href="/">navenxa.com</a></div>
   </footer>
   <script>
     (function () {
@@ -275,6 +333,31 @@
           for (var k = 0; k < y; k++) bal = (bal + D) * (1 + rate / 100);
           o.mat.textContent = both(bal); o.inv.textContent = both(D * y); o.int.textContent = both(bal - D * y);
           o.tip.textContent = num(f, "amt") > 150000 ? "PPF లో ఏడాదికి ₹1,50,000 కంటే ఎక్కువ వేయలేరు. అందుకే ₹1,50,000 తో లెక్కించాం." : "నెలకి దాదాపు " + inr(D / 12) + " పక్కన పెడితే ఇది అవుతుంది. సెక్షన్ 80C (పాత టాక్స్ విధానం) లో కూడా లాభం ఉంటుంది.";
+        }        ,
+        bmi: function (f, o) {
+          var kg = num(f, "kg"), m = num(f, "cm") / 100, b = m > 0 ? kg / (m * m) : 0;
+          var c = b < 18.5 ? ["తక్కువ బరువు", "mid"] : b < 23 ? ["నార్మల్", "ok"] : b < 25 ? ["అధిక బరువు (ఇండియా లిమిట్)", "mid"] : ["ఊబకాయం (ఇండియా లిమిట్)", "bad"];
+          o.bmi.textContent = b.toFixed(1);
+          o.cls.textContent = c[0];
+          o.range.textContent = Math.round(18.5 * m * m) + " నుంచి " + Math.round(22.9 * m * m) + " కిలోలు";
+          var hi = 22.9 * m * m, lo = 18.5 * m * m;
+          o.tip.textContent = kg > hi ? "నార్మల్ రేంజ్‌కి దాదాపు " + Math.round(kg - hi) + " కిలోలు తగ్గాలి. నెలకి 2 కిలోలు తగ్గడం సేఫ్ వేగం." :
+            kg < lo ? "నార్మల్ రేంజ్‌కి దాదాపు " + Math.round(lo - kg) + " కిలోలు పెరగాలి. ప్రోటీన్ ఉన్న ఆహారం పెంచండి." : "మీ బరువు మీ ఎత్తుకి సరిగ్గా ఉంది. ఇలాగే కొనసాగించండి.";
+        },
+        cal: function (f, o) {
+          var sec = document.getElementById("cal"), sex = sec.querySelector('[data-sex][aria-pressed="true"]').getAttribute("data-sex");
+          var kg = num(f, "kg"), cm = num(f, "cm"), age = num(f, "age"), act = parseFloat(f.elements.act.value);
+          var bmr = 10 * kg + 6.25 * cm - 5 * age + (sex === "m" ? 5 : -161), tdee = bmr * act;
+          var floor = sex === "m" ? 1500 : 1200;
+          function r(v) { return Math.round(v / 10) * 10; }
+          function low(v) { return v < floor ? r(floor) + " (ఇంతకంటే తగ్గించకండి)" : r(v) + " కేలరీలు"; }
+          o.keep.textContent = r(tdee) + " కేలరీలు";
+          o.lose1.textContent = low(tdee - 250);
+          o.lose2.textContent = low(tdee - 500);
+          o.gain1.textContent = r(tdee + 250) + " కేలరీలు";
+          o.gain2.textContent = r(tdee + 500) + " కేలరీలు";
+          o.prot.textContent = Math.round(kg * 0.8) + " నుంచి " + Math.round(kg) + " గ్రాములు";
+          o.tip.textContent = "మీ శరీరం విశ్రాంతిలోనే రోజుకు దాదాపు " + r(bmr) + " కేలరీలు వాడుతుంది (BMR). బరువు తగ్గాలంటే తినడం తగ్గించడంతో పాటు నడక పెంచడం మేలు. రోజుకు " + floor + " కేలరీల కంటే తక్కువ తినడం డాక్టర్ సలహా లేకుండా చేయకండి.";
         }
       };
       function span(m) { var y = Math.floor(m / 12), r = m % 12; return (y ? y + " ఏళ్ళ" : "") + (y && r ? " " : "") + (r ? r + " నెలలు" : (y ? "ు" : "")); }
@@ -285,11 +368,10 @@
         var sec = document.getElementById(id), f = sec.querySelector("form"), o = {};
         sec.querySelectorAll("[data-o]").forEach(function (el) { o[el.getAttribute("data-o")] = el; });
         function run() { calcs[id](f, o); }
-        f.addEventListener("input", run);
+        f.addEventListener("input", run); f.addEventListener("change", run);
         sec.querySelectorAll(".presets button").forEach(function (b) {
           b.addEventListener("click", function () {
-            var p = b.getAttribute("data-p").split(",");
-            f.elements.amt.value = p[0]; f.elements.rate.value = p[1]; f.elements.yrs.value = p[2];
+            if (b.hasAttribute("data-p")) { var p = b.getAttribute("data-p").split(","); f.elements.amt.value = p[0]; f.elements.rate.value = p[1]; f.elements.yrs.value = p[2]; }
             sec.querySelectorAll(".presets button").forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
             run();
           });
