@@ -1,5 +1,5 @@
 {
- "updated": "18 Dec 2026",
+ "updated": "19 Dec 2026",
  "items": [
   {
    "title": "Modern Missamma",
@@ -10,11 +10,19 @@
    "poster": "https://image.tmdb.org/t/p/w92/ydzcGS9KTMbifTeShHGOPdOd7k3.jpg"
   },
   {
+   "title": "ENE Repeat",
+   "providers": [
+    "Netflix"
+   ],
+   "label": "OTT లో: 17 Dec 2026",
+   "poster": "https://image.tmdb.org/t/p/w92/qMBlRfQNusaUhhBAIcHmforVTW5.jpg"
+  },
+  {
    "title": "Dark Chocolate",
    "providers": [
     "Amazon Prime Video"
    ],
-   "label": "OTT లో: 17 Dec 2026",
+   "label": "OTT లో: 15 Dec 2026",
    "poster": "https://image.tmdb.org/t/p/w92/7EbyyzupVchdlo98HYHx1c17cKT.jpg"
   },
   {
@@ -40,7 +48,7 @@
     "Sony Liv"
    ],
    "label": "OTT లో: 11 Dec 2026",
-   "poster": "https://image.tmdb.org/t/p/w92/cud7NYBCaB5nmljeBGGPnrjYlMj.jpg"
+   "poster": "https://image.tmdb.org/t/p/w92/hUeIDfVjwiTKUOVHE95IoTd04bh.jpg"
   },
   {
    "title": "Bhogi",
@@ -57,14 +65,6 @@
    ],
    "label": "OTT లో: 10 Dec 2026",
    "poster": "https://image.tmdb.org/t/p/w92/3KrtkdQJa8QHnydwBOaaQ9oW3Lk.jpg"
-  },
-  {
-   "title": "Srimathi",
-   "providers": [
-    "Zee5"
-   ],
-   "label": "OTT లో: 4 Dec 2026",
-   "poster": "https://image.tmdb.org/t/p/w92/9InqxdLj1dPNosFTzBTnLnfeB49.jpg"
   }
  ]
 }
