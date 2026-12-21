@@ -16,6 +16,31 @@
   <meta name="twitter:title" content="NAVENXA | తెలుగులో Educational వీడియోలు">
   <meta name="twitter:image" content="https://navenxa.com/navenxa-banner.png">
   <meta name="description" content="హెల్త్, డబ్బు, టెక్, సైన్స్, రోజువారీ విషయాలు. మనకు ఉపయోగపడేవి సింపుల్ తెలుగులో, సోర్స్‌తో, అప్పుడప్పుడు చిన్న కథలతో చెప్పే వీడియోలు.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "name": "NAVENXA",
+        "url": "https://navenxa.com/",
+        "logo": "https://navenxa.com/navenxa-banner.png",
+        "sameAs": [
+          "https://www.youtube.com/@navenxa",
+          "https://www.youtube.com/@NavenxaStories",
+          "https://www.instagram.com/navenxaofficial/",
+          "https://whatsapp.com/channel/0029Vb9wc0p9Gv7drldlnc2o"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "name": "NAVENXA",
+        "url": "https://navenxa.com/",
+        "inLanguage": "te"
+      }
+    ]
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;500;600&family=Noto+Sans+Telugu:wght@400;500;700&display=swap" rel="stylesheet">
@@ -210,6 +235,9 @@
     .vcard .go { color: var(--accent); font-size: 14px; font-weight: 600; letter-spacing: 0.02em; text-transform: none; margin-top: 4px; }
 
     .vrow-title { font-family: "Oswald", "Noto Sans Telugu", Arial, sans-serif; font-size: 20px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin: 6px 0 16px; }
+    .vtabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+    .vtab { font: inherit; font-size: 14px; font-weight: 600; padding: 8px 18px; border-radius: 999px; cursor: pointer; border: 1px solid var(--edge); background: rgba(255,255,255,0.05); color: var(--muted); transition: all .2s ease; }
+    .vtab[aria-pressed="true"] { background: var(--accent); color: #000; border-color: var(--accent); }
     .video-grid.shorts { grid-template-columns: repeat(auto-fill, minmax(180px, 220px)); }
     .video-grid.shorts .vcard img { aspect-ratio: 9 / 16; }
     .video-grid.shorts .vcard h3 { font-size: 17px; }
@@ -542,11 +570,15 @@
     <section id="videos">
       <div class="wrap">
         <h2>తాజా వీడియోలు</h2>
-        <p class="meta" style="font-size:18px; margin-bottom:34px;">ప్రతి వారం కొత్త వీడియోలు. ఒక్కో నమ్మకం వెనక అసలు నిజం.</p>
+        <p class="meta" style="font-size:18px; margin-bottom:20px;">ప్రతి వారం కొత్త వీడియోలు. సింపుల్ తెలుగులో ఎడ్యుకేషన్, కథలు.</p>
+        <div class="vtabs" id="video-tabs" role="group" aria-label="YouTube ఛానెల్స్">
+          <button type="button" class="vtab" data-ch="navenxa" aria-pressed="true">NAVENXA (హెల్త్ &amp; ఎడ్యుకేషన్)</button>
+          <button type="button" class="vtab" data-ch="stories" aria-pressed="false">Navenxa Stories (కథలు, డబ్బు &amp; టెక్)</button>
+        </div>
         <div id="latest-videos" aria-live="polite">
           <p class="meta">వీడియోలు లోడ్ అవుతున్నాయి...</p>
         </div>
-        <div class="btn-row"><a class="btn" href="https://www.youtube.com/@navenxa/videos" target="_blank" rel="noopener">అన్ని వీడియోలు YouTube లో</a></div>
+        <div class="btn-row"><a id="all-videos-btn" class="btn" href="https://www.youtube.com/@navenxa/videos" target="_blank" rel="noopener">అన్ని వీడియోలు YouTube లో</a></div>
       </div>
     </section>
 
@@ -727,31 +759,54 @@
 
   <script>
     (function () {
-      var CHANNEL_ID = "UCTNHMGxOIB8P5uA3OqU7CjQ";
-      var FEED = "https://www.youtube.com/feeds/videos.xml?channel_id=" + CHANNEL_ID;
-      var API = "https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent(FEED);
-      var KEY = "navenxa-latest-videos-v2";
-      var TTL = 3 * 60 * 60 * 1000;
       var box = document.getElementById("latest-videos");
+      var tabs = document.getElementById("video-tabs");
+      var allBtn = document.getElementById("all-videos-btn");
+      var dataRef = null;
+      var active = "navenxa";
 
       function esc(t) { var d = document.createElement("div"); d.textContent = t; return d.innerHTML; }
-      function decode(t) { var x = document.createElement("textarea"); x.innerHTML = t || ""; return x.value; }
-      function vid(link) { var m = link.match(/(?:v=|shorts\/)([\w-]{6,})/); return m ? m[1] : ""; }
-      function isShort(v) { return /\/shorts\//.test(v.link) || /#shorts/i.test(v.title); }
+      function vid(link) { var m = (link || "").match(/(?:v=|shorts\/)([\w-]{6,})/); return m ? m[1] : ""; }
+      function isShort(v) { return Boolean(v.short) || /\/shorts\//.test(v.link) || /#shorts/i.test(v.title); }
+
+      function fmtNum(n) {
+        if (!n) return "";
+        if (n >= 1000000) return (n / 1000000).toFixed(1).replace(/\.0$/, "") + "M";
+        if (n >= 1000) return (n / 1000).toFixed(1).replace(/\.0$/, "") + "K";
+        return String(n);
+      }
 
       function card(v) {
-        var title = decode(v.title).replace(/\s*#shorts\b/ig, "").trim();
-        var date = new Date(v.pubDate.replace(" ", "T") + "Z").toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+        var title = (v.title || "").replace(/\s*#shorts\b/ig, "").trim();
+        var dt = v.pubDate ? new Date(v.pubDate) : null;
+        var date = dt && !isNaN(dt) ? dt.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) : "";
+        var stats = [date];
+        if (v.views > 0) stats.push(fmtNum(v.views) + " views");
+        if (v.likes > 0) stats.push(fmtNum(v.likes) + " likes");
         var thumb = v.thumbnail || ("https://i.ytimg.com/vi/" + vid(v.link) + "/hqdefault.jpg");
         return '<a class="vcard glass" href="' + esc(v.link) + '" target="_blank" rel="noopener">' +
                  '<img src="' + esc(thumb) + '" alt="' + esc(title) + '" loading="lazy">' +
                  '<div class="body"><h3>' + esc(title) + '</h3>' +
-                 '<div class="meta">' + esc(date) + '</div>' +
+                 '<div class="meta">' + esc(stats.filter(Boolean).join(" · ")) + '</div>' +
                  '<span class="go">వీడియో చూడండి</span></div></a>';
       }
 
-      function render(items) {
-        if (!items || !items.length) { fallback(); return; }
+      function fallback(url) {
+        var href = url || "https://www.youtube.com/@navenxa";
+        box.innerHTML = '<div class="glass" style="padding:34px;"><p class="meta">వీడియోలు లోడ్ కాలేదు. <a class="go" href="' + esc(href) + '" target="_blank" rel="noopener" style="color:var(--accent);">YouTube లో చూడండి →</a></p></div>';
+      }
+
+      function renderChannel(chKey) {
+        active = chKey;
+        if (tabs) {
+          tabs.querySelectorAll(".vtab").forEach(function (b) {
+            b.setAttribute("aria-pressed", String(b.getAttribute("data-ch") === chKey));
+          });
+        }
+        var ch = dataRef && dataRef.channels && dataRef.channels[chKey];
+        if (allBtn && ch && ch.url) allBtn.href = ch.url + "/videos";
+        var items = ch && ch.items;
+        if (!items || !items.length) { fallback(ch && ch.url); return; }
         var longs = items.filter(function (v) { return !isShort(v); }).slice(0, 3);
         var shorts = items.filter(isShort).slice(0, 3);
         var html = "";
@@ -760,21 +815,19 @@
         box.innerHTML = html;
       }
 
-      function fallback() {
-        box.innerHTML = '<div class="glass" style="padding:34px;"><p class="meta">వీడియోలు లోడ్ కాలేదు. <a class="go" href="https://www.youtube.com/channel/UCTNHMGxOIB8P5uA3OqU7CjQ" target="_blank" rel="noopener" style="color:var(--accent);">YouTube లో చూడండి →</a></p></div>';
+      if (tabs) {
+        tabs.addEventListener("click", function (e) {
+          var btn = e.target.closest(".vtab");
+          if (btn && dataRef) renderChannel(btn.getAttribute("data-ch"));
+        });
       }
 
-      try {
-        var cached = JSON.parse(localStorage.getItem(KEY) || "null");
-        if (cached && (Date.now() - cached.time) < TTL) { render(cached.items); return; }
-      } catch (e) {}
-
-      fetch(API).then(function (r) { return r.json(); }).then(function (data) {
-        if (data && data.status === "ok" && data.items) {
-          try { localStorage.setItem(KEY, JSON.stringify({ time: Date.now(), items: data.items })); } catch (e) {}
-          render(data.items);
+      fetch("/videos.json").then(function (r) { return r.json(); }).then(function (data) {
+        if (data && data.channels) {
+          dataRef = data;
+          renderChannel(active);
         } else { fallback(); }
-      }).catch(fallback);
+      }).catch(function () { fallback(); });
     })();
   </script>
 

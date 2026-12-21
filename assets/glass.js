@@ -35,7 +35,13 @@
       b.addEventListener("click", function () { set(o[0]); });
       g.appendChild(b);
     });
-    host.classList.add("nx-gs-host", host.querySelector(".lang-tile") ? "nx-gs-lang" : "nx-gs-push");
+    host.classList.add("nx-gs-host", "nx-gs-lang");
+    if (!document.querySelector('script[src*="/assets/translate.js"]')) {
+      var ts = document.createElement("script");
+      ts.src = "/assets/translate.js";
+      ts.defer = true;
+      document.head.appendChild(ts);
+    }
     var cs = getComputedStyle(host);
     g.style.top = (parseFloat(cs.paddingTop) || 0) + "px";
     g.style.right = (parseFloat(cs.paddingRight) || 0) + "px";

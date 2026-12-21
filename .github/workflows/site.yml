@@ -31,18 +31,23 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Fetch YouTube RSS feeds
+        run: python scripts/build_videos.py
+
       - name: Fetch Telugu OTT movies from TMDB
         if: ${{ env.TMDB_TOKEN != '' }}
         run: python scripts/build_ott.py
 
       - name: Save the new list in the repo
-        if: ${{ env.TMDB_TOKEN != '' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add ott.json ott/index.html data/ott_seen.json sitemap.xml
+          git add videos.json
+          if [ -n "${{ env.TMDB_TOKEN }}" ]; then
+            git add ott.json ott/index.html data/ott_seen.json sitemap.xml
+          fi
           if ! git diff --cached --quiet; then
-            git commit -m "Daily OTT list update"
+            git commit -m "Daily site data update"
             git pull --rebase
             git push
           fi
