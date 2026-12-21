@@ -95,6 +95,12 @@
     .wk-meal { font-size:14px; display:flex; flex-direction:column; gap:2px; }
     .wk-meal b { font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.06em; }
     .wk-meal span { color:var(--text); }
+    .wk-rec { margin-top:4px; padding:8px 10px; border-radius:10px; background:rgba(255,140,0,.08); border-left:3px solid var(--accent); font-size:13px; }
+    .wk-rec strong { display:block; color:var(--yellow); font-size:13px; }
+    .wk-rec small { color:var(--muted); font-size:12px; }
+    .item-pic { width:40px; height:40px; aspect-ratio:1/1; border-radius:10px; display:inline-grid; place-items:center; font-size:21px; flex:none; border:1px solid var(--edge); background:rgba(255,255,255,.06); }
+    .item-cell { display:flex; align-items:center; gap:10px; }
+    .plan-list li { align-items:center; }
     footer { border-top:1px solid var(--edge); padding:26px 0 40px; margin-top:30px; font-size:13px; color:var(--muted); }
     @media (max-width:780px) { .chart-grid { grid-template-columns:1fr; } .panel { padding:18px; } }
     @media (max-width:520px) { header nav a.hide-s { display:none; } }
@@ -186,6 +192,39 @@
       function esc(t) { var d = document.createElement("div"); d.textContent = t; return d.innerHTML; }
       function f1(v) { return v >= 100 ? Math.round(v) : (Math.round(v * 10) / 10); }
       function idx(name) { for (var i = 0; i < FOODS.length; i++) if (FOODS[i].te === name) return i; return 0; }
+      var PIC_MAP = {
+        "బియ్యం":"🍚","దంపుడు":"🍚","గోధుమ":"🫓","రాగులు":"🥣","జొన్నలు":"🌾","చిరుధాన్యాలు":"🌾","ఓట్స్":"🥣",
+        "కందిపప్పు":"🍲","పెసలు":"🫘","శనగలు":"🫘","మినుములు":"🫘","మసూర్":"🍲","రాజ్మా":"🫘","సోయాబీన్":"🫘","వేరుశనగ":"🥜",
+        "ఆలుగడ్డ":"🥔","ఉల్లిపాయ":"🧅","టమాటా":"🍅","వంకాయ":"🍆","బెండకాయ":"🥬","క్యాబేజీ":"🥬","క్యాలీఫ్లవర్":"🥦","క్యారెట్":"🥕",
+        "సొరకాయ":"🥒","కాకరకాయ":"🥒","మునక్కాయ":"🥬","బఠానీ":"🫛","బీట్":"🍠","చిలగడ":"🍠",
+        "పాలకూర":"🥬","తోటకూర":"🥬","మునగ ఆకు":"🌿","కొత్తిమీర":"🌿",
+        "అరటి":"🍌","మామిడి":"🥭","జామ":"🍐","బొప్పాయి":"🍈","ఆపిల్":"🍎","కమలా":"🍊","దానిమ్మ":"🍎","ద్రాక్ష":"🍇","పుచ్చకాయ":"🍉","కొబ్బరి":"🥥",
+        "బాదం":"🌰","జీడిపప్పు":"🌰","నువ్వులు":"🫘","అవిసె":"🌱",
+        "పాలు":"🥛","పెరుగు":"🥣","నెయ్యి":"🧈","టోఫు":"🧈","పనీర్":"🧀",
+        "కోడిగుడ్డు":"🥚","చికెన్":"🍗","మటన్":"🥩","గొర్రె":"🥩","చేప":"🐟","క్యాట్":"🐟"
+      };
+      var GRP_BG = { grain:"rgba(255,210,63,.14)", pulse:"rgba(255,140,0,.14)", vegetable:"rgba(47,191,113,.14)", leafy:"rgba(47,191,113,.18)", fruit:"rgba(244,114,182,.14)", nut:"rgba(167,139,250,.14)", dairy:"rgba(91,192,235,.14)", egg:"rgba(255,210,63,.18)", chicken:"rgba(229,50,45,.16)", mutton:"rgba(229,50,45,.18)", fish:"rgba(91,192,235,.18)" };
+      function foodPic(f) {
+        var icon = "🍽️";
+        Object.keys(PIC_MAP).some(function (k) { if (f.te.indexOf(k) !== -1) { icon = PIC_MAP[k]; return true; } return false; });
+        return '<span class="item-pic" style="background:' + (GRP_BG[f.grp] || "rgba(255,255,255,.06)") + '" aria-hidden="true">' + icon + '</span>';
+      }
+      function recipeFor(items, isNonVeg) {
+        var names = items.map(function (x) { return x.f.te.split(" (")[0]; });
+        var has = function (k) { return items.some(function (x) { return x.f.te.indexOf(k) !== -1 || x.f.grp === k; }); };
+        var title = names.slice(0, 2).join(" + ") + " హెల్దీ బౌల్";
+        var tip = "తక్కువ నూనెతో ఉడికించి/గ్రిల్ చేసి తాజా కూరగాయలతో తీసుకోండి.";
+        if (has("చికెన్")) { title = "గ్రిల్డ్ పెప్పర్ చికెన్ & వెజిటబుల్ బౌల్"; tip = "చికెన్‌కి అల్లం-వెల్లుల్లి, మిరియాలు రాసి తక్కువ నూనెలో పాన్-గ్రిల్ చేయండి."; }
+        else if (has("చేప") || has("క్యాట్")) { title = "తవా మసాలా ఫిష్ & స్టీమ్డ్ మీల్"; tip = "చేప ముక్కలకు పసుపు, కారం, నిమ్మరసం రాసి తవాపై కాల్చండి."; }
+        else if (has("మటన్") || has("గొర్రె")) { title = "హోమ్‌స్టైల్ మటన్ కర్రీ & రైస్/రోటీ"; tip = "తక్కువ నూనెతో ప్రెజర్ కుకర్‌లో ఉడికించి ఆకుకూర జత చేయండి."; }
+        else if (has("కోడిగుడ్డు")) { title = "మసాలా ఎగ్ ఆమ్లెట్ / బాయిల్డ్ ఎగ్స్"; tip = "ఉల్లిపాయ, టమాటా, పాలకూర కలిపి ఎగ్ ఆమ్లెట్ లేదా ఉడికించిన గుడ్లు."; }
+        else if (has("పనీర్")) { title = "లో-ఆయిల్ పనీర్ భుర్జీ / టిక్కా బౌల్"; tip = "పనీర్‌ని టమాటా, ఉల్లిపాయ, జీలకర్రతో తక్కువ నూనెలో వేయించండి."; }
+        else if (has("రాగులు") || has("ఓట్స్")) { title = "రాగి జావ / ఓట్స్ ప్రోటీన్ బౌల్"; tip = "పాలు లేదా నీళ్ళతో ఉడికించి గింజలు/పండ్లు కలపండి."; }
+        else if (has("కందిపప్పు") || has("పెసలు") || has("శనగలు")) { title = "పప్పు + ఆకుకూర కిచిడీ / కర్రీ"; tip = "పప్పుతో పాలకూర/టమాటా కలిపి అన్నం లేదా చపాతీతో తినండి."; }
+        var tk=0, tp=0, tc=0, tf=0, tfib=0;
+        items.forEach(function (x) { var m = x.g / 100; tk += x.f.kcal*m; tp += x.f.protein*m; tc += x.f.carbs*m; tf += x.f.fat*m; tfib += x.f.fiber*m; });
+        return { title: title, tip: tip, kcal: Math.round(tk), p: f1(tp), c: f1(tc), f: f1(tf), fib: f1(tfib) };
+      }
 
       // Mode switch
       document.querySelectorAll(".mode-tabs button").forEach(function (b) {
@@ -267,7 +306,7 @@
         tbl.innerHTML = '<tr><th>ఆహారం</th><th>గ్రాములు</th><th>కేలరీలు</th><th>ప్రోటీన్</th><th>కార్బ్స్</th><th>ఫ్యాట్</th><th></th></tr>' +
           chart.map(function (it, i) {
             var f = FOODS[it.idx], m = it.g / 100;
-            return '<tr><td>' + esc(f.te) + '</td><td><input type="number" min="5" max="2000" step="5" value="' + it.g + '" data-cg="' + i + '"></td>' +
+            return '<tr><td><div class="item-cell">' + foodPic(f) + '<span>' + esc(f.te) + '</span></div></td><td><input type="number" min="5" max="2000" step="5" value="' + it.g + '" data-cg="' + i + '"></td>' +
               '<td>' + Math.round(f.kcal * m) + '</td><td>' + f1(f.protein * m) + ' g</td><td>' + f1(f.carbs * m) + ' g</td><td>' + f1(f.fat * m) + ' g</td>' +
               '<td><button type="button" class="rm" data-crm="' + i + '" aria-label="తొలగించు">×</button></td></tr>';
           }).join("");
@@ -358,11 +397,13 @@
           var lis = pl.items.map(function (it) {
             var f = FOODS[it.idx], m = it.g / 100;
             tk += f.kcal * m; tp += f.protein * m; tc += f.carbs * m; tf += f.fat * m;
-            return '<li><span>' + esc(f.te) + ' (' + it.g + ' g)</span><b>' + Math.round(f.kcal * m) + ' kcal</b></li>';
+            return '<li><div class="item-cell">' + foodPic(f) + '<span>' + esc(f.te) + ' (' + it.g + ' g)</span></div><b>' + Math.round(f.kcal * m) + ' kcal</b></li>';
           }).join("");
+          var rec = recipeFor(pl.items.map(function (it) { return { f: FOODS[it.idx], g: it.g }; }), tKind !== "veg");
           return '<article class="plan-card"><h3>' + pl.title + '<small>' + Math.round(tk) + ' / ' + target + ' kcal</small></h3>' +
             '<ul class="plan-list">' + lis + '</ul>' +
-            '<div class="plan-meta"><span>ప్రోటీన్ <b>' + f1(tp) + 'g</b></span><span>కార్బ్స్ <b>' + f1(tc) + 'g</b></span><span>ఫ్యాట్ <b>' + f1(tf) + 'g</b></span></div>' +
+            '<div class="wk-rec"><strong>వంటకం: ' + esc(rec.title) + '</strong><small>' + esc(rec.tip) + '</small></div>' +
+            '<div class="plan-meta"><span>ప్రోటీన్ <b>' + f1(tp) + 'g</b></span><span>కార్బ్స్ <b>' + f1(tc) + 'g</b></span><span>ఫ్యాట్ <b>' + f1(tf) + 'g</b></span><span>ఫైబర్ <b>' + rec.fib + 'g</b></span></div>' +
             '<button type="button" class="btn-pri" data-load-plan="' + pi + '">పై చార్ట్‌లో లోడ్ చేయి →</button></article>';
         }).join("");
       }
@@ -388,19 +429,22 @@
         });
       });
 
-      function pickSlot(groups, targetKcal, dayOffset, slotOffset) {
-        var cands = [];
+      function pickSlot(mainGroups, sideGroups, targetKcal, dayOffset, slotOffset) {
+        var mains = [], sides = [];
         FOODS.forEach(function (f, i) {
           if (f.kcal <= 0) return;
           if (wkKind === "veg" && f.cat !== "veg") return;
-          if (groups.indexOf(f.grp) !== -1) cands.push({ f: f, i: i });
+          if (mainGroups.indexOf(f.grp) !== -1) mains.push({ f: f, i: i });
+          if (sideGroups.indexOf(f.grp) !== -1) sides.push({ f: f, i: i });
         });
-        if (!cands.length) return [];
-        var main = cands[(dayOffset + slotOffset + wkSeed) % cands.length];
-        var sec = cands[(dayOffset + slotOffset + wkSeed + 3) % cands.length];
-        var g1 = Math.max(40, Math.min(200, Math.round((targetKcal * 0.65) / (main.f.kcal / 100) / 10) * 10));
+        if (!mains.length) mains = sides;
+        if (!mains.length) return [];
+        var main = mains[(dayOffset * 2 + slotOffset + wkSeed) % mains.length];
+        var g1 = Math.max(40, Math.min(200, Math.round((targetKcal * 0.6) / (main.f.kcal / 100) / 10) * 10));
         var res = [{ f: main.f, g: g1 }];
-        if (sec.i !== main.i) {
+        var sidePool = sides.filter(function (s) { return s.i !== main.i; });
+        if (sidePool.length) {
+          var sec = sidePool[(dayOffset + slotOffset + wkSeed + 1) % sidePool.length];
           var rem = Math.max(60, targetKcal - (main.f.kcal * g1 / 100));
           var g2 = Math.max(30, Math.min(200, Math.round(rem / (sec.f.kcal / 100) / 10) * 10));
           res.push({ f: sec.f, g: g2 });
@@ -410,40 +454,57 @@
 
       function buildWeekly() {
         var dayT = Math.max(1000, Math.min(3500, Number(document.getElementById("wk-kcal").value) || 1800));
-        var protGrps = wkKind === "veg" ? ["pulse", "dairy", "grain"] : (wkKind === "nonveg" ? ["egg", "chicken", "fish", "mutton"] : ["egg", "chicken", "fish", "pulse", "dairy"]);
+        var isNV = wkKind === "nonveg", isBoth = wkKind === "both";
+        var nvProt = ["chicken", "fish", "mutton", "egg"];
+        var vegProt = ["pulse", "dairy"];
         LAST_WEEK = DAYS.map(function (day, d) {
-          var bfast = pickSlot(["grain", "dairy", "fruit", "egg"], dayT * 0.25, d, 1);
-          var lunch = pickSlot(["grain"].concat(protGrps).concat(["vegetable"]), dayT * 0.35, d, 2);
-          var snack = pickSlot(["fruit", "nut", "dairy"], dayT * 0.15, d, 4);
-          var dinner = pickSlot(protGrps.concat(["leafy", "vegetable"]), dayT * 0.25, d, 5);
+          var bfast = isNV ? pickSlot(["egg"], ["grain", "fruit"], dayT * 0.25, d, 1)
+                           : pickSlot(["grain", "dairy"], ["fruit", "nut"], dayT * 0.25, d, 1);
+          var lunch = isNV ? pickSlot(nvProt, ["grain", "vegetable"], dayT * 0.35, d, 2)
+                           : (isBoth ? pickSlot(nvProt.concat(vegProt), ["grain", "vegetable"], dayT * 0.35, d, 2)
+                                     : pickSlot(vegProt, ["grain", "vegetable"], dayT * 0.35, d, 2));
+          var snack = isNV ? pickSlot(["egg", "nut"], ["fruit"], dayT * 0.15, d, 3)
+                           : pickSlot(["fruit", "nut"], ["dairy"], dayT * 0.15, d, 3);
+          var dinner = isNV ? pickSlot(["chicken", "fish", "egg"], ["leafy", "vegetable", "grain"], dayT * 0.25, d, 4)
+                            : (isBoth ? pickSlot(nvProt.concat(vegProt), ["leafy", "vegetable"], dayT * 0.25, d, 4)
+                                      : pickSlot(vegProt, ["leafy", "vegetable", "grain"], dayT * 0.25, d, 4));
           var slots = [
             { lbl: "బ్రేక్‌ఫాస్ట్ (Breakfast)", items: bfast },
             { lbl: "లంచ్ (Lunch)", items: lunch },
             { lbl: "స్నాక్ (Snack)", items: snack },
             { lbl: "డిన్నర్ (Dinner)", items: dinner }
           ];
-          var tk = 0, tp = 0;
-          slots.forEach(function (s) { s.items.forEach(function (x) { tk += x.f.kcal * x.g / 100; tp += x.f.protein * x.g / 100; }); });
-          return { day: day, slots: slots, kcal: Math.round(tk), prot: f1(tp) };
+          var tk = 0, tp = 0, tc = 0, tf = 0;
+          slots.forEach(function (s) {
+            s.items.forEach(function (x) {
+              var m = x.g / 100;
+              tk += x.f.kcal * m; tp += x.f.protein * m; tc += x.f.carbs * m; tf += x.f.fat * m;
+            });
+          });
+          var rec = recipeFor(lunch.length ? lunch : dinner, isNV || isBoth);
+          return { day: day, slots: slots, kcal: Math.round(tk), prot: f1(tp), carbs: f1(tc), fat: f1(tf), rec: rec };
         });
         document.getElementById("wk-out").innerHTML = LAST_WEEK.map(function (w) {
           var body = w.slots.map(function (s) {
-            var txt = s.items.map(function (x) { return esc(x.f.te) + " (" + x.g + "g)"; }).join(" + ");
-            return '<div class="wk-meal"><b>' + s.lbl + '</b><span>' + txt + '</span></div>';
+            var txt = s.items.map(function (x) {
+              return '<span class="item-cell">' + foodPic(x.f) + '<span>' + esc(x.f.te) + ' (' + x.g + 'g)</span></span>';
+            }).join("");
+            return '<div class="wk-meal"><b>' + s.lbl + '</b>' + txt + '</div>';
           }).join("");
-          return '<article class="wk-day"><h3>' + w.day + '<small>' + w.kcal + ' kcal · ' + w.prot + 'g P</small></h3>' + body + '</article>';
+          var recHtml = '<div class="wk-rec"><strong>వంటకం: ' + esc(w.rec.title) + '</strong><small>' + esc(w.rec.tip) + ' (' + w.rec.kcal + ' kcal · P ' + w.rec.p + 'g · C ' + w.rec.c + 'g · F ' + w.rec.f + 'g)</small></div>';
+          return '<article class="wk-day"><h3>' + w.day + '<small>' + w.kcal + ' kcal · ' + w.prot + 'g P</small></h3>' + body + recHtml + '</article>';
         }).join("");
       }
 
-      document.getElementById("wk-gen").addEventListener("click", function () { wkSeed += 2; buildWeekly(); });
+      document.getElementById("wk-gen").addEventListener("click", function () { wkSeed += 1; buildWeekly(); });
       document.getElementById("wk-kcal").addEventListener("change", buildWeekly);
       document.getElementById("wk-print").addEventListener("click", function () { window.print(); });
       document.getElementById("wk-dl").addEventListener("click", function () {
-        var rows = [["Day", "Meal", "Items", "Total_kcal", "Total_Protein_g"]];
+        var rows = [["Day", "Meal", "Items", "Recipe_Recommendation", "Day_kcal", "Protein_g", "Carbs_g", "Fat_g"]];
         LAST_WEEK.forEach(function (w) {
           w.slots.forEach(function (s) {
             var txt = s.items.map(function (x) { return x.f.te + " (" + x.g + "g)"; }).join(" + ");
-            rows.push([w.day, s.lbl, txt, w.kcal, w.prot]);
+            rows.push([w.day, s.lbl, txt, w.rec.title, w.kcal, w.prot, w.carbs, w.fat]);
           });
         });
         var csv = "\uFEFF" + rows.map(function (r) {
