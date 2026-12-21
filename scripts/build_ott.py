@@ -264,6 +264,7 @@ def write_sitemap(today):
   <url><loc>{SITE}/ott/</loc><lastmod>{d}</lastmod><changefreq>daily</changefreq></url>
   <url><loc>{SITE}/calculators/</loc><lastmod>{d}</lastmod></url>
   <url><loc>{SITE}/food/</loc><lastmod>{d}</lastmod></url>
+  <url><loc>{SITE}/food/custom/</loc><lastmod>{d}</lastmod></url>
   <url><loc>{SITE}/calendar/</loc><lastmod>{d}</lastmod></url>
 </urlset>
 """

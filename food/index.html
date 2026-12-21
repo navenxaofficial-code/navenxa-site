@@ -144,41 +144,10 @@
     .hc-how a { color:var(--accent); }
     @media (max-width:820px) { .hc-box { grid-template-columns:1fr; } }
     @media (max-width:520px) { .hc { padding:16px; } .hc-box form { grid-template-columns:1fr; } .hc-row { flex-direction:column; gap:2px; } .hc-row strong { text-align:left; } }
-    .add-btn { margin-top:auto; font:inherit; font-size:13px; font-weight:600; padding:7px 12px; border-radius:10px; cursor:pointer; border:1px solid rgba(255,140,0,.45); background:rgba(255,140,0,.1); color:var(--accent); align-self:flex-start; }
-    .add-btn:hover { background:var(--accent); color:#000; }
-    .add-btn.added { background:rgba(47,191,113,.14); border-color:rgba(47,191,113,.55); color:#5be39b; }
-    .chart-sec { margin:34px 0 12px; padding:24px; border-radius:20px; border:1px solid rgba(255,140,0,.35); background:rgba(255,255,255,.045); }
-    .chart-sec h2 { font-size:24px; margin-bottom:4px; }
-    .chart-sub { color:var(--muted); font-size:15px; margin-bottom:16px; }
-    .chart-add { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:18px; }
-    .chart-add select { flex:1 1 240px; padding:10px 13px; border-radius:12px; border:1px solid var(--edge); background:#1d2027; color:var(--text); font:inherit; font-size:15px; }
-    .chart-add input { width:105px; padding:10px 12px; border-radius:12px; border:1px solid var(--edge); background:#1d2027; color:var(--text); font:inherit; font-size:15px; }
-    .chart-add button { font:inherit; font-size:14px; font-weight:700; padding:10px 18px; border-radius:12px; cursor:pointer; border:0; background:var(--accent); color:#000; }
-    .chart-add button.clr { background:rgba(255,255,255,.08); color:var(--muted); border:1px solid var(--edge); }
-    .chart-grid { display:grid; grid-template-columns:280px 1fr; gap:24px; align-items:center; }
-    .pie-wrap { display:flex; flex-direction:column; align-items:center; gap:12px; }
-    .pie-svg { width:190px; height:190px; transform:rotate(-90deg); }
-    .pie-center { text-align:center; }
-    .pie-center strong { display:block; font-size:26px; color:var(--yellow); line-height:1.1; }
-    .pie-center span { font-size:13px; color:var(--muted); }
-    .pie-leg { display:grid; grid-template-columns:1fr 1fr; gap:6px 14px; font-size:13px; width:100%; }
-    .pie-leg div { display:flex; align-items:center; gap:6px; color:var(--muted); }
-    .pie-leg i { width:10px; height:10px; border-radius:3px; display:inline-block; flex:none; }
-    .pie-leg b { color:var(--text); margin-left:auto; }
-    .bars { display:flex; flex-direction:column; gap:11px; }
-    .bar-row .bar-top { display:flex; justify-content:space-between; font-size:14px; margin-bottom:4px; }
-    .bar-row .bar-top span { color:var(--muted); }
-    .bar-row .bar-top b { color:var(--text); }
-    .bar-track { height:10px; border-radius:999px; background:rgba(255,255,255,.08); overflow:hidden; }
-    .bar-fill { height:100%; border-radius:999px; transition:width .25s ease; }
-    .chart-tbl { width:100%; border-collapse:collapse; margin-top:18px; font-size:14px; }
-    .chart-tbl th, .chart-tbl td { padding:8px 6px; border-bottom:1px solid var(--edge); text-align:right; }
-    .chart-tbl th:first-child, .chart-tbl td:first-child { text-align:left; }
-    .chart-tbl th { color:var(--muted); font-weight:600; font-size:13px; }
-    .chart-tbl input { width:72px; padding:4px 7px; border-radius:8px; border:1px solid var(--edge); background:#1d2027; color:var(--text); font:inherit; font-size:13px; text-align:right; }
-    .chart-rm { background:none; border:1px solid var(--edge); color:var(--muted); border-radius:8px; padding:2px 8px; cursor:pointer; font:inherit; }
-    .chart-rm:hover { color:#ff7a75; border-color:#ff7a75; }
-    @media (max-width:780px) { .chart-grid { grid-template-columns:1fr; } .chart-sec { padding:18px; } }
+    .custom-cta { margin:30px 0 10px; padding:22px 24px; border-radius:20px; border:1px solid rgba(255,140,0,.4); background:rgba(255,140,0,.07); display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:16px; }
+    .custom-cta h2 { font-size:21px; margin-bottom:4px; }
+    .custom-cta p { color:var(--muted); font-size:15px; max-width:64ch; }
+    .custom-cta a { display:inline-block; padding:11px 20px; border-radius:12px; background:var(--accent); color:#000; font-weight:700; text-decoration:none; white-space:nowrap; }
   </style>
 </head>
 <body>
@@ -267,25 +236,12 @@
     <p class="per">అన్ని నంబర్లు 100 గ్రాములకి, వండకముందు (పచ్చిగా ఉన్నప్పుడు).</p>
     <div id="list" aria-live="polite"></div>
 
-    <section class="chart-sec glass" id="meal-chart" aria-labelledby="mc-title">
-      <h2 id="mc-title">నా కస్టమ్ ఫుడ్ చార్ట్ (Daily Nutrition Chart)</h2>
-      <p class="chart-sub">కింద కార్డుల్లో "+ చార్ట్‌లో చేర్చు" నొక్కండి లేదా ఇక్కడ ఆహారం ఎంచుకోండి. మీ రోజువారీ కేలరీలు, ప్రోటీన్, ఫైబర్, ఐరన్, కాల్షియం ఎంత పూర్తయ్యాయో పై చార్ట్‌లో చూడండి.</p>
-      <div class="chart-add">
-        <select id="mc-pick" aria-label="చార్ట్‌లో ఆహారం చేర్చు"></select>
-        <input type="number" id="mc-g" value="100" min="5" max="2000" step="5" aria-label="గ్రాములు">
-        <span style="color:var(--muted);font-size:14px;">g</span>
-        <button type="button" id="mc-add">+ చేర్చు</button>
-        <button type="button" id="mc-clr" class="clr">క్లియర్</button>
+    <section class="custom-cta glass">
+      <div>
+        <h2>కస్టమ్ ఫుడ్ చార్ట్ &amp; కేలరీ మీల్ ప్లానర్ (ప్రత్యేక పేజీ)</h2>
+        <p>మీరు తినే ఆహారాలతో పై చార్ట్ చూడండి లేదా 500 kcal లాంటి కేలరీ టార్గెట్ ఇచ్చి వెజ్/నాన్ వెజ్ మీల్ ఆప్షన్స్ పొందండి.</p>
       </div>
-      <div class="chart-grid">
-        <div class="pie-wrap">
-          <svg class="pie-svg" viewBox="0 0 120 120" id="mc-pie" aria-label="మాక్రో పై చార్ట్"></svg>
-          <div class="pie-center"><strong id="mc-kcal">0</strong><span>మొత్తం కేలరీలు (kcal)</span></div>
-          <div class="pie-leg" id="mc-leg"></div>
-        </div>
-        <div class="bars" id="mc-bars"></div>
-      </div>
-      <div style="overflow-x:auto;"><table class="chart-tbl" id="mc-tbl"></table></div>
+      <a href="/food/custom/">కస్టమ్ చార్ట్ తెరవండి →</a>
     </section>
 
     <section class="cmp" aria-labelledby="cmp-title">
@@ -345,8 +301,7 @@
         }
         return '<article class="card">' + (rank ? '<span class="rank">#' + rank + '</span>' : '') +
           '<div class="top"><h3>' + esc(f.te) + '<span class="en">' + esc(f.en) + '</span></h3><div class="kcal"><strong>' + Math.round(f.kcal) + '</strong><small>కేలరీలు</small></div></div>' +
-          '<div class="macros">' + mac + '</div><div class="mins">' + mins + '</div>' + gi + por +
-          '<button type="button" class="add-btn" data-add="' + esc(f.te) + '">+ చార్ట్‌లో చేర్చు</button></article>';
+          '<div class="macros">' + mac + '</div><div class="mins">' + mins + '</div>' + gi + por + '</article>';
       }
       function render() {
         var items = FOODS.filter(function (f) { return f.cat === kind; });
@@ -408,123 +363,6 @@
         }).join("");
       }
       A.addEventListener("change", cmp); B.addEventListener("change", cmp); cmp();
-
-      // Custom Food Chart (Pie + Daily Requirement Fill Bars)
-      var chart = [];
-      var mcPick = document.getElementById("mc-pick"), mcG = document.getElementById("mc-g");
-      mcPick.innerHTML = opts;
-      mcPick.value = idx("పాలు");
-
-      function getTargets() {
-        var calTxt = (document.querySelector('#hc-cal [data-o="keep"]') || {}).textContent || "";
-        var protTxt = (document.querySelector('#hc-cal [data-o="prot"]') || {}).textContent || "";
-        var kcalT = parseInt(calTxt.replace(/[^\d]/g, ""), 10) || 2000;
-        var protM = protTxt.match(/(\d+)/);
-        var protT = protM ? parseInt(protM[1], 10) : 60;
-        return { kcal: kcalT, protein: protT, fiber: 30, calcium: 1000, iron: 19, vitc: 80, b12: 2.4 };
-      }
-
-      function addFoodToChart(foodIdx, grams) {
-        var g = Math.max(5, Number(grams) || 100);
-        for (var i = 0; i < chart.length; i++) {
-          if (chart[i].idx === foodIdx) { chart[i].g += g; renderChart(); return; }
-        }
-        chart.push({ idx: foodIdx, g: g });
-        renderChart();
-      }
-
-      function renderChart() {
-        var tot = { kcal:0, protein:0, carbs:0, fat:0, fiber:0, calcium:0, iron:0, vitc:0, b12:0 };
-        chart.forEach(function (it) {
-          var f = FOODS[it.idx], m = it.g / 100;
-          Object.keys(tot).forEach(function (k) { tot[k] += (f[k] || 0) * m; });
-        });
-        document.getElementById("mc-kcal").textContent = Math.round(tot.kcal);
-
-        // SVG Donut Pie Chart (grams of Protein, Carbs, Fat, Fiber)
-        var slices = [
-          { k:"protein", lbl:"ప్రోటీన్", col:"#FF8C00" },
-          { k:"carbs", lbl:"కార్బ్స్", col:"#FFD23F" },
-          { k:"fat", lbl:"ఫ్యాట్", col:"#2FBF71" },
-          { k:"fiber", lbl:"ఫైబర్", col:"#5BC0EB" }
-        ];
-        var sumG = slices.reduce(function (s, x) { return s + tot[x.k]; }, 0);
-        var r = 46, c = 2 * Math.PI * r, off = 0;
-        var svgHtml = '<circle cx="60" cy="60" r="' + r + '" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="18"/>';
-        if (sumG > 0) {
-          slices.forEach(function (s) {
-            var val = tot[s.k], len = (val / sumG) * c;
-            if (len > 0.2) {
-              svgHtml += '<circle cx="60" cy="60" r="' + r + '" fill="none" stroke="' + s.col + '" stroke-width="18" stroke-dasharray="' + len.toFixed(2) + ' ' + c.toFixed(2) + '" stroke-dashoffset="' + (-off).toFixed(2) + '"/>';
-              off += len;
-            }
-          });
-        }
-        document.getElementById("mc-pie").innerHTML = svgHtml;
-        document.getElementById("mc-leg").innerHTML = slices.map(function (s) {
-          var pct = sumG > 0 ? Math.round((tot[s.k] / sumG) * 100) : 0;
-          return '<div><i style="background:' + s.col + '"></i><span>' + s.lbl + '</span><b>' + f1(tot[s.k]) + 'g (' + pct + '%)</b></div>';
-        }).join("");
-
-        // Daily Requirement Fill Bars
-        var T = getTargets();
-        var reqs = [
-          { k:"kcal", lbl:"కేలరీలు (Calories)", u:"kcal", col:"#FFD23F" },
-          { k:"protein", lbl:"ప్రోటీన్ (Protein)", u:"g", col:"#FF8C00" },
-          { k:"fiber", lbl:"ఫైబర్ (Fiber)", u:"g", col:"#5BC0EB" },
-          { k:"calcium", lbl:"కాల్షియం (Calcium)", u:"mg", col:"#2FBF71" },
-          { k:"iron", lbl:"ఐరన్ (Iron)", u:"mg", col:"#ff7a75" },
-          { k:"vitc", lbl:"విటమిన్ సి (Vit C)", u:"mg", col:"#A78BFA" },
-          { k:"b12", lbl:"బి12 (Vit B12)", u:"mcg", col:"#F472B6" }
-        ];
-        document.getElementById("mc-bars").innerHTML = reqs.map(function (q) {
-          var cur = tot[q.k], tgt = T[q.k], pct = Math.min(100, Math.round((cur / tgt) * 100));
-          return '<div class="bar-row"><div class="bar-top"><span>' + q.lbl + '</span><b>' + f1(cur) + ' / ' + tgt + ' ' + q.u + ' (' + pct + '%)</b></div>' +
-            '<div class="bar-track"><div class="bar-fill" style="width:' + pct + '%;background:' + q.col + '"></div></div></div>';
-        }).join("");
-
-        // Selected Items Table
-        var tbl = document.getElementById("mc-tbl");
-        if (!chart.length) {
-          tbl.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:14px 0;">ఇంకా ఏ ఆహారం ఎంచుకోలేదు. పైన ఆహారం ఎంచుకోండి లేదా కార్డులపై "+ చార్ట్‌లో చేర్చు" నొక్కండి.</td></tr>';
-          return;
-        }
-        tbl.innerHTML = '<tr><th>ఆహారం</th><th>గ్రాములు</th><th>కేలరీలు</th><th>ప్రోటీన్</th><th>కార్బ్స్</th><th>ఫ్యాట్</th><th></th></tr>' +
-          chart.map(function (it, i) {
-            var f = FOODS[it.idx], m = it.g / 100;
-            return '<tr><td>' + esc(f.te) + '</td><td><input type="number" min="5" max="2000" step="5" value="' + it.g + '" data-cg="' + i + '"></td>' +
-              '<td>' + Math.round(f.kcal * m) + '</td><td>' + f1(f.protein * m) + ' g</td><td>' + f1(f.carbs * m) + ' g</td><td>' + f1(f.fat * m) + ' g</td>' +
-              '<td><button type="button" class="chart-rm" data-crm="' + i + '" aria-label="తొలగించు">×</button></td></tr>';
-          }).join("");
-      }
-
-      document.getElementById("mc-add").addEventListener("click", function () { addFoodToChart(Number(mcPick.value), mcG.value); });
-      document.getElementById("mc-clr").addEventListener("click", function () { chart = []; renderChart(); });
-      document.getElementById("list").addEventListener("click", function (e) {
-        var btn = e.target.closest("[data-add]");
-        if (!btn) return;
-        var i = idx(btn.getAttribute("data-add"));
-        var defG = FOODS[i].por ? FOODS[i].por[1] : 100;
-        addFoodToChart(i, defG);
-        btn.textContent = "✓ చార్ట్‌లో ఉంది";
-        btn.classList.add("added");
-      });
-      document.getElementById("mc-tbl").addEventListener("input", function (e) {
-        var inp = e.target.closest("[data-cg]");
-        if (!inp) return;
-        var i = Number(inp.getAttribute("data-cg"));
-        chart[i].g = Math.max(5, Number(inp.value) || 5);
-        renderChart();
-      });
-      document.getElementById("mc-tbl").addEventListener("click", function (e) {
-        var rm = e.target.closest("[data-crm]");
-        if (!rm) return;
-        chart.splice(Number(rm.getAttribute("data-crm")), 1);
-        renderChart();
-      });
-      // Default sample meal (Ragi + Milk + Egg) so the pie chart & bars look alive immediately
-      chart = [{ idx: idx("రాగులు"), g: 50 }, { idx: idx("పాలు"), g: 250 }, { idx: idx("కోడిగుడ్డు (మొత్తం)"), g: 100 }];
-      setTimeout(renderChart, 60);
     })();
   </script>
   <script src="/assets/health.js"></script>
