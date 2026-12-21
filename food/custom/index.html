@@ -88,9 +88,23 @@
     .plan-list li span { color:var(--muted); }
     .plan-meta { font-size:13px; color:var(--muted); display:flex; flex-wrap:wrap; gap:8px 14px; }
     .plan-meta b { color:var(--text); }
+    .wk-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(290px, 1fr)); gap:14px; margin-top:16px; }
+    .wk-day { padding:16px; border-radius:16px; border:1px solid var(--edge); background:rgba(255,255,255,.04); display:flex; flex-direction:column; gap:8px; }
+    .wk-day h3 { font-size:17px; color:var(--yellow); display:flex; justify-content:space-between; border-bottom:1px solid var(--edge); padding-bottom:6px; }
+    .wk-day h3 small { font-size:13px; color:var(--accent); font-weight:600; }
+    .wk-meal { font-size:14px; display:flex; flex-direction:column; gap:2px; }
+    .wk-meal b { font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.06em; }
+    .wk-meal span { color:var(--text); }
     footer { border-top:1px solid var(--edge); padding:26px 0 40px; margin-top:30px; font-size:13px; color:var(--muted); }
     @media (max-width:780px) { .chart-grid { grid-template-columns:1fr; } .panel { padding:18px; } }
     @media (max-width:520px) { header nav a.hide-s { display:none; } }
+    @media print {
+      body { background:#fff !important; color:#000 !important; }
+      header, .mode-tabs, .controls, footer, #nxb, .nx-bg, .nx-gs, .lang-tile { display:none !important; }
+      .panel { border:0 !important; background:#fff !important; padding:0 !important; }
+      .wk-day { break-inside:avoid; border:1px solid #ccc !important; background:#fff !important; color:#000 !important; }
+      .wk-day h3, .wk-day h3 small, .wk-meal b, .wk-meal span { color:#000 !important; }
+    }
   </style>
 </head>
 <body>
@@ -107,6 +121,7 @@
     <div class="mode-tabs" role="group" aria-label="కస్టమ్ చార్ట్ మోడ్">
       <button type="button" data-m="items" aria-pressed="true">1. ఆహారాలు → కేలరీలు &amp; పై చార్ట్</button>
       <button type="button" data-m="target" aria-pressed="false">2. కేలరీ టార్గెట్ → ఆహారాల లిస్ట్</button>
+      <button type="button" data-m="weekly" aria-pressed="false">3. వారపు ఫుడ్ ప్లాన్ (Weekly)</button>
     </div>
 
     <section class="panel glass" id="mode-items">
@@ -144,6 +159,23 @@
       </div>
       <div class="plan-grid" id="tg-out"></div>
     </section>
+
+    <section class="panel glass" id="mode-weekly" hidden>
+      <h2>వారపు ఫుడ్ ప్రిపేర్ ప్లాన్ (7-Day Meal Plan)</h2>
+      <p class="panel-lead">వెజ్ లేదా నాన్ వెజ్ ఎంచుకుని మీ రోజువారీ కేలరీ టార్గెట్ ఇవ్వండి. సోమవారం నుంచి ఆదివారం వరకు బ్రేక్‌ఫాస్ట్, లంచ్, స్నాక్, డిన్నర్ ప్లాన్ వస్తుంది — ప్రింట్ లేదా డౌన్‌లోడ్ చేసుకోవచ్చు.</p>
+      <div class="controls">
+        <label style="font-size:14px;color:var(--muted);">రోజుకు టార్గెట్ (kcal): <input type="number" id="wk-kcal" value="1800" min="1000" max="3500" step="100"></label>
+        <div class="kind-row" id="wk-kind" role="group" aria-label="వారపు ప్లాన్ రకం">
+          <button type="button" data-wk="veg" aria-pressed="true">వెజ్</button>
+          <button type="button" data-wk="nonveg" aria-pressed="false">నాన్ వెజ్</button>
+          <button type="button" data-wk="both" aria-pressed="false">రెండూ</button>
+        </div>
+        <button type="button" class="btn-pri" id="wk-gen">కొత్త ప్లాన్</button>
+        <button type="button" class="btn-sec" id="wk-print">ప్రింట్ / PDF</button>
+        <button type="button" class="btn-sec" id="wk-dl">డౌన్‌లోడ్ (CSV)</button>
+      </div>
+      <div class="wk-grid" id="wk-out"></div>
+    </section>
   </main>
   <footer>
     <div class="wrap">© 2026 Navenxa. <a href="/food/">పూర్తి న్యూట్రిషన్ టేబుల్</a> · <a href="/">navenxa.com</a></div>
@@ -162,6 +194,7 @@
           var m = b.getAttribute("data-m");
           document.getElementById("mode-items").hidden = m !== "items";
           document.getElementById("mode-target").hidden = m !== "target";
+          document.getElementById("mode-weekly").hidden = m !== "weekly";
         });
       });
 
@@ -343,6 +376,85 @@
         document.querySelector('.mode-tabs button[data-m="items"]').click();
       });
       buildPlans();
+
+      // Mode 3: 7-Day Weekly Food Prepare Plan (Printable + CSV Downloadable)
+      var wkKind = "veg", wkSeed = 0, LAST_WEEK = [];
+      var DAYS = ["సోమవారం (Mon)", "మంగళవారం (Tue)", "బుధవారం (Wed)", "గురువారం (Thu)", "శుక్రవారం (Fri)", "శనివారం (Sat)", "ఆదివారం (Sun)"];
+      document.querySelectorAll("#wk-kind button").forEach(function (b) {
+        b.addEventListener("click", function () {
+          wkKind = b.getAttribute("data-wk");
+          document.querySelectorAll("#wk-kind button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+          buildWeekly();
+        });
+      });
+
+      function pickSlot(groups, targetKcal, dayOffset, slotOffset) {
+        var cands = [];
+        FOODS.forEach(function (f, i) {
+          if (f.kcal <= 0) return;
+          if (wkKind === "veg" && f.cat !== "veg") return;
+          if (groups.indexOf(f.grp) !== -1) cands.push({ f: f, i: i });
+        });
+        if (!cands.length) return [];
+        var main = cands[(dayOffset + slotOffset + wkSeed) % cands.length];
+        var sec = cands[(dayOffset + slotOffset + wkSeed + 3) % cands.length];
+        var g1 = Math.max(40, Math.min(200, Math.round((targetKcal * 0.65) / (main.f.kcal / 100) / 10) * 10));
+        var res = [{ f: main.f, g: g1 }];
+        if (sec.i !== main.i) {
+          var rem = Math.max(60, targetKcal - (main.f.kcal * g1 / 100));
+          var g2 = Math.max(30, Math.min(200, Math.round(rem / (sec.f.kcal / 100) / 10) * 10));
+          res.push({ f: sec.f, g: g2 });
+        }
+        return res;
+      }
+
+      function buildWeekly() {
+        var dayT = Math.max(1000, Math.min(3500, Number(document.getElementById("wk-kcal").value) || 1800));
+        var protGrps = wkKind === "veg" ? ["pulse", "dairy", "grain"] : (wkKind === "nonveg" ? ["egg", "chicken", "fish", "mutton"] : ["egg", "chicken", "fish", "pulse", "dairy"]);
+        LAST_WEEK = DAYS.map(function (day, d) {
+          var bfast = pickSlot(["grain", "dairy", "fruit", "egg"], dayT * 0.25, d, 1);
+          var lunch = pickSlot(["grain"].concat(protGrps).concat(["vegetable"]), dayT * 0.35, d, 2);
+          var snack = pickSlot(["fruit", "nut", "dairy"], dayT * 0.15, d, 4);
+          var dinner = pickSlot(protGrps.concat(["leafy", "vegetable"]), dayT * 0.25, d, 5);
+          var slots = [
+            { lbl: "బ్రేక్‌ఫాస్ట్ (Breakfast)", items: bfast },
+            { lbl: "లంచ్ (Lunch)", items: lunch },
+            { lbl: "స్నాక్ (Snack)", items: snack },
+            { lbl: "డిన్నర్ (Dinner)", items: dinner }
+          ];
+          var tk = 0, tp = 0;
+          slots.forEach(function (s) { s.items.forEach(function (x) { tk += x.f.kcal * x.g / 100; tp += x.f.protein * x.g / 100; }); });
+          return { day: day, slots: slots, kcal: Math.round(tk), prot: f1(tp) };
+        });
+        document.getElementById("wk-out").innerHTML = LAST_WEEK.map(function (w) {
+          var body = w.slots.map(function (s) {
+            var txt = s.items.map(function (x) { return esc(x.f.te) + " (" + x.g + "g)"; }).join(" + ");
+            return '<div class="wk-meal"><b>' + s.lbl + '</b><span>' + txt + '</span></div>';
+          }).join("");
+          return '<article class="wk-day"><h3>' + w.day + '<small>' + w.kcal + ' kcal · ' + w.prot + 'g P</small></h3>' + body + '</article>';
+        }).join("");
+      }
+
+      document.getElementById("wk-gen").addEventListener("click", function () { wkSeed += 2; buildWeekly(); });
+      document.getElementById("wk-kcal").addEventListener("change", buildWeekly);
+      document.getElementById("wk-print").addEventListener("click", function () { window.print(); });
+      document.getElementById("wk-dl").addEventListener("click", function () {
+        var rows = [["Day", "Meal", "Items", "Total_kcal", "Total_Protein_g"]];
+        LAST_WEEK.forEach(function (w) {
+          w.slots.forEach(function (s) {
+            var txt = s.items.map(function (x) { return x.f.te + " (" + x.g + "g)"; }).join(" + ");
+            rows.push([w.day, s.lbl, txt, w.kcal, w.prot]);
+          });
+        });
+        var csv = "\uFEFF" + rows.map(function (r) {
+          return r.map(function (c) { return '"' + String(c).replace(/"/g, '""') + '"'; }).join(",");
+        }).join("\n");
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
+        a.download = "navenxa-weekly-food-plan-" + wkKind + ".csv";
+        a.click();
+      });
+      buildWeekly();
     })();
   </script>
   <script src="/assets/nx-bot.js" defer></script>

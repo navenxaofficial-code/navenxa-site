@@ -53,7 +53,7 @@
       if (!el || el.hasChildNodes()) return;
       new google.translate.TranslateElement({
         pageLanguage: "te",
-        includedLanguages: "en,te,ta,hi,ml",
+        includedLanguages: "en,te,ta,hi,ml,kn",
         layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
         autoDisplay: false
       }, "google_translate_element");
