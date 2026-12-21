@@ -35,17 +35,20 @@
       b.addEventListener("click", function () { set(o[0]); });
       g.appendChild(b);
     });
-    host.classList.add("nx-gs-host", "nx-gs-lang");
+    var right = host.querySelector(".nx-head-right");
+    if (!right) {
+      right = document.createElement("div");
+      right.className = "nx-head-right";
+      host.appendChild(right);
+    }
+    right.appendChild(g);
+    var existingLang = host.querySelector(".lang-tile");
+    if (existingLang) right.appendChild(existingLang);
     if (!document.querySelector('script[src*="/assets/translate.js"]')) {
       var ts = document.createElement("script");
       ts.src = "/assets/translate.js";
-      ts.defer = true;
       document.head.appendChild(ts);
     }
-    var cs = getComputedStyle(host);
-    g.style.top = (parseFloat(cs.paddingTop) || 0) + "px";
-    g.style.right = (parseFloat(cs.paddingRight) || 0) + "px";
-    host.appendChild(g);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build); else build();
   window.addEventListener("storage", function (e) { if (e.key === KEY) set(e.newValue === "clear" ? "clear" : "tinted"); });

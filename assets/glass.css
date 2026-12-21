@@ -65,17 +65,15 @@ html[data-glass] #nxb {
   backdrop-filter:blur(24px) saturate(160%);
 }
 
-/* The switch */
+/* Header right-side tools: Glass switch + Language at extreme top right */
+header .wrap { flex-wrap:wrap; }
+.nx-head-right { margin-left:auto; display:inline-flex; align-items:center; gap:10px; flex-wrap:wrap; justify-content:flex-end; }
 .nx-gs { display:inline-flex; align-items:center; gap:2px; padding:3px; border-radius:999px; border:1px solid rgba(255,255,255,.16); background:rgba(255,255,255,.06); vertical-align:middle; }
-.nx-gs-host { position:relative; }
-.nx-gs-host > .nx-gs { position:absolute; z-index:2; }
-.nx-gs-push > nav { padding-top:40px; }
-@media (min-width:761px) { .nx-gs-lang .lang-tile { margin-right:190px; } }
 .nx-gs button { font:600 13px/1 "Inter","Noto Sans Telugu",Arial,sans-serif; color:rgba(255,255,255,.7); background:none; border:0; border-radius:999px; padding:7px 12px; cursor:pointer; display:inline-flex; align-items:center; gap:6px; }
 .nx-gs button[aria-pressed="true"] { background:#FF8C00; color:#000; }
 .nx-gs button:focus-visible { outline:2px solid #FF8C00; outline-offset:2px; }
 .nx-gs svg { width:14px; height:14px; }
-@media (max-width:760px) { .nx-gs button { padding:6px 10px; font-size:12px; } }
+@media (max-width:760px) { .nx-gs button { padding:6px 10px; font-size:12px; } .nx-head-right { gap:8px; } }
 
 /* Phone setting "Reduce transparency": plain solid panels */
 @media (prefers-reduced-transparency: reduce) {
