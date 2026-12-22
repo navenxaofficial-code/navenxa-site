@@ -165,7 +165,12 @@
       #nx-print-doc tbody tr:nth-child(even) { background:#fafafa; }
       #nx-print-doc .num { text-align:right; }
       #nx-print-doc .p-break { page-break-before:always; break-before:page; }
-      #nx-print-doc .p-foot { margin-top:10pt; font-size:8pt; color:#555; border-top:1px solid #ccc; padding-top:4pt; }
+      #nx-print-doc .p-foot { margin-top:6pt; font-size:7.5pt; color:#555; border-top:1px solid #ccc; padding-top:3pt; }
+      #nx-print-doc .p2-nut th, #nx-print-doc .p2-nut td { padding:2.2pt 4pt; font-size:7.2pt; }
+      #nx-print-doc .p2-groc { display:grid; grid-template-columns:repeat(3,1fr); gap:6pt; font-size:7.5pt; }
+      #nx-print-doc .p2-gbox { border:1px solid #bbb; padding:4pt 6pt; break-inside:avoid; }
+      #nx-print-doc .p2-gbox h4 { font-size:8pt; margin:0 0 3pt; color:#111; border-bottom:1px solid #ddd; padding-bottom:2pt; }
+      #nx-print-doc .p2-gbox div { line-height:1.35; }
     }
   </style>
 </head>
@@ -246,14 +251,9 @@
       <p id="wk-state-rule" style="font-size:13px;color:var(--accent);margin:-6px 0 12px;"></p>
       <div class="controls">
         <label style="font-size:13px;color:var(--muted);">People: <input type="number" id="wk-people" value="1" min="1" max="12" style="width:64px;"></label>
-        <select id="wk-pdf-mode" aria-label="PDF Export Detail Level">
-          <option value="summary">Summary PDF (Timetable + Nutrition + Grocery)</option>
-          <option value="detailed" selected>Detailed Nutrition PDF (+ 35-Meal Breakdown)</option>
-          <option value="complete">Complete Recipe PDF (+ Ingredients &amp; Steps)</option>
-        </select>
         <button type="button" class="btn-pri" id="wk-gen">Generate New Weekly Plan</button>
-        <button type="button" class="btn-pri" id="wk-pdf" style="background:var(--yellow);">Download PDF</button>
-        <button type="button" class="btn-sec" id="wk-print">Print Menu</button>
+        <button type="button" class="btn-pri" id="wk-pdf" style="background:var(--yellow);">Download 2-Page PDF</button>
+        <button type="button" class="btn-sec" id="wk-print">Print (2 Pages)</button>
         <button type="button" class="btn-sec" id="wk-dl">Download CSV</button>
         <button type="button" class="btn-sec" id="wk-view-toggle">Table View</button>
       </div>
@@ -531,6 +531,7 @@
       function generateWeek() {
         wkSeed += 1;
         var alloc = NX.mealAllocations(STATE);
+        var usedBySlot = { breakfast:{}, mid_morning:{}, lunch:{}, evening:{}, dinner:{} };
         var prev = {};
         WEEK = DAYS.map(function (_, di) {
           var row = {};
@@ -540,11 +541,12 @@
               var nv = pool.filter(function (d) { return d.cat === "nonveg"; });
               if (nv.length) pool = nv;
             }
-            if (pool.length > 1 && prev[s.k]) {
-              var noRep = pool.filter(function (d) { return d.id !== prev[s.k]; });
-              if (noRep.length) pool = noRep;
-            }
-            var pick = pool[(di + si + wkSeed) % pool.length];
+            // Prefer dishes not yet used this week in this slot
+            var fresh = pool.filter(function (d) { return !usedBySlot[s.k][d.id] && d.id !== prev[s.k]; });
+            if (!fresh.length) fresh = pool.filter(function (d) { return d.id !== prev[s.k]; });
+            if (!fresh.length) fresh = pool;
+            var pick = fresh[(di + si + wkSeed) % fresh.length];
+            usedBySlot[s.k][pick.id] = 1;
             prev[s.k] = pick.id;
             row[s.k] = buildEntry(pick.id, alloc[s.k]);
           });
@@ -694,16 +696,14 @@
           }).join("") + '</tbody>';
       }
 
-      // Structured Report Builder (shared by both Print & Download PDF)
+      // Exact 2-Page Structured Report Builder (shared by both Print & Download PDF)
       function buildReportData() {
         var st = SD.STATES.find(function (s) { return s.code === activeState; }) || { name: activeState, sub: "Regional Indian" };
         var people = Math.max(1, Math.min(12, Number(document.getElementById("wk-people").value) || 1));
-        var mode = document.getElementById("wk-pdf-mode").value;
         var tgt = STATE.dailyCalorieTarget;
         var today = new Date();
         var mon = new Date(today);
-        var dOff = (today.getDay() + 6) % 7;
-        mon.setDate(today.getDate() - dOff);
+        mon.setDate(today.getDate() - ((today.getDay() + 6) % 7));
         var sun = new Date(mon); sun.setDate(mon.getDate() + 6);
         var fmtD = function (dt) { return dt.toLocaleDateString("en-IN", { day:"numeric", month:"short", year:"numeric" }); };
         var dietLbl = wkKind === "veg" ? "Vegetarian" : (wkKind === "nonveg" ? "Non-Vegetarian" : "Vegetarian + Non-Vegetarian");
@@ -717,32 +717,23 @@
         });
 
         var dTots = WEEK.map(dayTotals);
-        var avg = { kcal:0, p:0, c:0, f:0, fib:0 };
-        var dailySummary = DAYS.map(function (day, di) {
-          var dt = dTots[di];
-          avg.kcal += dt.kcal / 7; avg.p += dt.p / 7; avg.c += dt.c / 7; avg.f += dt.f / 7; avg.fib += dt.fib / 7;
-          var diff = Math.round(dt.kcal - tgt);
-          return [day.lbl.split(" ")[0], Math.round(dt.kcal) + " kcal", f1(dt.p) + " g", f1(dt.c) + " g", f1(dt.f) + " g", f1(dt.fib) + " g", (diff >= 0 ? "+" : "") + diff + " kcal"];
+        var nutRowsSpec = [
+          ["Calories (kcal)", "kcal", 0], ["Protein (g)", "p", 1], ["Carbohydrates (g)", "c", 1],
+          ["Total Fat (g)", "f", 1], ["Saturated Fat (g)", "sf", 1], ["Fibre (g)", "fib", 1],
+          ["Total Sugar (g)", "sug", 1], ["Sodium (mg)", "na", 0], ["Calcium (mg)", "ca", 0],
+          ["Iron (mg)", "fe", 1], ["Potassium (mg)", "k", 0], ["Magnesium (mg)", "mg", 0],
+          ["Zinc (mg)", "zn", 1], ["Vitamin A (ug)", "va", 0], ["Vitamin B12 (ug)", "b12", 1],
+          ["Vitamin C (mg)", "vc", 1], ["Vitamin D (ug)", "vd", 1], ["Folate (ug)", "fol", 0]
+        ];
+        var nutritionMatrix = nutRowsSpec.map(function (sp) {
+          var k = sp[1], dec = sp[2], sum = 0;
+          var vals = dTots.map(function (dt) { sum += dt[k]; return dec ? f1(dt[k]) : Math.round(dt[k]); });
+          var avgV = sum / 7;
+          return [sp[0]].concat(vals).concat([dec ? f1(avgV) : Math.round(avgV)]);
         });
-        dailySummary.push(["Weekly Average", Math.round(avg.kcal) + " kcal", f1(avg.p) + " g", f1(avg.c) + " g", f1(avg.f) + " g", f1(avg.fib) + " g", Math.round(avg.kcal - tgt) + " kcal (vs " + tgt + ")"]);
-
-        var detailedMeals = [];
-        var recipes = [];
-        var seenDish = {};
-        WEEK.forEach(function (row, di) {
-          var dName = DAYS[di].lbl.split(" ")[0];
-          SLOTS.forEach(function (s) {
-            var e = row[s.k], d = BY_ID[e.id], n = NX.calcIngredients(e.ing);
-            detailedMeals.push([dName, s.lbl, d.name, Math.round(n.rawG) + "g raw / ~" + Math.round(n.rawG * (d.cookedFactor || 1)) + "g", Math.round(n.kcal), f1(n.p) + "g", f1(n.c) + "g", f1(n.f) + "g", f1(n.fib) + "g"]);
-            if (!seenDish[d.id]) {
-              seenDish[d.id] = 1;
-              e.ing.forEach(function (it) {
-                var ref = NX.ING[it.id];
-                recipes.push([d.name, ref ? ref.name : it.id, Math.round(it.g * people), ref ? ref.u : "g", d.steps.join(" ")]);
-              });
-            }
-          });
-        });
+        var diffSum = 0;
+        var diffVals = dTots.map(function (dt) { var d = Math.round(dt.kcal - tgt); diffSum += d; return (d >= 0 ? "+" : "") + d; });
+        nutritionMatrix.splice(1, 0, ["Diff vs " + tgt + " kcal"].concat(diffVals).concat([Math.round(diffSum / 7)]));
 
         var grocMap = {};
         WEEK.forEach(function (row) {
@@ -754,16 +745,21 @@
             });
           });
         });
-        var groceryRows = Object.keys(grocMap).map(function (k) { return grocMap[k]; })
-          .sort(function (a, b) { return a.cat.localeCompare(b.cat) || a.name.localeCompare(b.name); })
-          .map(function (x) {
-            var qStr = x.total >= 1000 && (x.u === "g" || x.u === "ml") ? (x.total / 1000).toFixed(2).replace(/\.00$/, "") + (x.u === "g" ? " kg" : " L") : Math.round(x.total) + " " + x.u;
-            return [x.name, qStr, x.cat];
-          });
+        var catOrder = ["Vegetables","Fruits","Pulses & Legumes","Grains & Millets","Dairy","Non-Vegetarian","Nuts, Seeds & Other"];
+        var groceryCats = catOrder.map(function (cat) {
+          var items = Object.keys(grocMap).map(function (k) { return grocMap[k]; })
+            .filter(function (x) { return x.cat === cat; })
+            .sort(function (a, b) { return a.name.localeCompare(b.name); })
+            .map(function (x) {
+              var qStr = x.total >= 1000 && (x.u === "g" || x.u === "ml") ? (x.total / 1000).toFixed(2).replace(/\.00$/, "") + (x.u === "g" ? " kg" : " L") : Math.round(x.total) + " " + x.u;
+              return { name: x.name, qty: qStr };
+            });
+          return { cat: cat, items: items };
+        }).filter(function (c) { return c.items.length > 0; });
 
         return {
           meta: {
-            title: "Weekly Indian Food Menu",
+            title: "Weekly Indian Food Menu - " + st.name,
             state: st.name,
             cuisine: st.sub,
             diet: dietLbl,
@@ -773,131 +769,118 @@
             people: people + (people === 1 ? " Person" : " People"),
             generated: fmtD(today)
           },
-          mode: mode,
           timetable: timetable,
-          dailySummary: dailySummary,
-          detailedMeals: detailedMeals,
-          recipes: recipes,
-          groceryRows: groceryRows
+          nutritionMatrix: nutritionMatrix,
+          groceryCats: groceryCats
         };
       }
       window.NX_BUILD_REPORT = buildReportData;
 
       function renderPrintDoc() {
         var R = buildReportData(), M = R.meta;
-        var tbl = function (head, rows, numCols) {
-          return '<table><thead><tr>' + head.map(function (h, i) { return '<th' + (numCols && numCols.indexOf(i) !== -1 ? ' class="num"' : '') + '>' + esc(h) + '</th>'; }).join("") +
-            '</tr></thead><tbody>' + rows.map(function (r) {
-              return '<tr>' + r.map(function (c, i) { return '<td' + (numCols && numCols.indexOf(i) !== -1 ? ' class="num"' : '') + '>' + esc(c) + '</td>'; }).join("") + '</tr>';
-            }).join("") + '</tbody></table>';
-        };
-        var html = '<h1>' + esc(M.title) + ' — ' + esc(M.state) + '</h1>' +
+        var ttHtml = '<table><thead><tr><th>Day</th><th>Breakfast</th><th>Mid-Morning</th><th>Lunch</th><th>Evening Snack</th><th>Dinner</th></tr></thead><tbody>' +
+          R.timetable.map(function (r) {
+            return '<tr><th>' + esc(r[0]) + '</th>' + r.slice(1).map(function (c) { return '<td>' + esc(c) + '</td>'; }).join("") + '</tr>';
+          }).join("") + '</tbody></table>';
+        var nutHtml = '<table class="p2-nut"><thead><tr><th>Nutrient</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th><th>Sun</th><th>Avg</th></tr></thead><tbody>' +
+          R.nutritionMatrix.map(function (r) {
+            return '<tr><td>' + esc(r[0]) + '</td>' + r.slice(1).map(function (c) { return '<td class="num">' + esc(c) + '</td>'; }).join("") + '</tr>';
+          }).join("") + '</tbody></table>';
+        var grocHtml = '<div class="p2-groc">' + R.groceryCats.map(function (gc) {
+          return '<div class="p2-gbox"><h4>' + esc(gc.cat) + '</h4>' + gc.items.map(function (it) {
+            return '<div>[ ] ' + esc(it.name) + ' — <b>' + esc(it.qty) + '</b></div>';
+          }).join("") + '</div>';
+        }).join("") + '</div>';
+
+        document.getElementById("nx-print-doc").innerHTML =
+          '<h1>' + esc(M.title) + '</h1>' +
           '<div class="p-meta">' +
             '<div><strong>State &amp; Cuisine</strong>' + esc(M.state) + ' (' + esc(M.cuisine) + ')</div>' +
             '<div><strong>Diet &amp; Target</strong>' + esc(M.diet) + ' · ' + esc(M.target) + '</div>' +
-            '<div><strong>Duration &amp; People</strong>' + esc(M.dateRange) + ' · ' + esc(M.people) + '</div>' +
-            '<div><strong>Macros &amp; Generated</strong>' + esc(M.macros) + ' · ' + esc(M.generated) + '</div>' +
+            '<div><strong>Macros &amp; Household</strong>' + esc(M.macros) + ' · ' + esc(M.people) + '</div>' +
+            '<div><strong>Duration &amp; Generated</strong>' + esc(M.dateRange) + ' · ' + esc(M.generated) + '</div>' +
           '</div>' +
-          '<h2>Weekly Meal Timetable (Monday to Sunday)</h2>' +
-          tbl(["Day","Breakfast","Mid-Morning","Lunch","Evening Snack","Dinner"], R.timetable) +
-          '<div class="p-break"></div><h2>Daily Nutrition Summary (Actual vs Target)</h2>' +
-          tbl(["Day","Calories","Protein","Carbs","Fat","Fibre","Diff vs Target"], R.dailySummary, [1,2,3,4,5,6]);
-        if (R.mode === "detailed" || R.mode === "complete") {
-          html += '<div class="p-break"></div><h2>Detailed Daily Meal Breakdown (All 35 Meals)</h2>' +
-            tbl(["Day","Meal","Dish","Serving Size","Calories","Protein","Carbs","Fat","Fibre"], R.detailedMeals, [4,5,6,7,8]);
-        }
-        if (R.mode === "complete") {
-          html += '<div class="p-break"></div><h2>Recipe &amp; Ingredient Details (Scaled for ' + esc(M.people) + ')</h2>' +
-            tbl(["Dish","Ingredient","Quantity","Unit","Preparation Method"], R.recipes, [2]);
-        }
-        html += '<div class="p-break"></div><h2>Consolidated Weekly Grocery Shopping List (' + esc(M.people) + ')</h2>' +
-          tbl(["Ingredient","Total Quantity","Category"], R.groceryRows, [1]) +
-          '<div class="p-foot">NAVENXA Nutrition Planner (navenxa.com/food/custom/) · References: IFCT 2017 (ICMR-NIN) &amp; USDA FoodData Central · Generated ' + esc(M.generated) + '</div>';
-        document.getElementById("nx-print-doc").innerHTML = html;
+          '<h2>Weekly Meal Timetable (Monday to Sunday)</h2>' + ttHtml +
+          '<div class="p-foot">Page 1 of 2 · NAVENXA Weekly Indian Food Planner (navenxa.com/food/custom/)</div>' +
+          '<div class="p-break"></div>' +
+          '<h2>Section A: Complete 7-Day Nutrition Summary (IFCT 2017 + USDA Est.)</h2>' + nutHtml +
+          '<h2>Section B: Consolidated Weekly Grocery List (' + esc(M.people) + ')</h2>' + grocHtml +
+          '<div class="p-foot">Page 2 of 2 · Target: ' + esc(M.target) + ' · Generated ' + esc(M.generated) + '</div>';
       }
 
       function downloadPDF() {
         var R = buildReportData(), M = R.meta;
         if (!window.jspdf || !window.jspdf.jsPDF) { renderPrintDoc(); window.print(); return; }
         var doc = new window.jspdf.jsPDF({ orientation: "landscape", unit: "mm", format: "a4" });
-        doc.setFontSize(18);
-        doc.text(M.title + " - " + M.state, 14, 16);
-        doc.setFontSize(10);
-        doc.text("Cuisine: " + M.cuisine + "  |  Diet: " + M.diet + "  |  Target: " + M.target + " (" + M.macros + ")", 14, 23);
-        doc.text("Duration: " + M.dateRange + "  |  Household: " + M.people + "  |  Generated: " + M.generated, 14, 29);
-
-        doc.setFontSize(13);
-        doc.text("Weekly Meal Timetable (Monday to Sunday)", 14, 38);
+        // PAGE 1: Weekly Food Menu Timetable (A4 Landscape: 297 x 210 mm)
+        doc.setFontSize(17);
+        doc.text(M.title, 12, 13);
+        doc.setFontSize(8.5);
+        doc.text("Cuisine: " + M.cuisine + "  |  Diet: " + M.diet + "  |  Daily Target: " + M.target + "  |  Macros: " + M.macros, 12, 19);
+        doc.text("Duration: " + M.dateRange + "  |  Household: " + M.people + "  |  Generated: " + M.generated, 12, 23.5);
         doc.autoTable({
-          startY: 41,
+          startY: 27,
+          margin: { left: 12, right: 12, bottom: 12 },
           head: [["Day","Breakfast","Mid-Morning","Lunch","Evening Snack","Dinner"]],
           body: R.timetable,
-          styles: { fontSize: 8.5, cellPadding: 2.5, overflow: "linebreak" },
-          headStyles: { fillColor: [230, 230, 230], textColor: [20, 20, 20], fontStyle: "bold" },
+          styles: { fontSize: 8.2, cellPadding: 2.4, overflow: "linebreak", valign: "top" },
+          headStyles: { fillColor: [224, 224, 224], textColor: [20, 20, 20], fontStyle: "bold" },
           alternateRowStyles: { fillColor: [248, 248, 248] },
-          columnStyles: { 0: { cellWidth: 24, fontStyle: "bold" } }
+          columnStyles: { 0: { cellWidth: 23, fontStyle: "bold" }, 1: { cellWidth: 46 }, 2: { cellWidth: 38 }, 3: { cellWidth: 66 }, 4: { cellWidth: 38 }, 5: { cellWidth: 62 } }
         });
 
-        doc.addPage("a4", "portrait");
-        doc.setFontSize(14);
-        doc.text("Daily Nutrition Summary (Actual vs Target: " + M.target + ")", 14, 16);
+        // PAGE 2: Complete Nutrition Summary + Consolidated Grocery List (A4 Landscape)
+        doc.addPage("a4", "landscape");
+        doc.setFontSize(11);
+        doc.text("Section A: Complete Weekly Nutrition Summary (IFCT 2017 / USDA Est. | Target: " + M.target + ")", 12, 11);
         doc.autoTable({
-          startY: 20,
-          head: [["Day","Calories","Protein","Carbs","Fat","Fibre","Diff vs Target"]],
-          body: R.dailySummary,
-          styles: { fontSize: 9, cellPadding: 2.5 },
-          headStyles: { fillColor: [230, 230, 230], textColor: [20, 20, 20], fontStyle: "bold" },
-          alternateRowStyles: { fillColor: [248, 248, 248] }
+          startY: 13.5,
+          margin: { left: 12, right: 12 },
+          head: [["Nutrient","Mon","Tue","Wed","Thu","Fri","Sat","Sun","Avg"]],
+          body: R.nutritionMatrix,
+          styles: { fontSize: 6.6, cellPadding: 1.05, halign: "right" },
+          headStyles: { fillColor: [224, 224, 224], textColor: [20, 20, 20], fontStyle: "bold", halign: "right" },
+          alternateRowStyles: { fillColor: [248, 248, 248] },
+          columnStyles: { 0: { halign: "left", cellWidth: 38, fontStyle: "bold" } }
         });
 
-        if (R.mode === "detailed" || R.mode === "complete") {
-          doc.addPage("a4", "landscape");
-          doc.setFontSize(14);
-          doc.text("Detailed Daily Meal Breakdown (All 35 Meals)", 14, 16);
-          doc.autoTable({
-            startY: 20,
-            head: [["Day","Meal","Dish","Serving Size","Calories","Protein","Carbs","Fat","Fibre"]],
-            body: R.detailedMeals,
-            styles: { fontSize: 8, cellPadding: 2, overflow: "linebreak" },
-            headStyles: { fillColor: [230, 230, 230], textColor: [20, 20, 20], fontStyle: "bold" },
-            alternateRowStyles: { fillColor: [248, 248, 248] }
-          });
-        }
+        var gStartY = doc.lastAutoTable.finalY + 5;
+        doc.setFontSize(11);
+        doc.text("Section B: Consolidated Weekly Grocery List (" + M.people + ")", 12, gStartY);
 
-        if (R.mode === "complete") {
-          doc.addPage("a4", "landscape");
-          doc.setFontSize(14);
-          doc.text("Recipe & Ingredient Details (" + M.people + ")", 14, 16);
-          doc.autoTable({
-            startY: 20,
-            head: [["Dish","Ingredient","Quantity","Unit","Preparation Method"]],
-            body: R.recipes,
-            styles: { fontSize: 8, cellPadding: 2, overflow: "linebreak" },
-            headStyles: { fillColor: [230, 230, 230], textColor: [20, 20, 20], fontStyle: "bold" },
-            alternateRowStyles: { fillColor: [248, 248, 248] }
-          });
+        // Arrange 7 grocery categories cleanly into 3 side-by-side columns on Page 2
+        var flatItems = [];
+        R.groceryCats.forEach(function (gc) {
+          flatItems.push({ hdr: gc.cat });
+          gc.items.forEach(function (it) { flatItems.push({ txt: "[ ] " + it.name + " - " + it.qty }); });
+        });
+        var perCol = Math.ceil(flatItems.length / 3);
+        var c1 = flatItems.slice(0, perCol), c2 = flatItems.slice(perCol, perCol * 2), c3 = flatItems.slice(perCol * 2);
+        var grocTableBody = [];
+        for (var gi = 0; gi < perCol; gi++) {
+          grocTableBody.push([
+            c1[gi] ? (c1[gi].hdr ? c1[gi].hdr.toUpperCase() : c1[gi].txt) : "",
+            c2[gi] ? (c2[gi].hdr ? c2[gi].hdr.toUpperCase() : c2[gi].txt) : "",
+            c3[gi] ? (c3[gi].hdr ? c3[gi].hdr.toUpperCase() : c3[gi].txt) : ""
+          ]);
         }
-
-        doc.addPage("a4", "portrait");
-        doc.setFontSize(14);
-        doc.text("Consolidated Weekly Grocery Shopping List (" + M.people + ")", 14, 16);
         doc.autoTable({
-          startY: 20,
-          head: [["Ingredient","Total Quantity","Category"]],
-          body: R.groceryRows,
-          styles: { fontSize: 9, cellPadding: 2.2 },
-          headStyles: { fillColor: [230, 230, 230], textColor: [20, 20, 20], fontStyle: "bold" },
-          alternateRowStyles: { fillColor: [248, 248, 248] }
+          startY: gStartY + 2.5,
+          margin: { left: 12, right: 12, bottom: 10 },
+          body: grocTableBody,
+          styles: { fontSize: 6.5, cellPadding: 0.9, overflow: "linebreak" },
+          theme: "grid",
+          columnStyles: { 0: { cellWidth: 91 }, 1: { cellWidth: 91 }, 2: { cellWidth: 91 } }
         });
 
+        // Page footers (strictly Page 1 of 2, Page 2 of 2)
         var totalPages = doc.internal.getNumberOfPages();
         for (var p = 1; p <= totalPages; p++) {
           doc.setPage(p);
-          var pw = doc.internal.pageSize.getWidth(), ph = doc.internal.pageSize.getHeight();
-          doc.setFontSize(8);
+          doc.setFontSize(7.5);
           doc.setTextColor(110);
-          doc.text("NAVENXA Weekly Indian Food & Nutrition Planner (navenxa.com/food/custom/)", 14, ph - 8);
-          doc.text("Page " + p + " of " + totalPages, pw - 28, ph - 8);
+          doc.text("NAVENXA Weekly Indian Food & Nutrition Planner (navenxa.com/food/custom/)", 12, 204);
+          doc.text("Page " + p + " of " + totalPages, 272, 204);
         }
         doc.save("navenxa-weekly-menu-" + activeState + "-" + STATE.dailyCalorieTarget + "kcal.pdf");
       }
