@@ -6,7 +6,6 @@
     if (localStorage.getItem(KEY) === "clear") mode = "clear";
     if (!localStorage.getItem("nx-lang-picked")) {
       document.cookie = "googtrans=/te/en; path=/";
-      if (location.hostname.indexOf(".") !== -1) document.cookie = "googtrans=/te/en; path=/; domain=." + location.hostname;
     }
   } catch (e) {}
   root.setAttribute("data-glass", mode);
