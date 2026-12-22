@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bangalore Travel Explorer | 200km Road Trip &amp; Tourism Directory | NAVENXA</title>
+  <meta name="description" content="Complete Bengaluru tourism directory and road trip planner within 200 km across Karnataka, Tamil Nadu, and Andhra Pradesh with interactive map, live road routes, itineraries &amp; budget estimator.">
+  <link rel="canonical" href="https://navenxa.com/travel/">
+  <meta property="og:title" content="Bangalore Travel Explorer | NAVENXA">
+  <meta property="og:description" content="Explore 60+ verified destinations in Bengaluru and within 200 km by road with live OSRM routing, itineraries, trip budget &amp; PDF export.">
+  <meta property="og:url" content="https://navenxa.com/travel/">
+  <meta property="og:image" content="https://navenxa.com/navenxa-banner.png">
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDgwIDEwODAiPjxyZWN0IHdpZHRoPSIxMDgwIiBoZWlnaHQ9IjEwODAiIGZpbGw9IiMwMDAiLz48cGF0aCBkPSJNMzMwIDc2MCBMMzMwIDMyMCBMNzUwIDc2MCBMNzUwIDMyMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9Ijg2IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48Y2lyY2xlIGN4PSI3NTAiIGN5PSIyNTAiIHI9IjU4IiBmaWxsPSIjRkY4QzAwIi8+PC9zdmc+">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Noto+Sans+Telugu:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/logo.css">
+  <link rel="stylesheet" href="/assets/glass.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <script src="/assets/glass.js"></script>
+  <script src="/assets/blr_places.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js" defer></script>
+  <style>
+    :root { --bg:#14161B; --text:#fff; --muted:rgba(255,255,255,.72); --edge:rgba(255,255,255,.14); --accent:#FF8C00; --yellow:#FFD23F; --green:#2FBF71; --blue:#5BC0EB; --red:#E5322D; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--bg) radial-gradient(ellipse 80% 50% at 50% -10%, rgba(255,122,0,.22), transparent 70%) no-repeat; color:var(--text); font-family:"Inter","Noto Sans Telugu",Arial,sans-serif; line-height:1.6; }
+    a { color:inherit; }
+    .wrap { max-width:1180px; margin:0 auto; padding:0 20px; }
+    header { padding:18px 0; border-bottom:1px solid var(--edge); }
+    header .wrap { display:flex; justify-content:space-between; align-items:center; gap:14px; }
+    header nav { display:flex; flex-wrap:wrap; gap:6px 16px; }
+    header nav a { text-decoration:none; color:var(--muted); font-size:14px; font-weight:600; }
+    header nav a:hover, header nav a.active { color:var(--yellow); }
+    h1 { font-size:clamp(26px,4.5vw,40px); line-height:1.2; margin:28px 0 8px; }
+    h1 span { color:var(--yellow); }
+    .sub { color:var(--muted); font-size:15px; max-width:820px; margin-bottom:18px; }
+    .start-bar { padding:14px 18px; border-radius:16px; border:1px solid rgba(255,140,0,.4); background:rgba(255,140,0,.07); display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:18px; }
+    .start-bar select, .start-bar input { padding:8px 11px; border-radius:10px; border:1px solid var(--edge); background:#1d2027; color:var(--text); font:inherit; font-size:14px; }
+    .start-bar input { flex:1 1 200px; }
+    .tabs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px; }
+    .tabs button { font:inherit; font-size:14px; font-weight:700; padding:10px 16px; border-radius:12px; cursor:pointer; border:1px solid var(--edge); background:rgba(255,255,255,.05); color:var(--muted); }
+    .tabs button[aria-pressed="true"] { background:var(--accent); color:#000; border-color:var(--accent); }
+    .panel { padding:20px; border-radius:20px; border:1px solid var(--edge); background:rgba(255,255,255,.04); margin-bottom:24px; }
+    .panel[hidden] { display:none; }
+    .controls { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:14px; }
+    .controls select, .controls input { padding:8px 11px; border-radius:10px; border:1px solid var(--edge); background:#1d2027; color:var(--text); font:inherit; font-size:14px; }
+    .controls input[type=search] { flex:1 1 220px; }
+    .btn-pri { font:inherit; font-size:13px; font-weight:700; padding:8px 15px; border-radius:10px; cursor:pointer; border:0; background:var(--accent); color:#000; text-decoration:none; display:inline-block; }
+    .btn-sec { font:inherit; font-size:13px; font-weight:600; padding:8px 14px; border-radius:10px; cursor:pointer; border:1px solid var(--edge); background:rgba(255,255,255,.06); color:var(--text); text-decoration:none; display:inline-block; }
+    .pills { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:14px; }
+    .pills button { font:inherit; font-size:12px; font-weight:600; padding:5px 12px; border-radius:999px; cursor:pointer; border:1px solid var(--edge); background:rgba(255,255,255,.04); color:var(--muted); }
+    .pills button[aria-pressed="true"] { background:var(--yellow); color:#000; border-color:var(--yellow); }
+    #map { width:100%; height:360px; border-radius:16px; border:1px solid var(--edge); margin-bottom:18px; background:#1a1d24; z-index:1; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(310px, 1fr)); gap:14px; }
+    .card { padding:16px; border-radius:16px; border:1px solid var(--edge); background:rgba(255,255,255,.045); display:flex; flex-direction:column; gap:8px; }
+    .card-top { display:flex; justify-content:space-between; gap:10px; align-items:flex-start; }
+    .card h3 { font-size:17px; line-height:1.3; color:#fff; }
+    .card .meta { font-size:12px; color:var(--accent); font-weight:600; }
+    .card .dist { text-align:right; white-space:nowrap; font-size:13px; }
+    .card .dist strong { display:block; color:var(--yellow); font-size:17px; }
+    .card .desc { font-size:13px; color:var(--muted); }
+    .chips { display:flex; flex-wrap:wrap; gap:5px; }
+    .chip { font-size:11px; padding:2px 8px; border-radius:999px; border:1px solid var(--edge); color:var(--muted); }
+    .chip.ok { border-color:rgba(47,191,113,.45); color:#5be39b; background:rgba(47,191,113,.1); }
+    .card-acts { display:flex; flex-wrap:wrap; gap:6px; margin-top:auto; padding-top:4px; }
+    .tbl { width:100%; border-collapse:collapse; font-size:13px; margin:12px 0; }
+    .tbl th, .tbl td { padding:8px 10px; border:1px solid var(--edge); text-align:left; }
+    .tbl th { background:rgba(255,140,0,.14); color:var(--yellow); }
+    .tbl td.num, .tbl th.num { text-align:right; }
+    .itin-day { padding:16px; border-radius:16px; border:1px solid var(--edge); background:rgba(0,0,0,.22); margin-bottom:14px; }
+    .itin-day h3 { color:var(--yellow); font-size:17px; margin-bottom:10px; }
+    .itin-stop { display:grid; grid-template-columns:130px 1fr; gap:10px; padding:8px 0; border-bottom:1px dashed var(--edge); font-size:13px; }
+    .itin-stop:last-child { border-bottom:0; }
+    .itin-time { color:var(--accent); font-weight:700; }
+    .budget-grid { display:grid; grid-template-columns:1.1fr 1fr; gap:20px; }
+    .b-form { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .b-form label { display:flex; flex-direction:column; gap:4px; font-size:12px; color:var(--muted); }
+    .b-form input, .b-form select { padding:8px 10px; border-radius:10px; border:1px solid var(--edge); background:#1d2027; color:var(--text); font:inherit; font-size:14px; }
+    .b-out { padding:18px; border-radius:16px; border:1px solid rgba(255,210,63,.35); background:rgba(255,210,63,.06); display:flex; flex-direction:column; gap:8px; }
+    .b-big { font-size:28px; color:var(--yellow); font-weight:700; }
+    .b-row { display:flex; justify-content:space-between; font-size:13px; border-bottom:1px solid var(--edge); padding:4px 0; }
+    dialog.place-dlg { margin:auto; max-width:780px; width:95%; border-radius:20px; border:1px solid var(--edge); background:#181b22; color:var(--text); padding:24px; max-height:92vh; overflow:auto; }
+    dialog.place-dlg::backdrop { background:rgba(0,0,0,.76); backdrop-filter:blur(6px); }
+    .dlg-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:12px 0; font-size:13px; }
+    .dlg-box { padding:12px; border-radius:12px; border:1px solid var(--edge); background:rgba(255,255,255,.03); }
+    .dlg-box h4 { color:var(--accent); font-size:13px; margin-bottom:6px; }
+    footer { border-top:1px solid var(--edge); padding:24px 0 36px; font-size:13px; color:var(--muted); }
+    #tr-print-doc { display:none; }
+    @media (max-width:820px) { .budget-grid, .dlg-grid { grid-template-columns:1fr; } .itin-stop { grid-template-columns:1fr; gap:2px; } }
+    @media print {
+      @page { size: A4 portrait; margin: 12mm; }
+      body { background:#fff !important; color:#000 !important; font-family:Arial,Helvetica,sans-serif !important; }
+      header, main, footer, dialog, #nxb, .nx-bg, .nx-gs, .lang-tile { display:none !important; }
+      #tr-print-doc { display:block !important; color:#000; font-size:9.5pt; }
+      #tr-print-doc h1 { font-size:18pt; margin-bottom:4pt; }
+      #tr-print-doc h2 { font-size:13pt; margin:12pt 0 5pt; border-bottom:1px solid #333; padding-bottom:2pt; }
+      #tr-print-doc table { width:100%; border-collapse:collapse; margin-bottom:10pt; font-size:8.5pt; }
+      #tr-print-doc th, #tr-print-doc td { border:1px solid #aaa; padding:4pt 6pt; text-align:left; }
+      #tr-print-doc th { background:#ececec; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="nx-logo notranslate" translate="no" href="/" aria-label="Navenxa home"><svg viewBox="0 0 1080 1080" aria-hidden="true"><path d="M330 760 L330 320 L750 760 L750 320" fill="none" stroke="#FFFFFF" stroke-width="86" stroke-linecap="round" stroke-linejoin="round"/><circle cx="750" cy="250" r="58" fill="#FF8C00"/></svg><span>NAVENXA</span></a>
+      <nav>
+        <a href="/">Home</a>
+        <a href="/food/custom/">Weekly Food Planner</a>
+        <a href="/food/">Nutrition Table</a>
+        <a href="/travel/" class="active">Bangalore Travel Explorer</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <h1>Bangalore <span>Travel Explorer</span></h1>
+    <p class="sub">Bengaluru city attractions &amp; verified road-trip destinations within 200 km across Karnataka, Tamil Nadu, and Andhra Pradesh — with live OSRM road routing, interactive map, itineraries, budget calculator, and PDF export.</p>
+
+    <section class="start-bar glass" aria-label="Starting location">
+      <strong style="font-size:13px;color:var(--yellow);">Start From:</strong>
+      <select id="tr-start"></select>
+      <input type="text" id="tr-loc-q" placeholder="Or enter Bengaluru locality (e.g. Koramangala, Hebbal)..." aria-label="Custom Bengaluru locality">
+      <button type="button" class="btn-pri" id="tr-loc-go">Find &amp; Route</button>
+      <span id="tr-route-status" style="font-size:12px;color:var(--muted);"></span>
+    </section>
+
+    <div class="tabs" role="group" aria-label="Travel Explorer Sections">
+      <button type="button" data-tab="dir" aria-pressed="true">1. Directory &amp; Interactive Map</button>
+      <button type="button" data-tab="itin" aria-pressed="false">2. Smart Itinerary Generator</button>
+      <button type="button" data-tab="route" aria-pressed="false">3. Multi-Stop Route Optimizer</button>
+      <button type="button" data-tab="budget" aria-pressed="false">4. Trip Budget Calculator</button>
+      <button type="button" data-tab="cal" aria-pressed="false">5. Travel Calendar &amp; Saved</button>
+      <button type="button" class="btn-pri" id="tr-pdf" style="background:var(--yellow);margin-left:auto;">Download PDF</button>
+      <button type="button" class="btn-sec" id="tr-print">Print</button>
+    </div>
+
+    <!-- TAB 1: DIRECTORY & MAP -->
+    <section class="panel glass" id="tab-dir">
+      <div class="controls">
+        <select id="f-dist" aria-label="Distance filter">
+          <option value="200">All within 200 km</option>
+          <option value="25">Within 25 km (Bengaluru City)</option>
+          <option value="50">Within 50 km</option>
+          <option value="75">Within 75 km</option>
+          <option value="100">Within 100 km</option>
+          <option value="150">Within 150 km</option>
+        </select>
+        <select id="f-state" aria-label="State filter">
+          <option value="">All States (KA, TN, AP)</option>
+          <option value="Karnataka">Karnataka</option>
+          <option value="Tamil Nadu">Tamil Nadu</option>
+          <option value="Andhra Pradesh">Andhra Pradesh</option>
+        </select>
+        <select id="f-cat" aria-label="Category filter">
+          <option value="">All Categories</option>
+          <option value="Historical">Historical Places</option>
+          <option value="Temples">Temples</option>
+          <option value="Waterfalls">Waterfalls</option>
+          <option value="Hill Stations">Hill Stations</option>
+          <option value="Trekking">Trekking</option>
+          <option value="Wildlife">Wildlife</option>
+          <option value="Lakes & Dams">Lakes &amp; Dams</option>
+          <option value="Adventure">Adventure Activities</option>
+          <option value="Family">Family Attractions</option>
+          <option value="Museums">Museums</option>
+          <option value="Food & Culture">Food &amp; Culture</option>
+        </select>
+        <select id="f-dur" aria-label="Trip duration filter">
+          <option value="">Any Duration</option>
+          <option value="half_day">2-4h / Half Day</option>
+          <option value="one_day">Full Day</option>
+          <option value="two_day">Two Days</option>
+          <option value="weekend">Weekend Trip</option>
+        </select>
+        <input type="search" id="f-q" placeholder="Search places, districts, activities..." aria-label="Search destinations">
+      </div>
+      <div class="pills" id="f-tags" role="group" aria-label="Suitability filters">
+        <button type="button" data-tg="" aria-pressed="true">All</button>
+        <button type="button" data-tg="budget" aria-pressed="false">Budget-Friendly</button>
+        <button type="button" data-tg="family" aria-pressed="false">Family-Friendly</button>
+        <button type="button" data-tg="kids" aria-pressed="false">Kids-Friendly</button>
+        <button type="button" data-tg="senior" aria-pressed="false">Senior-Friendly</button>
+        <button type="button" data-tg="easy" aria-pressed="false">Easy Access</button>
+        <button type="button" data-tg="adventure" aria-pressed="false">Adventure</button>
+        <button type="button" data-tg="seasonal" aria-pressed="false">Best Seasonal</button>
+      </div>
+      <div id="map"></div>
+      <p id="dir-count" style="font-size:13px;color:var(--muted);margin-bottom:12px;"></p>
+      <div class="grid" id="dir-grid"></div>
+    </section>
+
+    <!-- TAB 2: SMART ITINERARY GENERATOR -->
+    <section class="panel glass" id="tab-itin" hidden>
+      <h2 style="font-size:20px;margin-bottom:10px;">Smart Itinerary Generator</h2>
+      <div class="controls">
+        <select id="it-type" aria-label="Trip Type">
+          <option value="one_day">One-Day Trip</option>
+          <option value="two_day" selected>Two-Day / Weekend Trip</option>
+          <option value="three_day">Three-Day Trip</option>
+          <option value="family">Family Outing</option>
+          <option value="friends">Friends Trip</option>
+          <option value="couples">Couples Trip</option>
+          <option value="adventure">Adventure &amp; Trekking</option>
+          <option value="temple">Temple &amp; Heritage</option>
+          <option value="nature">Nature &amp; Waterfalls</option>
+          <option value="scenic">Relaxed Scenic Drive</option>
+        </select>
+        <select id="it-anchor" aria-label="Primary Destination"></select>
+        <button type="button" class="btn-pri" id="it-go">Generate Itinerary</button>
+      </div>
+      <div id="it-out"></div>
+    </section>
+
+    <!-- TAB 3: ROUTE OPTIMIZER -->
+    <section class="panel glass" id="tab-route" hidden>
+      <h2 style="font-size:20px;margin-bottom:8px;">Multi-Stop Route Optimizer</h2>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">Select up to 6 destinations (e.g. Nandi Hills, Devanahalli Fort, Bhoga Nandeeshwara Temple). Calculates optimal visit sequence, segment road distances, driving times, return to Bengaluru &amp; Google Maps multi-stop link.</p>
+      <div class="controls">
+        <select id="rt-pick" aria-label="Add stop"></select>
+        <button type="button" class="btn-pri" id="rt-add">+ Add Stop</button>
+        <button type="button" class="btn-sec" id="rt-opt">Optimize Route (OSRM)</button>
+        <button type="button" class="btn-sec" id="rt-clr">Clear</button>
+        <a id="rt-gmaps" class="btn-pri" target="_blank" rel="noopener" style="background:var(--green);">Open Route in Google Maps →</a>
+      </div>
+      <div class="pills" id="rt-chips"></div>
+      <table class="tbl" id="rt-tbl"></table>
+    </section>
+
+    <!-- TAB 4: TRIP BUDGET CALCULATOR -->
+    <section class="panel glass" id="tab-budget" hidden>
+      <h2 style="font-size:20px;margin-bottom:12px;">Trip Budget Calculator (Estimates vs Confirmed Fees)</h2>
+      <div class="budget-grid">
+        <form class="b-form" id="b-form">
+          <label>Vehicle Type<select name="veh">
+            <option value="car">Car (Hatchback/Sedan)</option>
+            <option value="suv">SUV / MUV</option>
+            <option value="bike">Bike / Scooter</option>
+            <option value="rental">Rental Cab / Self-Drive</option>
+            <option value="public">Public Transport (KSRTC/Train)</option>
+          </select></label>
+          <label>Round-Trip Distance (km)<input type="number" name="km" id="b-km" value="290" min="5" max="1500"></label>
+          <label>Vehicle Mileage (km/L)<input type="number" name="mil" value="16" min="5" max="70"></label>
+          <label>Fuel Price (INR/L)<input type="number" name="fuel" value="103" min="50" max="150"></label>
+          <label>Travellers<input type="number" name="pax" value="4" min="1" max="20"></label>
+          <label>Trip Nights (Hotel)<input type="number" name="nights" value="1" min="0" max="10"></label>
+          <label>Hotel Budget / Night (INR)<input type="number" name="hotel" value="3000" min="0" max="30000" step="250"></label>
+          <label>Food / Person / Day (INR)<input type="number" name="food" value="700" min="100" max="5000" step="50"></label>
+          <label>Toll Charges (INR Est.)<input type="number" name="toll" value="450" min="0" max="5000" step="50"></label>
+          <label>Parking &amp; Entry Fees (INR)<input type="number" name="entry" value="400" min="0" max="10000" step="50"></label>
+          <label>Activities &amp; Misc (INR)<input type="number" name="misc" value="500" min="0" max="20000" step="100"></label>
+        </form>
+        <div class="b-out" id="b-out"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: TRAVEL CALENDAR & SAVED TRIPS -->
+    <section class="panel glass" id="tab-cal" hidden>
+      <h2 style="font-size:20px;margin-bottom:10px;">Travel Calendar &amp; Saved Trips</h2>
+      <div class="controls">
+        <label style="font-size:13px;color:var(--muted);">Travel Date: <input type="date" id="cal-date"></label>
+        <select id="cal-place" aria-label="Save destination to calendar"></select>
+        <button type="button" class="btn-pri" id="cal-save">Save Trip to Calendar</button>
+      </div>
+      <div id="cal-season" style="padding:12px;border-radius:12px;border:1px solid rgba(47,191,113,.4);background:rgba(47,191,113,.08);font-size:13px;margin-bottom:14px;"></div>
+      <h3 style="font-size:16px;color:var(--yellow);margin-bottom:8px;">Upcoming Planned Trips &amp; Saved Favourites</h3>
+      <div id="cal-list" class="grid"></div>
+    </section>
+  </main>
+
+  <dialog class="place-dlg" id="place-dlg" aria-labelledby="pd-name">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
+      <div>
+        <h3 id="pd-name" style="font-size:21px;color:var(--yellow);"></h3>
+        <p id="pd-sub" style="font-size:13px;color:var(--accent);font-weight:600;"></p>
+      </div>
+      <button type="button" class="btn-sec" id="pd-close" aria-label="Close">×</button>
+    </div>
+    <p id="pd-desc" style="font-size:14px;color:var(--muted);margin:10px 0;"></p>
+    <div class="dlg-grid" id="pd-grid"></div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;">
+      <a id="pd-gmaps" class="btn-pri" target="_blank" rel="noopener">Navigate in Google Maps →</a>
+      <a id="pd-food-map" class="btn-sec" target="_blank" rel="noopener">Verified Local Restaurants (Maps)</a>
+      <a id="pd-stay-map" class="btn-sec" target="_blank" rel="noopener">Verified Hotels Nearby (Maps)</a>
+      <button type="button" class="btn-sec" id="pd-add-rt">+ Add to Route Optimizer</button>
+      <button type="button" class="btn-sec" id="pd-plan-it">Build Itinerary Here</button>
+    </div>
+  </dialog>
+
+  <footer>
+    <div class="wrap">© 2026 Navenxa. Road routing powered by OSRM &amp; OpenStreetMap; confirm entry fees, forest permits &amp; timings before travel. <a href="/food/custom/">Weekly Food Planner</a> · <a href="/">navenxa.com</a></div>
+  </footer>
+  <section id="tr-print-doc" aria-hidden="true"></section>
+
+  <script>
+    (function () {
+      var DB = window.NX_BLR_TRAVEL;
+      var PLACES = DB.PLACES, BY_ID = {};
+      PLACES.forEach(function (p) { BY_ID[p.id] = p; });
+      function esc(t) { var d = document.createElement("div"); d.textContent = t == null ? "" : String(t); return d.innerHTML; }
+
+      var startPt = DB.STARTS[0];
+      var sSel = document.getElementById("tr-start");
+      sSel.innerHTML = DB.STARTS.map(function (s) { return '<option value="' + s.id + '">' + esc(s.name) + '</option>'; }).join("");
+
+      var liveRoutes = {}; // id -> { km, min, live:true }
+      var routeStops = ["nandi_hills", "devanahalli_fort", "bhoga_nandeeshwara"];
+      var activeTag = "", activeTab = "dir";
+      var LAST_ITIN = null, LAST_ROUTE_ROWS = [], LAST_BUDGET = {};
+
+      // Tab navigation
+      document.querySelectorAll(".tabs [data-tab]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          activeTab = b.getAttribute("data-tab");
+          document.querySelectorAll(".tabs [data-tab]").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+          ["dir","itin","route","budget","cal"].forEach(function (t) { document.getElementById("tab-" + t).hidden = t !== activeTab; });
+          if (activeTab === "dir" && map) setTimeout(function () { map.invalidateSize(); }, 80);
+        });
+      });
+
+      // Leaflet Map init
+      var map = null, markersLayer = null, routeLayer = null;
+      function initMap() {
+        if (!window.L || map) return;
+        map = L.map("map").setView([startPt.lat, startPt.lng], 9);
+        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: "&copy; OpenStreetMap" }).addTo(map);
+        markersLayer = L.layerGroup().addTo(map);
+        routeLayer = L.layerGroup().addTo(map);
+        renderDir();
+      }
+
+      var CAT_COL = { Historical:"#FF8C00", Temples:"#FFD23F", Waterfalls:"#5BC0EB", "Hill Stations":"#2FBF71", Trekking:"#E5322D", Wildlife:"#34D399", "Lakes & Dams":"#38BDF8", Adventure:"#F472B6", Family:"#A78BFA", Museums:"#FBBF24", "Food & Culture":"#FB923C" };
+
+      function getDist(p) {
+        var r = liveRoutes[p.id];
+        return r ? r : { km: p.estKm, min: p.estMin, live: false };
+      }
+
+      function fmtTime(m) {
+        var h = Math.floor(m / 60), mm = Math.round(m % 60);
+        return h ? (h + "h " + (mm ? mm + "m" : "")) : (mm + " min");
+      }
+
+      // Live OSRM Table API batch road distance from starting point
+      function fetchOSRMFromStart() {
+        var stEl = document.getElementById("tr-route-status");
+        stEl.textContent = "Calculating live road routes from " + startPt.name + "...";
+        var coords = [[startPt.lng, startPt.lat]].concat(PLACES.map(function (p) { return [p.lng, p.lat]; })).map(function (c) { return c.join(","); }).join(";");
+        var destIdx = PLACES.map(function (_, i) { return i + 1; }).join(";");
+        fetch("https://router.project-osrm.org/table/v1/driving/" + coords + "?sources=0&destinations=" + destIdx + "&annotations=distance,duration")
+          .then(function (r) { return r.json(); })
+          .then(function (d) {
+            if (d && d.code === "Ok" && d.distances && d.distances[0]) {
+              PLACES.forEach(function (p, i) {
+                var distM = d.distances[0][i], durS = d.durations[0][i];
+                if (distM != null && durS != null) {
+                  liveRoutes[p.id] = { km: Math.round(distM / 100) / 10, min: Math.round(durS / 60), live: true };
+                }
+              });
+              stEl.textContent = "Live OSRM road distances active from " + startPt.name;
+              renderDir();
+              optimizeRoute();
+            } else {
+              stEl.textContent = "Using baseline road estimates (confirm routes before travel).";
+            }
+          })
+          .catch(function () {
+            stEl.textContent = "Offline/OSRM busy: showing baseline road estimates.";
+          });
+      }
+
+      sSel.addEventListener("change", function () {
+        var found = DB.STARTS.find(function (s) { return s.id === sSel.value; });
+        if (found) { startPt = found; if (map) map.setView([startPt.lat, startPt.lng], 9); fetchOSRMFromStart(); }
+      });
+
+      document.getElementById("tr-loc-go").addEventListener("click", function () {
+        var q = document.getElementById("tr-loc-q").value.trim(); if (!q) return;
+        document.getElementById("tr-route-status").textContent = "Geocoding " + q + "...";
+        fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&q=" + encodeURIComponent(q + ", Bengaluru, India"))
+          .then(function (r) { return r.json(); })
+          .then(function (res) {
+            if (res && res[0]) {
+              startPt = { id:"custom", name: q, lat: Number(res[0].lat), lng: Number(res[0].lon) };
+              if (map) map.setView([startPt.lat, startPt.lng], 10);
+              fetchOSRMFromStart();
+            } else {
+              document.getElementById("tr-route-status").textContent = "Locality not found; try a major Bengaluru area name.";
+            }
+          }).catch(function () { document.getElementById("tr-route-status").textContent = "Geocoding unavailable."; });
+      });
+
+      // Directory & Map Filtering
+      function renderDir() {
+        var maxD = Number(document.getElementById("f-dist").value) || 200;
+        var st = document.getElementById("f-state").value;
+        var cat = document.getElementById("f-cat").value;
+        var dur = document.getElementById("f-dur").value;
+        var q = document.getElementById("f-q").value.trim().toLowerCase();
+
+        var list = PLACES.filter(function (p) {
+          var d = getDist(p);
+          if (d.km > maxD || d.km > 200) return false;
+          if (st && p.state !== st) return false;
+          if (cat && p.cat !== cat) return false;
+          if (dur && p.tripTypes.indexOf(dur) === -1) return false;
+          if (activeTag && p.tags.indexOf(activeTag) === -1) return false;
+          if (q && (p.name + " " + p.district + " " + p.state + " " + p.cat + " " + p.activities.join(" ")).toLowerCase().indexOf(q) === -1) return false;
+          return true;
+        }).sort(function (a, b) { return getDist(a).km - getDist(b).km; });
+
+        document.getElementById("dir-count").textContent = "Showing " + list.length + " verified destinations within " + maxD + " km by road from " + startPt.name + ".";
+        document.getElementById("dir-grid").innerHTML = list.map(function (p) {
+          var d = getDist(p);
+          return '<article class="card">' +
+            '<div class="card-top"><div><div class="meta">' + esc(p.cat) + ' · ' + esc(p.district) + ', ' + esc(p.state) + '</div><h3>' + esc(p.name) + '</h3></div>' +
+            '<div class="dist"><strong>' + d.km + ' km</strong><span>' + fmtTime(d.min) + '</span></div></div>' +
+            '<p class="desc">' + esc(p.desc) + '</p>' +
+            '<div class="chips"><span class="chip ok">' + esc(p.recDuration) + '</span><span class="chip">' + esc(p.bestTime) + '</span><span class="chip">' + (d.live ? "Live Road" : "Est. Road") + '</span></div>' +
+            '<div class="card-acts">' +
+              '<button type="button" class="btn-pri" data-open-p="' + p.id + '">Full Details</button>' +
+              '<button type="button" class="btn-sec" data-add-p="' + p.id + '">+ Route</button>' +
+              '<a class="btn-sec" href="https://www.google.com/maps/dir/?api=1&origin=' + startPt.lat + ',' + startPt.lng + '&destination=' + p.lat + ',' + p.lng + '&travelmode=driving" target="_blank" rel="noopener">Maps</a>' +
+            '</div></article>';
+        }).join("");
+
+        if (map && markersLayer) {
+          markersLayer.clearLayers();
+          L.circleMarker([startPt.lat, startPt.lng], { radius: 8, color: "#fff", fillColor: "#FF8C00", fillOpacity: 1, weight: 2 })
+            .bindPopup("<b>Start: " + esc(startPt.name) + "</b>").addTo(markersLayer);
+          list.forEach(function (p) {
+            var d = getDist(p);
+            L.circleMarker([p.lat, p.lng], { radius: 6, color: "#14161B", fillColor: CAT_COL[p.cat] || "#FFD23F", fillOpacity: 0.9, weight: 1.5 })
+              .bindPopup("<b>" + esc(p.name) + "</b><br>" + d.km + " km (" + fmtTime(d.min) + ")<br><button onclick=\"window.__openPlace('" + p.id + "')\">View Details</button>")
+              .addTo(markersLayer);
+          });
+        }
+      }
+
+      ["f-dist","f-state","f-cat","f-dur"].forEach(function (id) { document.getElementById(id).addEventListener("change", renderDir); });
+      document.getElementById("f-q").addEventListener("input", renderDir);
+      document.querySelectorAll("#f-tags button").forEach(function (b) {
+        b.addEventListener("click", function () {
+          activeTag = b.getAttribute("data-tg");
+          document.querySelectorAll("#f-tags button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+          renderDir();
+        });
+      });
+
+      // Place Detail Modal (20 fields + Nearby + Verified Maps links)
+      var pdlg = document.getElementById("place-dlg"), activePlaceId = null;
+      function openPlace(id) {
+        var p = BY_ID[id]; if (!p) return;
+        activePlaceId = id;
+        var d = getDist(p);
+        document.getElementById("pd-name").textContent = p.name;
+        document.getElementById("pd-sub").textContent = p.cat + " · " + p.district + ", " + p.state + " · " + d.km + " km one-way (" + (d.km * 2).toFixed(1) + " km round-trip, " + fmtTime(d.min) + ")";
+        document.getElementById("pd-desc").textContent = p.desc;
+        var nearbyHtml = (p.nearby || []).map(function (nid) {
+          var np = BY_ID[nid];
+          return np ? '<button type="button" class="chip" style="cursor:pointer;background:rgba(255,140,0,.12);color:var(--yellow);" onclick="window.__openPlace(\'' + np.id + '\')">' + esc(np.name) + ' (' + getDist(np).km + ' km)</button>' : "";
+        }).join(" ");
+        document.getElementById("pd-grid").innerHTML = [
+          ["Route & Timing", "Route: " + p.routeRef + "<br>Hours: " + p.hours + "<br>Best Time: " + p.bestTime + "<br>Visit Duration: " + p.recDuration],
+          ["Entry, Suitability & Trek", "Entry Fee: " + p.entryFee + "<br>Difficulty: " + p.difficulty + "<br>Trips: " + p.tripTypes.join(", ") + "<br>Suitability: " + p.tags.join(", ")],
+          ["Activities & Facilities", "Activities: " + p.activities.join(", ") + "<br>Parking: " + p.parking + "<br>Food: " + p.foodNotes + "<br>Stay: " + p.stayNotes],
+          ["Safety & Nearby Attractions", "Safety: " + p.safetyNotes + "<br>Source: " + p.src + " (Verified " + p.verifiedDate + ")<br><div style='margin-top:6px;' class='chips'>" + nearbyHtml + "</div>"]
+        ].map(function (b) { return '<div class="dlg-box"><h4>' + b[0] + '</h4><div>' + b[1] + '</div></div>'; }).join("");
+        document.getElementById("pd-gmaps").href = "https://www.google.com/maps/dir/?api=1&origin=" + startPt.lat + "," + startPt.lng + "&destination=" + p.lat + "," + p.lng + "&travelmode=driving";
+        document.getElementById("pd-food-map").href = "https://www.google.com/maps/search/restaurants+near+" + encodeURIComponent(p.name + " " + p.district);
+        document.getElementById("pd-stay-map").href = "https://www.google.com/maps/search/hotels+near+" + encodeURIComponent(p.name + " " + p.district);
+        if (pdlg.showModal) pdlg.showModal(); else pdlg.setAttribute("open", "");
+      }
+      window.__openPlace = openPlace;
+      document.getElementById("pd-close").addEventListener("click", function () { if (pdlg.close) pdlg.close(); else pdlg.removeAttribute("open"); });
+      document.getElementById("pd-add-rt").addEventListener("click", function () {
+        if (activePlaceId && routeStops.indexOf(activePlaceId) === -1) { routeStops.push(activePlaceId); optimizeRoute(); }
+        if (pdlg.close) pdlg.close();
+        document.querySelector('[data-tab="route"]').click();
+      });
+      document.getElementById("pd-plan-it").addEventListener("click", function () {
+        if (activePlaceId) { document.getElementById("it-anchor").value = activePlaceId; buildItinerary(); }
+        if (pdlg.close) pdlg.close();
+        document.querySelector('[data-tab="itin"]').click();
+      });
+      document.getElementById("dir-grid").addEventListener("click", function (e) {
+        var o = e.target.closest("[data-open-p]"); if (o) { openPlace(o.getAttribute("data-open-p")); return; }
+        var a = e.target.closest("[data-add-p]"); if (a) {
+          var id = a.getAttribute("data-add-p");
+          if (routeStops.indexOf(id) === -1) routeStops.push(id);
+          a.textContent = "✓ Added";
+          optimizeRoute();
+        }
+      });
+
+      // Smart Itinerary Generator
+      var itSel = document.getElementById("it-anchor"), rtSel = document.getElementById("rt-pick"), calSel = document.getElementById("cal-place");
+      var outstation = PLACES.filter(function (p) { return p.estKm >= 25; }).sort(function (a, b) { return a.name.localeCompare(b.name); });
+      var optsHtml = outstation.map(function (p) { return '<option value="' + p.id + '">' + esc(p.name) + ' (' + p.estKm + ' km · ' + p.state + ')</option>'; }).join("");
+      itSel.innerHTML = optsHtml; itSel.value = "mysuru";
+      rtSel.innerHTML = PLACES.map(function (p) { return '<option value="' + p.id + '">' + esc(p.name) + ' (' + p.estKm + ' km)</option>'; }).join("");
+      calSel.innerHTML = optsHtml; calSel.value = "nandi_hills";
+
+      function buildItinerary() {
+        var anchor = BY_ID[itSel.value] || BY_ID.mysuru;
+        var type = document.getElementById("it-type").value;
+        var daysCount = type === "three_day" ? 3 : ((type === "two_day" || type === "friends" || type === "couples") ? 2 : 1);
+        var dAnchor = getDist(anchor);
+        var nearby = (anchor.nearby || []).map(function (id) { return BY_ID[id]; }).filter(Boolean);
+        var stop2 = nearby[0] || anchor, stop3 = nearby[1] || stop2;
+        var days = [];
+
+        var driveMins = dAnchor.min;
+        var arrMin = 6 * 60 + 30 + driveMins;
+        function hhmm(m) { var h = Math.floor(m / 60) % 24, mm = m % 60; var ap = h >= 12 ? "PM" : "AM"; var h12 = h % 12 || 12; return h12 + ":" + (mm < 10 ? "0" : "") + mm + " " + ap; }
+
+        if (daysCount === 1) {
+          days.push({
+            title: "Day 1: Bengaluru → " + anchor.name + " → Bengaluru (" + (dAnchor.km * 2).toFixed(0) + " km)",
+            stops: [
+              { t: "06:00 AM - 06:30 AM", s: "Depart " + startPt.name, n: "Early start to beat Bengaluru city traffic; breakfast stop on " + anchor.routeRef },
+              { t: hhmm(arrMin) + " - " + hhmm(arrMin + 150), s: anchor.name, n: dAnchor.km + " km (" + fmtTime(driveMins) + ") · " + anchor.activities.slice(0,2).join(", ") },
+              { t: hhmm(arrMin + 150) + " - " + hhmm(arrMin + 210), s: "Local Lunch Stop", n: anchor.foodNotes },
+              { t: hhmm(arrMin + 230) + " - " + hhmm(arrMin + 330), s: stop2.name, n: "Nearby sightseeing (" + stop2.recDuration + ")" },
+              { t: hhmm(arrMin + 340) + " - " + hhmm(arrMin + 340 + driveMins), s: "Return to Bengaluru", n: "Drive back " + dAnchor.km + " km via " + anchor.routeRef }
+            ]
+          });
+        } else {
+          days.push({
+            title: "Day 1: Bengaluru → " + anchor.name + " & Overnight Stay",
+            stops: [
+              { t: "06:30 AM", s: "Depart " + startPt.name, n: "Breakfast en route (" + anchor.foodNotes + ")" },
+              { t: hhmm(arrMin) + " - " + hhmm(arrMin + 150), s: anchor.name, n: dAnchor.km + " km (" + fmtTime(driveMins) + ") · Main sightseeing" },
+              { t: "01:00 PM - 02:00 PM", s: "Lunch Break", n: anchor.foodNotes },
+              { t: "02:30 PM - 06:00 PM", s: stop2.name, n: "Afternoon exploration & sunset view" },
+              { t: "07:30 PM", s: "Overnight Check-in", n: anchor.stayNotes }
+            ]
+          });
+          days.push({
+            title: "Day 2: Local Sightseeing & Return to Bengaluru",
+            stops: [
+              { t: "08:00 AM - 09:00 AM", s: "Local Breakfast", n: "Regional breakfast near stay" },
+              { t: "09:30 AM - 12:30 PM", s: stop3.name, n: stop3.activities.slice(0,2).join(", ") },
+              { t: "01:00 PM - 02:00 PM", s: "Lunch", n: stop3.foodNotes },
+              { t: "02:30 PM - " + hhmm(14 * 60 + 30 + driveMins), s: "Return Drive to Bengaluru", n: dAnchor.km + " km via " + anchor.routeRef }
+            ]
+          });
+          if (daysCount === 3) {
+            days.push({
+              title: "Day 3: Extended Leisure & Scenic Return",
+              stops: [
+                { t: "08:30 AM - 11:30 AM", s: "Nature Walk & Local Market", n: "Relaxed morning & souvenir shopping" },
+                { t: "12:30 PM - 04:30 PM", s: "Lunch & Return to Bengaluru", n: "Comfortable daytime drive back" }
+              ]
+            });
+          }
+        }
+        LAST_ITIN = { title: anchor.name + " (" + daysCount + "-Day " + type.replace("_"," ") + " Itinerary)", days: days, anchor: anchor };
+        document.getElementById("b-km").value = Math.round(dAnchor.km * 2);
+        calcBudget();
+        document.getElementById("it-out").innerHTML = days.map(function (dy) {
+          return '<div class="itin-day"><h3>' + esc(dy.title) + '</h3>' + dy.stops.map(function (st) {
+            return '<div class="itin-stop"><div class="itin-time">' + esc(st.t) + '</div><div><strong>' + esc(st.s) + '</strong><div style="color:var(--muted);">' + esc(st.n) + '</div></div></div>';
+          }).join("") + '</div>';
+        }).join("");
+      }
+      document.getElementById("it-go").addEventListener("click", buildItinerary);
+      itSel.addEventListener("change", buildItinerary);
+
+      // Route Optimizer (Nearest-Neighbor + OSRM Multi-Stop Route + Polyline)
+      function haversineKm(a, b) {
+        var R = 6371, dLat = (b.lat - a.lat) * Math.PI / 180, dLng = (b.lng - a.lng) * Math.PI / 180;
+        var s = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(a.lat * Math.PI / 180) * Math.cos(b.lat * Math.PI / 180) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+        return R * 2 * Math.atan2(Math.sqrt(s), Math.sqrt(1 - s));
+      }
+
+      function optimizeRoute() {
+        var stops = routeStops.map(function (id) { return BY_ID[id]; }).filter(Boolean);
+        document.getElementById("rt-chips").innerHTML = stops.map(function (p) {
+          return '<button type="button" onclick="window.__rmStop(\'' + p.id + '\')">' + esc(p.name) + ' ×</button>';
+        }).join("");
+        if (!stops.length) { document.getElementById("rt-tbl").innerHTML = ""; LAST_ROUTE_ROWS = []; return; }
+
+        // Nearest-neighbor ordering from startPt
+        var rem = stops.slice(), ordered = [], cur = startPt;
+        while (rem.length) {
+          rem.sort(function (a, b) { return haversineKm(cur, a) - haversineKm(cur, b); });
+          var nxt = rem.shift();
+          ordered.push(nxt);
+          cur = nxt;
+        }
+        var pts = [startPt].concat(ordered).concat([startPt]);
+        var gUrl = "https://www.google.com/maps/dir/?api=1&origin=" + startPt.lat + "," + startPt.lng + "&destination=" + startPt.lat + "," + startPt.lng + "&waypoints=" + ordered.map(function (p) { return p.lat + "," + p.lng; }).join("|") + "&travelmode=driving";
+        document.getElementById("rt-gmaps").href = gUrl;
+
+        var coords = pts.map(function (p) { return p.lng + "," + p.lat; }).join(";");
+        fetch("https://router.project-osrm.org/route/v1/driving/" + coords + "?overview=full&geometries=geojson")
+          .then(function (r) { return r.json(); })
+          .then(function (res) {
+            if (res && res.code === "Ok" && res.routes && res.routes[0]) {
+              var legs = res.routes[0].legs, totKm = 0, totMin = 0;
+              LAST_ROUTE_ROWS = legs.map(function (lg, i) {
+                var km = Math.round(lg.distance / 100) / 10, min = Math.round(lg.duration / 60);
+                totKm += km; totMin += min;
+                return [pts[i].name + " → " + pts[i + 1].name, km.toFixed(1) + " km", fmtTime(min)];
+              });
+              LAST_ROUTE_ROWS.push(["Total Round-Trip (OSRM Live)", totKm.toFixed(1) + " km", fmtTime(totMin)]);
+              if (map && routeLayer && res.routes[0].geometry) {
+                routeLayer.clearLayers();
+                var latlngs = res.routes[0].geometry.coordinates.map(function (c) { return [c[1], c[0]]; });
+                L.polyline(latlngs, { color: "#FF8C00", weight: 4 }).addTo(routeLayer);
+              }
+              document.getElementById("b-km").value = Math.round(totKm);
+              calcBudget();
+            } else { fallbackRouteTable(pts); }
+            renderRouteTable();
+          }).catch(function () { fallbackRouteTable(pts); renderRouteTable(); });
+      }
+
+      function fallbackRouteTable(pts) {
+        var totKm = 0, totMin = 0;
+        LAST_ROUTE_ROWS = [];
+        for (var i = 0; i < pts.length - 1; i++) {
+          var km = Math.round(haversineKm(pts[i], pts[i + 1]) * 1.25);
+          var min = Math.round(km * 1.35);
+          totKm += km; totMin += min;
+          LAST_ROUTE_ROWS.push([pts[i].name + " → " + pts[i + 1].name, km + " km (Est.)", fmtTime(min)]);
+        }
+        LAST_ROUTE_ROWS.push(["Total Round-Trip (Est.)", totKm + " km", fmtTime(totMin)]);
+      }
+
+      function renderRouteTable() {
+        document.getElementById("rt-tbl").innerHTML = '<thead><tr><th>Route Segment</th><th class="num">Road Distance</th><th>Driving Time</th></tr></thead><tbody>' +
+          LAST_ROUTE_ROWS.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td class="num"><b>' + esc(r[1]) + '</b></td><td>' + esc(r[2]) + '</td></tr>'; }).join("") + '</tbody>';
+      }
+
+      window.__rmStop = function (id) { routeStops = routeStops.filter(function (x) { return x !== id; }); optimizeRoute(); };
+      document.getElementById("rt-add").addEventListener("click", function () {
+        var id = rtSel.value;
+        if (routeStops.length < 6 && routeStops.indexOf(id) === -1) { routeStops.push(id); optimizeRoute(); }
+      });
+      document.getElementById("rt-opt").addEventListener("click", optimizeRoute);
+      document.getElementById("rt-clr").addEventListener("click", function () { routeStops = []; if (routeLayer) routeLayer.clearLayers(); optimizeRoute(); });
+
+      // Trip Budget Calculator
+      function calcBudget() {
+        var f = document.getElementById("b-form");
+        var veh = f.veh.value, km = Number(f.km.value) || 0, mil = Math.max(1, Number(f.mil.value) || 16), fuelP = Number(f.fuel.value) || 103;
+        var pax = Math.max(1, Number(f.pax.value) || 1), nights = Math.max(0, Number(f.nights.value) || 0);
+        var hotel = Number(f.hotel.value) || 0, food = Number(f.food.value) || 0;
+        var toll = Number(f.toll.value) || 0, entry = Number(f.entry.value) || 0, misc = Number(f.misc.value) || 0;
+        var liters = veh === "public" ? 0 : (km / mil);
+        var transportCost = veh === "public" ? (km * 2.2 * pax) : (veh === "rental" ? (km * 14 + 1500) : (liters * fuelP));
+        var hotelCost = nights * hotel;
+        var foodCost = pax * (nights + 1) * food;
+        var total = transportCost + toll + hotelCost + foodCost + entry + misc;
+        var perPax = total / pax;
+        LAST_BUDGET = { total: Math.round(total), perPax: Math.round(perPax), liters: liters.toFixed(1), transport: Math.round(transportCost), hotel: Math.round(hotelCost), food: Math.round(foodCost), toll: toll, entry: entry, misc: misc, km: km };
+        document.getElementById("b-out").innerHTML =
+          '<div style="font-size:12px;color:var(--muted);">Estimated Total Trip Budget (' + pax + ' travellers)</div>' +
+          '<div class="b-big">INR ' + LAST_BUDGET.total.toLocaleString() + '</div>' +
+          '<div style="font-size:14px;color:var(--green);font-weight:700;">Cost per Person: INR ' + LAST_BUDGET.perPax.toLocaleString() + '</div>' +
+          '<div class="b-row"><span>Round-Trip Distance / Fuel</span><b>' + km + ' km (' + LAST_BUDGET.liters + ' L)</b></div>' +
+          '<div class="b-row"><span>Transport / Fuel (Est.)</span><b>INR ' + LAST_BUDGET.transport.toLocaleString() + '</b></div>' +
+          '<div class="b-row"><span>Tolls (Est.)</span><b>INR ' + toll.toLocaleString() + '</b></div>' +
+          '<div class="b-row"><span>Accommodation (' + nights + ' nights, Est.)</span><b>INR ' + LAST_BUDGET.hotel.toLocaleString() + '</b></div>' +
+          '<div class="b-row"><span>Food &amp; Dining (Est.)</span><b>INR ' + LAST_BUDGET.food.toLocaleString() + '</b></div>' +
+          '<div class="b-row"><span>Parking &amp; Entry Tickets</span><b>INR ' + entry.toLocaleString() + '</b></div>' +
+          '<div class="b-row"><span>Activities &amp; Misc</span><b>INR ' + misc.toLocaleString() + '</b></div>';
+      }
+      document.getElementById("b-form").addEventListener("input", calcBudget);
+
+      // Travel Calendar & Saved Trips
+      var CAL_KEY = "nx-travel-cal-v1", savedTrips = [];
+      try { savedTrips = JSON.parse(localStorage.getItem(CAL_KEY) || "[]"); } catch (e) {}
+      var dInp = document.getElementById("cal-date");
+      dInp.value = new Date().toISOString().slice(0, 10);
+
+      function updateSeasonTip() {
+        var m = new Date(dInp.value || Date.now()).getMonth() + 1;
+        var tip = (m >= 10 || m <= 2) ? "Peak Cool Season (Oct-Feb): Ideal for Nandi Hills, Mysuru, Lepakshi, Chitradurga Fort & hill treks."
+          : (m >= 7 && m <= 9) ? "Monsoon Season (Jul-Sep): Best for Shivanasamudra Falls, Hogenakkal, Chunchi Falls & Muthyala Maduvu (check road/rain alerts)."
+          : "Summer (Mar-Jun): Best for Yelagiri Hills, Horsley Hills, BR Hills & early-morning Bengaluru parks.";
+        document.getElementById("cal-season").textContent = "Seasonal Recommendation: " + tip;
+      }
+      dInp.addEventListener("change", updateSeasonTip);
+
+      function renderCalendar() {
+        document.getElementById("cal-list").innerHTML = savedTrips.length ? savedTrips.map(function (t, i) {
+          var p = BY_ID[t.id]; if (!p) return "";
+          return '<article class="card"><div class="meta">' + esc(t.date) + ' · ' + esc(p.state) + '</div><h3>' + esc(p.name) + '</h3>' +
+            '<p class="desc">' + getDist(p).km + ' km · ' + esc(p.recDuration) + '</p>' +
+            '<div class="card-acts"><button type="button" class="btn-pri" data-open-p="' + p.id + '">Details</button><button type="button" class="btn-sec" onclick="window.__rmTrip(' + i + ')">Remove</button></div></article>';
+        }).join("") : '<p style="color:var(--muted);font-size:13px;">No trips saved yet. Pick a date and destination above to save your plan.</p>';
+      }
+      window.__rmTrip = function (i) { savedTrips.splice(i, 1); localStorage.setItem(CAL_KEY, JSON.stringify(savedTrips)); renderCalendar(); };
+      document.getElementById("cal-save").addEventListener("click", function () {
+        savedTrips.push({ id: calSel.value, date: dInp.value });
+        try { localStorage.setItem(CAL_KEY, JSON.stringify(savedTrips)); } catch (e) {}
+        renderCalendar();
+      });
+      document.getElementById("cal-list").addEventListener("click", function (e) {
+        var o = e.target.closest("[data-open-p]"); if (o) openPlace(o.getAttribute("data-open-p"));
+      });
+
+      // PDF & Print Export (Only Download PDF & Print)
+      function renderTravelPrint() {
+        var it = LAST_ITIN || { title: "Bangalore Road Trip", days: [], anchor: BY_ID.mysuru };
+        var dHtml = it.days.map(function (dy) {
+          return '<h2>' + esc(dy.title) + '</h2><table><thead><tr><th>Time</th><th>Stop</th><th>Details</th></tr></thead><tbody>' +
+            dy.stops.map(function (s) { return '<tr><td>' + esc(s.t) + '</td><td><b>' + esc(s.s) + '</b></td><td>' + esc(s.n) + '</td></tr>'; }).join("") + '</tbody></table>';
+        }).join("");
+        var rHtml = LAST_ROUTE_ROWS.length ? '<h2>Route Summary</h2><table><thead><tr><th>Segment</th><th>Distance</th><th>Time</th></tr></thead><tbody>' +
+          LAST_ROUTE_ROWS.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td><td>' + esc(r[2]) + '</td></tr>'; }).join("") + '</tbody></table>' : "";
+        var bHtml = '<h2>Estimated Trip Budget</h2><p>Total: INR ' + (LAST_BUDGET.total || 0).toLocaleString() + ' | Per Person: INR ' + (LAST_BUDGET.perPax || 0).toLocaleString() + ' | Fuel: ' + (LAST_BUDGET.liters || 0) + ' L (' + (LAST_BUDGET.km || 0) + ' km)</p>';
+        document.getElementById("tr-print-doc").innerHTML = '<h1>Bangalore Travel Explorer - ' + esc(it.title) + '</h1><p>Start: ' + esc(startPt.name) + ' | Confirm timings, entry fees &amp; permits before travel.</p>' + dHtml + rHtml + bHtml;
+      }
+
+      function downloadTravelPDF() {
+        if (!window.jspdf || !window.jspdf.jsPDF) { renderTravelPrint(); window.print(); return; }
+        var it = LAST_ITIN || { title: "Bangalore Road Trip", days: [] };
+        var doc = new window.jspdf.jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
+        doc.setFontSize(17);
+        doc.text("Bangalore Travel Explorer", 14, 16);
+        doc.setFontSize(11);
+        doc.text(it.title + "  |  Start: " + startPt.name, 14, 23);
+        var y = 29;
+        it.days.forEach(function (dy) {
+          doc.setFontSize(11);
+          doc.text(dy.title, 14, y);
+          doc.autoTable({
+            startY: y + 2,
+            head: [["Time", "Stop", "Details"]],
+            body: dy.stops.map(function (s) { return [s.t, s.s, s.n]; }),
+            styles: { fontSize: 8.5, cellPadding: 2, overflow: "linebreak" },
+            headStyles: { fillColor: [230, 230, 230], textColor: [20, 20, 20] }
+          });
+          y = doc.lastAutoTable.finalY + 8;
+        });
+        if (LAST_ROUTE_ROWS.length) {
+          doc.setFontSize(11);
+          doc.text("Optimized Route Segments", 14, y);
+          doc.autoTable({
+            startY: y + 2,
+            head: [["Route Segment", "Distance", "Driving Time"]],
+            body: LAST_ROUTE_ROWS,
+            styles: { fontSize: 8.5, cellPadding: 2 },
+            headStyles: { fillColor: [230, 230, 230], textColor: [20, 20, 20] }
+          });
+          y = doc.lastAutoTable.finalY + 8;
+        }
+        doc.setFontSize(11);
+        doc.text("Budget Estimate: INR " + (LAST_BUDGET.total || 0).toLocaleString() + " Total (INR " + (LAST_BUDGET.perPax || 0).toLocaleString() + " / person)", 14, Math.min(y, 275));
+        doc.save("navenxa-bangalore-travel-itinerary.pdf");
+      }
+
+      document.getElementById("tr-pdf").addEventListener("click", downloadTravelPDF);
+      document.getElementById("tr-print").addEventListener("click", function () { renderTravelPrint(); window.print(); });
+
+      renderDir();
+      buildItinerary();
+      optimizeRoute();
+      calcBudget();
+      updateSeasonTip();
+      renderCalendar();
+      if (document.readyState === "complete") initMap(); else window.addEventListener("load", function () { initMap(); fetchOSRMFromStart(); });
+    })();
+  </script>
+  <script src="/assets/nx-bot.js" defer></script>
+</body>
+</html>
