@@ -47,10 +47,19 @@
   }
 
   function initWidget() {
-    if (document.cookie.indexOf("googtrans=") === -1) {
-      document.cookie = "googtrans=/te/en; path=/";
-    }
+    try {
+      if (!localStorage.getItem("nx-lang-picked")) {
+        document.cookie = "googtrans=/te/en; path=/";
+        if (location.hostname.indexOf(".") !== -1) document.cookie = "googtrans=/te/en; path=/; domain=." + location.hostname;
+      }
+    } catch (e) {}
     ensureTile();
+    var hostEl = document.getElementById("google_translate_element");
+    if (hostEl) {
+      hostEl.addEventListener("change", function () {
+        try { localStorage.setItem("nx-lang-picked", "1"); } catch (e) {}
+      });
+    }
     window.googleTranslateElementInit = function () {
       var el = document.getElementById("google_translate_element");
       if (!el || el.hasChildNodes()) return;

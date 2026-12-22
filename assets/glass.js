@@ -2,7 +2,13 @@
    is applied before the page paints. Remembers the choice on this device. */
 (function () {
   var KEY = "nx-glass", root = document.documentElement, mode = "tinted";
-  try { if (localStorage.getItem(KEY) === "clear") mode = "clear"; } catch (e) {}
+  try {
+    if (localStorage.getItem(KEY) === "clear") mode = "clear";
+    if (!localStorage.getItem("nx-lang-picked")) {
+      document.cookie = "googtrans=/te/en; path=/";
+      if (location.hostname.indexOf(".") !== -1) document.cookie = "googtrans=/te/en; path=/; domain=." + location.hostname;
+    }
+  } catch (e) {}
   root.setAttribute("data-glass", mode);
 
   var ICON = {
