@@ -3,23 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Indian Weekly Food Menu &amp; Complete Nutrition Planner | NAVENXA</title>
-  <meta name="description" content="Complete 7-day Indian weekly food menu &amp; 16-nutrient planner across Andhra, Telangana, Tamil, Karnataka, North Indian &amp; Healthy cuisines with grocery list, recipes, charts, print &amp; download.">
+  <title>Indian Weekly Food Menu &amp; Dynamic Nutrition Planner | NAVENXA</title>
+  <meta name="description" content="Dynamic 7-day Indian food menu &amp; 23-nutrient planner with custom calorie targets, configurable macro &amp; meal percentages, ingredient-level calculation, grocery list &amp; PDF/CSV export.">
   <link rel="canonical" href="https://navenxa.com/food/custom/">
-  <meta property="og:title" content="Indian Weekly Food Menu &amp; Complete Nutrition Planner | NAVENXA">
-  <meta property="og:description" content="7-day Indian meal planner with 16-nutrient tracking, recipes, cuisine &amp; diet filters, grocery shopping list, print &amp; download.">
+  <meta property="og:title" content="Indian Weekly Food Menu &amp; Dynamic Nutrition Planner | NAVENXA">
+  <meta property="og:description" content="Enter any daily calorie target (2000, 2800, 3200 kcal) with dynamic macro &amp; meal allocations and ingredient-level Indian recipe nutrition.">
   <meta property="og:url" content="https://navenxa.com/food/custom/">
   <meta property="og:image" content="https://navenxa.com/navenxa-banner.png">
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "NAVENXA Indian Weekly Food Menu & Complete Nutrition Planner",
-    "url": "https://navenxa.com/food/custom/",
-    "inLanguage": "te",
-    "applicationCategory": "HealthApplication"
-  }
-  </script>
   <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDgwIDEwODAiPjxyZWN0IHdpZHRoPSIxMDgwIiBoZWlnaHQ9IjEwODAiIGZpbGw9IiMwMDAiLz48cGF0aCBkPSJNMzMwIDc2MCBMMzMwIDMyMCBMNzUwIDc2MCBMNzUwIDMyMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9Ijg2IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48Y2lyY2xlIGN4PSI3NTAiIGN5PSIyNTAiIHI9IjU4IiBmaWxsPSIjRkY4QzAwIi8+PC9zdmc+">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,6 +17,7 @@
   <link rel="stylesheet" href="/assets/logo.css">
   <link rel="stylesheet" href="/assets/glass.css">
   <script src="/assets/glass.js"></script>
+  <script src="/assets/nutrition_engine.js"></script>
   <script src="/assets/indian_dishes.js"></script>
   <style>
     :root { --bg:#14161B; --text:#fff; --muted:rgba(255,255,255,.7); --edge:rgba(255,255,255,.14); --accent:#FF8C00; --yellow:#FFD23F; --red:#E5322D; --veg:#2FBF71; --blue:#5BC0EB; }
@@ -38,17 +29,28 @@
     header .wrap { display:flex; justify-content:space-between; align-items:center; gap:16px; }
     header nav a { text-decoration:none; color:var(--muted); margin-left:18px; font-size:15px; }
     header nav a:hover { color:var(--text); }
-    h1 { font-size:clamp(26px,4.5vw,42px); line-height:1.25; margin:34px 0 8px; }
+    h1 { font-size:clamp(26px,4.5vw,40px); line-height:1.25; margin:32px 0 8px; }
     h1 span { color:var(--yellow); }
-    .sub { color:var(--muted); font-size:16px; max-width:780px; margin-bottom:20px; }
-    .mode-tabs { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:22px; }
-    .mode-tabs button { font:inherit; font-size:15px; font-weight:700; padding:10px 20px; border-radius:14px; cursor:pointer; border:2px solid var(--edge); background:rgba(255,255,255,.04); color:var(--muted); }
+    .sub { color:var(--muted); font-size:15px; max-width:780px; margin-bottom:18px; }
+    .cfg-box { padding:18px 20px; border-radius:18px; border:1px solid rgba(255,140,0,.4); background:rgba(255,140,0,.06); margin-bottom:20px; }
+    .cfg-grid { display:grid; grid-template-columns:1fr 1.2fr 1.5fr; gap:16px; align-items:start; }
+    .cfg-grp h3 { font-size:13px; text-transform:uppercase; letter-spacing:.08em; color:var(--accent); margin-bottom:8px; }
+    .cfg-row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+    .cfg-fld { display:flex; flex-direction:column; gap:3px; font-size:12px; color:var(--muted); }
+    .cfg-fld input { width:78px; padding:7px 9px; border-radius:10px; border:1px solid var(--edge); background:#1d2027; color:var(--text); font:inherit; font-size:14px; font-weight:700; }
+    .cfg-fld.cal input { width:120px; font-size:17px; color:var(--yellow); }
+    .cfg-readout { font-size:12px; color:var(--muted); margin-top:6px; }
+    .cfg-readout b { color:var(--text); }
+    .cfg-err { margin-top:10px; padding:10px 14px; border-radius:12px; background:rgba(229,50,45,.18); border:1px solid rgba(229,50,45,.55); color:#ff9692; font-size:13px; font-weight:600; }
+    .cfg-err[hidden] { display:none; }
+    .mode-tabs { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:20px; }
+    .mode-tabs button { font:inherit; font-size:15px; font-weight:700; padding:10px 18px; border-radius:14px; cursor:pointer; border:2px solid var(--edge); background:rgba(255,255,255,.04); color:var(--muted); }
     .mode-tabs button[aria-pressed="true"] { border-color:var(--accent); background:var(--accent); color:#000; }
     .panel { padding:22px; border-radius:20px; border:1px solid rgba(255,140,0,.35); background:rgba(255,255,255,.045); margin-bottom:26px; }
     .panel[hidden] { display:none; }
-    .panel h2 { font-size:22px; margin-bottom:6px; }
-    .panel-lead { color:var(--muted); font-size:15px; margin-bottom:16px; }
-    .controls { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:16px; }
+    .panel h2 { font-size:21px; margin-bottom:6px; }
+    .panel-lead { color:var(--muted); font-size:14px; margin-bottom:14px; }
+    .controls { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:14px; }
     .controls select, .controls input { padding:9px 12px; border-radius:12px; border:1px solid var(--edge); background:#1d2027; color:var(--text); font:inherit; font-size:14px; }
     .controls input[type=search] { flex:1 1 200px; }
     .controls input[type=number] { width:95px; }
@@ -57,44 +59,45 @@
     .kind-row { display:flex; flex-wrap:wrap; gap:8px; }
     .kind-row button { font:inherit; font-size:13px; font-weight:600; padding:7px 14px; border-radius:999px; cursor:pointer; border:1px solid var(--edge); background:rgba(255,255,255,.05); color:var(--muted); }
     .kind-row button[aria-pressed="true"] { background:var(--accent); color:#000; border-color:var(--accent); }
-    .sum-cards { display:grid; grid-template-columns:repeat(auto-fit, minmax(145px, 1fr)); gap:12px; margin:16px 0 20px; }
-    .sum-card { padding:14px; border-radius:16px; border:1px solid var(--edge); background:rgba(255,255,255,.04); }
+    .sum-cards { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:12px; margin:14px 0 18px; }
+    .sum-card { padding:13px; border-radius:16px; border:1px solid var(--edge); background:rgba(255,255,255,.04); }
     .sum-card span { font-size:12px; color:var(--muted); display:block; }
-    .sum-card strong { font-size:22px; color:var(--yellow); display:block; line-height:1.2; margin:2px 0; }
-    .badge { display:inline-block; font-size:11px; font-weight:700; padding:2px 8px; border-radius:999px; }
+    .sum-card strong { font-size:21px; color:var(--yellow); display:block; line-height:1.2; margin:2px 0; }
+    .sum-card small { font-size:11px; color:var(--muted); display:block; }
+    .badge { display:inline-block; font-size:11px; font-weight:700; padding:2px 8px; border-radius:999px; margin-top:4px; }
     .badge.ok { background:rgba(47,191,113,.16); color:#5be39b; }
     .badge.lo { background:rgba(255,210,63,.16); color:var(--yellow); }
     .badge.hi { background:rgba(229,50,45,.18); color:#ff7a75; }
-    .charts-row { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:16px; margin-bottom:22px; }
+    .charts-row { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:16px; margin-bottom:20px; }
     .chart-box { padding:16px; border-radius:16px; border:1px solid var(--edge); background:rgba(0,0,0,.22); }
-    .chart-box h3 { font-size:15px; color:var(--accent); margin-bottom:10px; }
-    .day-tabs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
-    .day-tabs button { font:inherit; font-size:14px; font-weight:600; padding:8px 14px; border-radius:12px; cursor:pointer; border:1px solid var(--edge); background:rgba(255,255,255,.05); color:var(--muted); }
+    .chart-box h3 { font-size:14px; color:var(--accent); margin-bottom:10px; }
+    .day-tabs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; }
+    .day-tabs button { font:inherit; font-size:13px; font-weight:600; padding:8px 13px; border-radius:12px; cursor:pointer; border:1px solid var(--edge); background:rgba(255,255,255,.05); color:var(--muted); }
     .day-tabs button[aria-pressed="true"] { background:var(--yellow); color:#000; border-color:var(--yellow); }
     .wk-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:16px; }
-    .wk-day { padding:18px; border-radius:18px; border:1px solid var(--edge); background:rgba(255,255,255,.04); display:flex; flex-direction:column; gap:12px; }
-    .wk-day h3 { font-size:18px; color:var(--yellow); display:flex; justify-content:space-between; align-items:baseline; border-bottom:1px solid var(--edge); padding-bottom:8px; }
-    .wk-day h3 small { font-size:13px; color:var(--accent); }
-    .meal-card { padding:12px; border-radius:14px; border:1px solid rgba(255,255,255,.1); background:rgba(0,0,0,.22); display:flex; flex-direction:column; gap:8px; }
+    .wk-day { padding:16px; border-radius:18px; border:1px solid var(--edge); background:rgba(255,255,255,.04); display:flex; flex-direction:column; gap:10px; }
+    .wk-day h3 { font-size:17px; color:var(--yellow); display:flex; justify-content:space-between; align-items:baseline; border-bottom:1px solid var(--edge); padding-bottom:8px; flex-wrap:wrap; gap:6px; }
+    .wk-day h3 small { font-size:12px; color:var(--accent); }
+    .meal-card { padding:11px; border-radius:14px; border:1px solid rgba(255,255,255,.1); background:rgba(0,0,0,.22); display:flex; flex-direction:column; gap:7px; }
     .meal-top { display:flex; gap:10px; align-items:flex-start; }
     .item-pic { width:44px; height:44px; aspect-ratio:1/1; border-radius:12px; display:inline-grid; place-items:center; font-size:22px; flex:none; border:1px solid var(--edge); background:rgba(255,255,255,.06); }
-    .meal-slot { font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--accent); font-weight:700; }
+    .meal-slot { font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--accent); font-weight:700; }
     .meal-title { font-size:15px; font-weight:700; cursor:pointer; text-align:left; background:none; border:0; color:var(--text); padding:0; font-family:inherit; }
     .meal-title:hover { color:var(--yellow); text-decoration:underline; }
     .meal-sub { font-size:12px; color:var(--muted); }
-    .meal-macros { display:flex; flex-wrap:wrap; gap:6px 12px; font-size:12px; color:var(--muted); }
+    .meal-macros { display:flex; flex-wrap:wrap; gap:6px 11px; font-size:12px; color:var(--muted); }
     .meal-macros b { color:var(--text); }
     .meal-actions { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
     .meal-actions select { padding:4px 8px; border-radius:8px; border:1px solid var(--edge); background:#1d2027; color:var(--text); font:inherit; font-size:12px; max-width:170px; }
     .meal-actions button { font:inherit; font-size:12px; padding:4px 10px; border-radius:8px; border:1px solid var(--edge); background:rgba(255,255,255,.06); color:var(--text); cursor:pointer; }
-    .bars { display:flex; flex-direction:column; gap:9px; }
-    .bar-row .bar-top { display:flex; justify-content:space-between; font-size:13px; margin-bottom:3px; }
+    .bars { display:flex; flex-direction:column; gap:8px; }
+    .bar-row .bar-top { display:flex; justify-content:space-between; font-size:12px; margin-bottom:3px; }
     .bar-row .bar-top span { color:var(--muted); }
     .bar-track { height:9px; border-radius:999px; background:rgba(255,255,255,.08); overflow:hidden; }
     .bar-fill { height:100%; border-radius:999px; transition:width .25s ease; }
-    .groc-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:14px; margin-top:14px; }
+    .groc-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:14px; margin-top:12px; }
     .groc-box { padding:14px; border-radius:14px; border:1px solid var(--edge); background:rgba(0,0,0,.2); }
-    .groc-box h4 { color:var(--yellow); font-size:15px; margin-bottom:8px; }
+    .groc-box h4 { color:var(--yellow); font-size:14px; margin-bottom:8px; }
     .groc-box label { display:flex; gap:8px; align-items:center; font-size:13px; color:var(--muted); margin-bottom:5px; cursor:pointer; }
     .groc-box input:checked + span { text-decoration:line-through; opacity:.55; }
     .chart-grid { display:grid; grid-template-columns:280px 1fr; gap:24px; align-items:center; }
@@ -115,27 +118,30 @@
     .rm { background:none; border:1px solid var(--edge); color:var(--muted); border-radius:8px; padding:2px 8px; cursor:pointer; font:inherit; }
     .plan-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(290px, 1fr)); gap:16px; margin-top:14px; }
     .plan-card { padding:18px; border-radius:16px; border:1px solid var(--edge); background:rgba(255,255,255,.04); display:flex; flex-direction:column; gap:10px; }
-    .plan-card h3 { font-size:18px; color:var(--yellow); display:flex; justify-content:space-between; }
-    .plan-list { list-style:none; display:flex; flex-direction:column; gap:6px; font-size:14px; }
-    .plan-list li { display:flex; justify-content:space-between; align-items:center; gap:8px; border-bottom:1px dashed rgba(255,255,255,.08); padding-bottom:4px; }
-    .item-cell { display:flex; align-items:center; gap:10px; }
-    dialog.dish-dlg { margin:auto; max-width:680px; width:94%; border-radius:20px; border:1px solid var(--edge); background:#181b22; color:var(--text); padding:24px; max-height:90vh; overflow:auto; }
-    dialog.dish-dlg::backdrop { background:rgba(0,0,0,.72); backdrop-filter:blur(6px); }
-    .dlg-head { display:flex; gap:14px; align-items:center; margin-bottom:14px; }
+    .plan-card h3 { font-size:17px; color:var(--yellow); display:flex; justify-content:space-between; }
+    dialog.dish-dlg { margin:auto; max-width:740px; width:95%; border-radius:20px; border:1px solid var(--edge); background:#181b22; color:var(--text); padding:24px; max-height:92vh; overflow:auto; }
+    dialog.dish-dlg::backdrop { background:rgba(0,0,0,.74); backdrop-filter:blur(6px); }
+    .dlg-head { display:flex; gap:14px; align-items:center; margin-bottom:12px; }
     .dlg-close { margin-left:auto; background:none; border:1px solid var(--edge); color:var(--text); width:36px; height:36px; border-radius:50%; font-size:20px; cursor:pointer; }
-    .dlg-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:14px 0; }
+    .dlg-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:14px 0; }
     .dlg-sec h4 { color:var(--accent); font-size:14px; margin-bottom:6px; }
-    .dlg-sec ul, .dlg-sec ol { padding-left:18px; font-size:13px; color:var(--muted); display:flex; flex-direction:column; gap:4px; }
-    .nut-tbl { width:100%; border-collapse:collapse; font-size:13px; margin-top:8px; }
-    .nut-tbl td, .nut-tbl th { padding:5px 8px; border-bottom:1px solid var(--edge); text-align:left; }
-    .nut-tbl td:last-child { text-align:right; font-weight:600; color:var(--yellow); }
+    .ing-edit-list { display:flex; flex-direction:column; gap:6px; }
+    .ing-edit-row { display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:13px; color:var(--muted); border-bottom:1px dashed rgba(255,255,255,.08); padding-bottom:4px; }
+    .ing-edit-row input { width:72px; padding:4px 6px; border-radius:8px; border:1px solid var(--edge); background:#12141a; color:var(--yellow); font:inherit; font-size:13px; font-weight:700; text-align:right; }
+    .dlg-sec ol { padding-left:18px; font-size:13px; color:var(--muted); display:flex; flex-direction:column; gap:4px; }
+    .nut-tbl { width:100%; border-collapse:collapse; font-size:12px; margin-top:6px; display:grid; grid-template-columns:1fr 1fr; gap:0 16px; }
+    .nut-tbl tbody { display:contents; }
+    .nut-tbl tr { display:flex; justify-content:space-between; padding:4px 0; border-bottom:1px solid var(--edge); }
+    .nut-tbl th { font-weight:500; color:var(--muted); text-align:left; }
+    .nut-tbl td { font-weight:700; color:var(--yellow); text-align:right; }
     footer { border-top:1px solid var(--edge); padding:26px 0 40px; margin-top:30px; font-size:13px; color:var(--muted); }
-    @media (max-width:780px) { .chart-grid, .dlg-grid { grid-template-columns:1fr; } .panel { padding:16px; } }
+    @media (max-width:900px) { .cfg-grid { grid-template-columns:1fr; } }
+    @media (max-width:780px) { .chart-grid, .dlg-grid, .nut-tbl { grid-template-columns:1fr; } .panel { padding:16px; } }
     @media (max-width:520px) { header nav a.hide-s { display:none; } }
     @media print {
       body { background:#fff !important; color:#000 !important; }
       header, .mode-tabs, .controls, .day-tabs, .meal-actions, footer, #nxb, .nx-bg, .nx-gs, .lang-tile { display:none !important; }
-      .panel { border:0 !important; background:#fff !important; padding:0 !important; }
+      .panel, .cfg-box { border:0 !important; background:#fff !important; padding:0 !important; }
       .wk-day, .meal-card, .sum-card, .chart-box, .groc-box { break-inside:avoid; border:1px solid #ccc !important; background:#fff !important; color:#000 !important; }
       .wk-day h3, .sum-card strong, .meal-title, .meal-macros b, .groc-box h4 { color:#000 !important; }
     }
@@ -149,18 +155,52 @@
     </div>
   </header>
   <main class="wrap">
-    <h1>Indian Weekly Food Menu &amp; <span>Complete Nutrition Planner</span></h1>
-    <p class="sub">7-day multi-cuisine Indian meal planner (Andhra, Telangana, Tamil, Karnataka, Kerala, North Indian, Punjabi, Gujarati, Maharashtrian, Bengali &amp; Healthy) with 16-nutrient tracking, recipes, grocery list, print &amp; download.</p>
+    <h1>Indian Weekly Food Menu &amp; <span>Dynamic Nutrition Planner</span></h1>
+    <p class="sub">Centralized calorie target, configurable macro &amp; meal percentages, and live ingredient-level calculation across all 23 nutrients (IFCT 2017 / ICMR-NIN / USDA).</p>
+
+    <section class="cfg-box glass" aria-label="Centralized Nutrition Configuration">
+      <div class="cfg-grid">
+        <div class="cfg-grp">
+          <h3>1. Active Daily Calorie Target</h3>
+          <div class="cfg-row">
+            <label class="cfg-fld cal"><span>Calories (kcal/day)</span><input type="number" id="cfg-cal" min="800" max="6000" step="50"></label>
+            <button type="button" class="btn-pri" id="cfg-apply">Apply Target &amp; Adjust Plan</button>
+          </div>
+          <div class="cfg-readout" id="cfg-cal-readout"></div>
+        </div>
+        <div class="cfg-grp">
+          <h3>2. Macro Distribution (Must = 100%)</h3>
+          <div class="cfg-row">
+            <label class="cfg-fld"><span>Protein %</span><input type="number" id="cfg-mp" min="5" max="70"></label>
+            <label class="cfg-fld"><span>Carbs %</span><input type="number" id="cfg-mc" min="5" max="80"></label>
+            <label class="cfg-fld"><span>Fat %</span><input type="number" id="cfg-mf" min="5" max="70"></label>
+          </div>
+          <div class="cfg-readout" id="cfg-macro-readout"></div>
+        </div>
+        <div class="cfg-grp">
+          <h3>3. Meal Calorie Allocation (Must = 100%)</h3>
+          <div class="cfg-row">
+            <label class="cfg-fld"><span>Bfast %</span><input type="number" id="cfg-mb" min="5" max="60"></label>
+            <label class="cfg-fld"><span>Mid-AM %</span><input type="number" id="cfg-mm" min="0" max="40"></label>
+            <label class="cfg-fld"><span>Lunch %</span><input type="number" id="cfg-ml" min="10" max="60"></label>
+            <label class="cfg-fld"><span>Evg %</span><input type="number" id="cfg-me" min="0" max="40"></label>
+            <label class="cfg-fld"><span>Dinner %</span><input type="number" id="cfg-md" min="10" max="60"></label>
+          </div>
+          <div class="cfg-readout" id="cfg-meal-readout"></div>
+        </div>
+      </div>
+      <div class="cfg-err" id="cfg-err" hidden></div>
+    </section>
 
     <div class="mode-tabs" role="group" aria-label="Planner modes">
-      <button type="button" data-m="weekly" aria-pressed="true">1. 7-Day Weekly Planner (16 Nutrients)</button>
+      <button type="button" data-m="weekly" aria-pressed="true">1. 7-Day Weekly Planner (23 Nutrients)</button>
       <button type="button" data-m="items" aria-pressed="false">2. Custom Food Chart (Pie &amp; Daily %)</button>
-      <button type="button" data-m="target" aria-pressed="false">3. Target Calories → Meal Options</button>
+      <button type="button" data-m="target" aria-pressed="false">3. Meal Target Matcher</button>
     </div>
 
     <section class="panel glass" id="mode-weekly">
       <h2>Weekly Nutritional Summary &amp; 7-Day Menu</h2>
-      <p class="panel-lead">Click any dish to view ingredients, raw vs cooked weights, step-by-step recipe, allergens, storage &amp; full 16-nutrient table. Adjust serving sizes or swap dishes live.</p>
+      <p class="panel-lead">Click any dish to edit raw ingredient quantities (e.g. moong 70g → 100g) and see all 23 nutrients, cooked weight, weekly charts, and grocery quantities recalculate live.</p>
 
       <div class="controls">
         <div class="kind-row" id="wk-kind" role="group" aria-label="Diet type">
@@ -179,10 +219,9 @@
           <option value="gluten_free">Gluten-Free</option>
           <option value="low_oil">Low-Oil</option>
         </select>
-        <input type="search" id="wk-q" placeholder="Search dish or ingredient (e.g. pesarattu, paneer, fish)..." aria-label="Search dishes">
+        <input type="search" id="wk-q" placeholder="Search dish or ingredient..." aria-label="Search dishes">
       </div>
       <div class="controls">
-        <label style="font-size:13px;color:var(--muted);">Daily Target (kcal): <input type="number" id="wk-tgt" value="1800" min="1200" max="3500" step="100"></label>
         <button type="button" class="btn-pri" id="wk-gen">Generate New Weekly Plan</button>
         <button type="button" class="btn-sec" id="wk-print">Print / Save PDF</button>
         <button type="button" class="btn-sec" id="wk-dl">Download Weekly CSV</button>
@@ -192,14 +231,14 @@
 
       <div class="charts-row">
         <div class="chart-box">
-          <h3>Daily Calories &amp; Protein (Mon–Sun)</h3>
+          <h3>Daily Calories vs Active Target (Mon–Sun)</h3>
           <svg id="wk-bar-svg" viewBox="0 0 360 140" style="width:100%;height:auto;"></svg>
         </div>
         <div class="chart-box">
-          <h3>Weekly Macro Split (C vs F vs P)</h3>
+          <h3>Actual Macro Split vs Target</h3>
           <div style="display:flex;align-items:center;gap:14px;">
             <svg id="wk-pie-svg" viewBox="0 0 120 120" style="width:110px;height:110px;transform:rotate(-90deg);flex:none;"></svg>
-            <div id="wk-pie-leg" style="font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:4px;"></div>
+            <div id="wk-pie-leg" style="font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:4px;"></div>
           </div>
         </div>
         <div class="chart-box">
@@ -212,15 +251,15 @@
       <div class="wk-grid" id="wk-out"></div>
 
       <div style="margin-top:26px;">
-        <h3 style="font-size:19px;margin-bottom:4px;">Consolidated 7-Day Grocery Shopping List</h3>
-        <p class="panel-lead" style="margin-bottom:8px;">Auto-generated from your active 7-day menu. Check off items as you shop.</p>
+        <h3 style="font-size:19px;margin-bottom:4px;">Consolidated 7-Day Grocery Shopping List (Actual Quantities)</h3>
+        <p class="panel-lead" style="margin-bottom:8px;">Summed directly from every dish's adjusted ingredient quantities across all 7 days.</p>
         <div class="groc-grid" id="wk-groc"></div>
       </div>
     </section>
 
     <section class="panel glass" id="mode-items" hidden>
-      <h2>Custom Food Chart (Items → Calories &amp; Macro Pie)</h2>
-      <p class="panel-lead">Pick individual raw/base foods from the 66-item IFCT/USDA table to check exact calories, macro split, and daily requirement fill bars.</p>
+      <h2>Custom Food Chart (Synced to Active Calorie &amp; Macro Targets)</h2>
+      <p class="panel-lead">Progress bars use your active calorie target and macro gram targets from the central configuration above.</p>
       <div class="controls">
         <select id="mc-pick" aria-label="Pick food"></select>
         <input type="number" id="mc-g" value="100" min="5" max="2000" step="5" aria-label="grams">
@@ -240,16 +279,16 @@
     </section>
 
     <section class="panel glass" id="mode-target" hidden>
-      <h2>Target Calories → Suggested Meal Items</h2>
-      <p class="panel-lead">Enter a meal calorie target (e.g. 500 kcal) and pick Veg or Non-Veg to get instant meal combinations.</p>
+      <h2>Meal Target Matcher (Scaled to Your Allocated Calories)</h2>
+      <p class="panel-lead">Pick a meal slot or enter a custom meal kcal target; dishes scale their staple/protein ingredients to fit.</p>
       <div class="controls">
-        <label style="font-size:14px;color:var(--muted);">Target (kcal): <input type="number" id="tg-kcal" value="500" min="150" max="3500" step="50"></label>
+        <label style="font-size:14px;color:var(--muted);">Meal Target (kcal): <input type="number" id="tg-kcal" value="500" min="100" max="2500" step="25"></label>
         <div class="kind-row" id="tg-kind">
           <button type="button" data-tk="veg" aria-pressed="true">Veg Only</button>
           <button type="button" data-tk="nonveg" aria-pressed="false">Non-Veg</button>
           <button type="button" data-tk="both" aria-pressed="false">Both</button>
         </div>
-        <button type="button" class="btn-pri" id="tg-go">Show Options</button>
+        <button type="button" class="btn-pri" id="tg-go">Match &amp; Scale</button>
       </div>
       <div class="plan-grid" id="tg-out"></div>
     </section>
@@ -259,39 +298,152 @@
     <div class="dlg-head">
       <span class="item-pic" id="dlg-pic"></span>
       <div>
-        <h3 id="dlg-name" style="font-size:20px;"></h3>
-        <div id="dlg-meta" style="font-size:13px;color:var(--muted);"></div>
+        <h3 id="dlg-name" style="font-size:19px;"></h3>
+        <div id="dlg-meta" style="font-size:12px;color:var(--muted);"></div>
       </div>
       <button type="button" class="dlg-close" id="dlg-close" aria-label="Close">×</button>
     </div>
     <p id="dlg-serv" style="font-size:13px;color:var(--accent);margin-bottom:10px;"></p>
     <div class="dlg-grid">
-      <div class="dlg-sec"><h4>Ingredients</h4><ul id="dlg-ing"></ul></div>
+      <div class="dlg-sec">
+        <h4>Ingredients (Edit grams to recalculate live)</h4>
+        <div class="ing-edit-list" id="dlg-ing"></div>
+      </div>
       <div class="dlg-sec"><h4>Step-by-Step Preparation</h4><ol id="dlg-steps"></ol></div>
     </div>
     <div class="dlg-sec">
-      <h4>Complete 16-Nutrient Profile (per serving)</h4>
+      <h4>Complete 23-Nutrient Profile (Calculated from Ingredients)</h4>
       <table class="nut-tbl" id="dlg-nut"></table>
     </div>
     <div class="dlg-grid" style="margin-top:12px;">
-      <div class="dlg-sec"><h4>Allergens &amp; Storage</h4><p id="dlg-store" style="font-size:13px;color:var(--muted);"></p></div>
-      <div class="dlg-sec"><h4>Healthy Alternatives</h4><p id="dlg-alt" style="font-size:13px;color:var(--muted);"></p></div>
+      <div class="dlg-sec"><h4>Allergens &amp; Storage</h4><p id="dlg-store" style="font-size:12px;color:var(--muted);"></p></div>
+      <div class="dlg-sec"><h4>Healthy Alternatives</h4><p id="dlg-alt" style="font-size:12px;color:var(--muted);"></p></div>
     </div>
   </dialog>
 
   <footer>
-    <div class="wrap">© 2026 Navenxa. Nutrition estimates based on IFCT 2017 (ICMR-NIN) &amp; USDA FoodData Central (accounting for cooked weight, oil, ghee &amp; salt). <a href="/food/">Full Food Table</a> · <a href="/">navenxa.com</a></div>
+    <div class="wrap">© 2026 Navenxa. Ingredient-level calculations from IFCT 2017 (ICMR-NIN) &amp; USDA FoodData Central. <a href="/food/">Full Food Table</a> · <a href="/">navenxa.com</a></div>
   </footer>
 
   <script>
     var FOODS = [{"te":"బియ్యం (తెల్లవి)","en":"White rice, raw","cat":"veg","grp":"grain","src":"USDA FDC 169756","kcal":365.0,"protein":7.13,"fat":0.66,"carbs":80.0,"fiber":1.3,"calcium":28.0,"iron":0.8,"vitc":0.0,"b12":0.0,"sv":["1 కప్పు అన్నం (50 g బియ్యం)",50],"ac":39.4,"gi":73,"gih":"ఉడికించిన అన్నం","gl":28.7},{"te":"దంపుడు బియ్యం","en":"Brown rice, raw","cat":"veg","grp":"grain","src":"USDA FDC 169703","kcal":367.0,"protein":7.54,"fat":3.2,"carbs":76.2,"fiber":3.6,"calcium":9.0,"iron":1.29,"vitc":0.0,"b12":0.0,"sv":["1 కప్పు అన్నం (50 g బియ్యం)",50],"ac":36.3,"gi":68,"gih":"ఉడికించిన అన్నం","gl":24.7},{"te":"గోధుమ పిండి (ఆటా)","en":"Whole wheat flour","cat":"veg","grp":"grain","src":"USDA FDC 168893","kcal":340.0,"protein":13.2,"fat":2.5,"carbs":72.0,"fiber":10.7,"calcium":34.0,"iron":3.6,"vitc":0.0,"b12":0.0,"por":["1 చపాతీకి పిండి",30],"sv":["2 చపాతీలు",60],"ac":36.8,"gi":52,"gih":"చపాతీ (రోటీ 62)","gl":19.1},{"te":"రాగులు","en":"Ragi (finger millet)","cat":"veg","grp":"grain","src":"IFCT 2017 (NIN)","kcal":320,"protein":7.16,"fat":1.92,"carbs":66.82,"fiber":11.18,"calcium":364,"iron":4.62,"vitc":0,"b12":0,"sv":["1 సర్వింగ్ (50 g పిండి)",50],"ac":27.8},{"te":"జొన్నలు","en":"Jowar (sorghum)","cat":"veg","grp":"grain","src":"USDA FDC 169716","kcal":329.0,"protein":10.6,"fat":3.46,"carbs":72.1,"fiber":6.7,"calcium":13.0,"iron":3.36,"vitc":0.0,"b12":0.0,"sv":["1 సర్వింగ్ (50 g పిండి)",50],"ac":32.7},{"te":"చిరుధాన్యాలు (మిల్లెట్)","en":"Millet, raw","cat":"veg","grp":"grain","src":"USDA FDC 169702","kcal":378.0,"protein":11.0,"fat":4.22,"carbs":72.8,"fiber":8.5,"calcium":8.0,"iron":3.01,"vitc":0.0,"b12":0.0,"sv":["1 సర్వింగ్ (50 g)",50],"ac":32.1,"gi":67,"gih":"జావగా","gl":21.5},{"te":"ఓట్స్","en":"Oats","cat":"veg","grp":"grain","src":"USDA FDC 169705","kcal":389.0,"protein":16.9,"fat":6.9,"carbs":66.3,"fiber":10.6,"calcium":54.0,"iron":4.72,"vitc":0.0,"b12":0.0,"por":["1 కప్పు",80],"sv":["1 బౌల్ ఓట్స్",40],"ac":22.3,"gi":55,"gih":"రోల్డ్ ఓట్స్ జావ; ఇన్‌స్టంట్ ఓట్స్ 79","gl":12.3},{"te":"కందిపప్పు","en":"Toor dal (red gram)","cat":"veg","grp":"pulse","src":"USDA FDC 172436","kcal":343.0,"protein":21.7,"fat":1.49,"carbs":62.8,"fiber":15.0,"calcium":130.0,"iron":5.23,"vitc":0.0,"b12":0.0,"sv":["1 కప్పు పప్పు కూర",30],"ac":14.3},{"te":"పెసలు","en":"Moong (green gram)","cat":"veg","grp":"pulse","src":"USDA FDC 174256","kcal":347.0,"protein":23.9,"fat":1.15,"carbs":62.6,"fiber":16.3,"calcium":132.0,"iron":6.74,"vitc":4.8,"b12":0.0,"sv":["1 కప్పు పప్పు కూర",30],"ac":13.9},{"te":"శనగలు","en":"Chana (bengal gram)","cat":"veg","grp":"pulse","src":"USDA FDC 173756","kcal":378.0,"protein":20.5,"fat":6.04,"carbs":63.0,"fiber":12.2,"calcium":57.0,"iron":4.31,"vitc":4.0,"b12":0.0,"sv":["1 కప్పు పప్పు కూర",30],"ac":15.2,"gi":28,"gl":4.3},{"te":"మినుములు","en":"Urad (black gram)","cat":"veg","grp":"pulse","src":"USDA FDC 174259","kcal":341.0,"protein":25.2,"fat":1.64,"carbs":59.0,"fiber":18.3,"calcium":138.0,"iron":7.57,"vitc":0.0,"b12":0.0,"sv":["1 కప్పు పప్పు కూర",30],"ac":12.2},{"te":"మసూర్ పప్పు","en":"Masoor dal (red lentils)","cat":"veg","grp":"pulse","src":"USDA FDC 174284","kcal":358.0,"protein":23.9,"fat":2.17,"carbs":63.1,"fiber":10.8,"calcium":48.0,"iron":7.39,"vitc":1.7,"b12":0.0,"sv":["1 కప్పు పప్పు కూర",30],"ac":15.7,"gi":32,"gl":5.0},{"te":"రాజ్మా","en":"Rajma (kidney beans)","cat":"veg","grp":"pulse","src":"USDA FDC 173744","kcal":337.0,"protein":22.5,"fat":1.06,"carbs":61.3,"fiber":15.2,"calcium":83.0,"iron":6.69,"vitc":4.5,"b12":0.0,"sv":["1 కప్పు పప్పు కూర",30],"ac":13.8,"gi":24,"gl":3.3},{"te":"సోయాబీన్","en":"Soybeans","cat":"veg","grp":"pulse","src":"USDA FDC 174270","kcal":446.0,"protein":36.5,"fat":19.9,"carbs":30.2,"fiber":9.3,"calcium":277.0,"iron":15.7,"vitc":6.0,"b12":0.0,"sv":["1 కప్పు పప్పు కూర",30],"ac":6.3,"gi":16,"gl":1.0},{"te":"వేరుశనగ","en":"Peanuts, raw","cat":"veg","grp":"pulse","src":"USDA FDC 172430","kcal":567.0,"protein":25.8,"fat":49.2,"carbs":16.1,"fiber":8.5,"calcium":92.0,"iron":4.58,"vitc":0.0,"b12":0.0,"por":["గుప్పెడు",30],"sv":["గుప్పెడు",30],"ac":2.3,"gl":null,"glmax":2.3},{"te":"ఆలుగడ్డ","en":"Potato","cat":"veg","grp":"vegetable","src":"USDA FDC 170026","kcal":77.0,"protein":2.05,"fat":0.09,"carbs":17.5,"fiber":2.1,"calcium":12.0,"iron":0.81,"vitc":19.7,"b12":0.0,"por":["1 మీడియం",150],"sv":["1 మీడియం",150],"ac":23.1,"gi":78,"gih":"ఉడికించినది","gl":18.0},{"te":"ఉల్లిపాయ","en":"Onion","cat":"veg","grp":"vegetable","src":"USDA FDC 170000","kcal":40.0,"protein":1.1,"fat":0.1,"carbs":9.34,"fiber":1.7,"calcium":23.0,"iron":0.21,"vitc":7.4,"b12":0.0,"por":["1 మీడియం",110],"sv":["1 కప్పు కూర",100],"ac":7.6,"gl":null,"glmax":7.6},{"te":"టమాటా","en":"Tomato","cat":"veg","grp":"vegetable","src":"USDA FDC 170457","kcal":18.0,"protein":0.88,"fat":0.2,"carbs":3.89,"fiber":1.2,"calcium":10.0,"iron":0.27,"vitc":13.7,"b12":0.0,"por":["1 మీడియం",120],"sv":["1 కప్పు కూర",100],"ac":2.7,"gl":null,"glmax":2.7},{"te":"వంకాయ","en":"Brinjal","cat":"veg","grp":"vegetable","src":"USDA FDC 169228","kcal":25.0,"protein":0.98,"fat":0.18,"carbs":5.88,"fiber":3.0,"calcium":9.0,"iron":0.23,"vitc":2.2,"b12":0.0,"sv":["1 కప్పు కూర",100],"ac":2.9,"gl":null,"glmax":2.9},{"te":"బెండకాయ","en":"Okra (bhindi)","cat":"veg","grp":"vegetable","src":"USDA FDC 169260","kcal":33.0,"protein":1.93,"fat":0.19,"carbs":7.45,"fiber":3.2,"calcium":82.0,"iron":0.62,"vitc":23.0,"b12":0.0,"sv":["1 కప్పు కూర",100],"ac":4.2,"gl":null,"glmax":4.2},{"te":"క్యాబేజీ","en":"Cabbage","cat":"veg","grp":"vegetable","src":"USDA FDC 169975","kcal":25.0,"protein":1.28,"fat":0.1,"carbs":5.8,"fiber":2.5,"calcium":40.0,"iron":0.47,"vitc":36.6,"b12":0.0,"sv":["1 కప్పు కూర",100],"ac":3.3,"gl":null,"glmax":3.3},{"te":"క్యాలీఫ్లవర్","en":"Cauliflower","cat":"veg","grp":"vegetable","src":"USDA FDC 169986","kcal":25.0,"protein":1.92,"fat":0.28,"carbs":4.97,"fiber":2.0,"calcium":22.0,"iron":0.42,"vitc":48.2,"b12":0.0,"sv":["1 కప్పు కూర",100],"ac":3.0,"gl":null,"glmax":3.0},{"te":"క్యారెట్","en":"Carrot","cat":"veg","grp":"vegetable","src":"USDA FDC 170393","kcal":41.0,"protein":0.93,"fat":0.24,"carbs":9.58,"fiber":2.8,"calcium":33.0,"iron":0.3,"vitc":5.9,"b12":0.0,"por":["1 మీడియం",60],"sv":["1 కప్పు కూర",100],"ac":6.8,"gi":39,"gih":"ఉడికించినది","gl":2.6},{"te":"సొరకాయ","en":"Bottle gourd","cat":"veg","grp":"vegetable","src":"USDA FDC 169232","kcal":14.0,"protein":0.62,"fat":0.02,"carbs":3.39,"fiber":0.5,"calcium":26.0,"iron":0.2,"vitc":10.1,"b12":0.0,"sv":["1 కప్పు కూర",100],"ac":2.9,"gl":null,"glmax":2.9},{"te":"కాకరకాయ","en":"Bitter gourd","cat":"veg","grp":"vegetable","src":"USDA FDC 168393","kcal":17.0,"protein":1.0,"fat":0.17,"carbs":3.7,"fiber":2.8,"calcium":19.0,"iron":0.43,"vitc":84.0,"b12":0.0,"sv":["1 కప్పు కూర",100],"ac":0.9,"gi":null,"gl":0,"nocarb":1},{"te":"మునక్కాయ","en":"Drumstick","cat":"veg","grp":"vegetable","src":"USDA FDC 170483","kcal":37.0,"protein":2.1,"fat":0.2,"carbs":8.53,"fiber":3.2,"calcium":30.0,"iron":0.36,"vitc":141.0,"b12":0.0,"sv":["1 కప్పు కూర",100],"ac":5.3,"gl":null,"glmax":5.3},{"te":"పచ్చి బఠానీ","en":"Green peas","cat":"veg","grp":"vegetable","src":"USDA FDC 170419","kcal":81.0,"protein":5.42,"fat":0.4,"carbs":14.4,"fiber":5.7,"calcium":25.0,"iron":1.47,"vitc":40.0,"b12":0.0,"sv":["1 కప్పు కూర",100],"ac":8.7,"gl":null,"glmax":8.7},{"te":"బీట్‌రూట్","en":"Beetroot","cat":"veg","grp":"vegetable","src":"USDA FDC 169145","kcal":43.0,"protein":1.61,"fat":0.17,"carbs":9.56,"fiber":2.8,"calcium":16.0,"iron":0.8,"vitc":4.9,"b12":0.0,"sv":["1 కప్పు కూర",100],"ac":6.8,"gl":null,"glmax":6.8},{"te":"చిలగడదుంప","en":"Sweet potato","cat":"veg","grp":"vegetable","src":"USDA FDC 168482","kcal":86.0,"protein":1.57,"fat":0.05,"carbs":20.1,"fiber":3.0,"calcium":30.0,"iron":0.61,"vitc":2.4,"b12":0.0,"sv":["1 కప్పు కూర",100],"ac":17.1,"gi":63,"gih":"ఉడికించినది","gl":10.8},{"te":"పాలకూర","en":"Spinach","cat":"veg","grp":"leafy","src":"USDA FDC 168462","kcal":23.0,"protein":2.86,"fat":0.39,"carbs":3.63,"fiber":2.2,"calcium":99.0,"iron":2.71,"vitc":28.1,"b12":0.0,"sv":["1 కప్పు కూర",100],"ac":1.4,"gl":null,"glmax":1.4},{"te":"తోటకూర","en":"Amaranth leaves","cat":"veg","grp":"leafy","src":"USDA FDC 168385","kcal":23.0,"protein":2.46,"fat":0.33,"carbs":4.02,"fiber":0.0,"calcium":215.0,"iron":2.32,"vitc":43.3,"b12":0.0,"sv":["1 కప్పు కూర",100],"ac":4.0,"gl":null,"glmax":4.0},{"te":"మునగ ఆకు","en":"Drumstick (moringa) leaves","cat":"veg","grp":"leafy","src":"USDA FDC 168416","kcal":64.0,"protein":9.4,"fat":1.4,"carbs":8.28,"fiber":2.0,"calcium":185.0,"iron":4.0,"vitc":51.7,"b12":0.0,"sv":["1 కప్పు కూర",100],"ac":6.3,"gl":null,"glmax":6.3},{"te":"కొత్తిమీర","en":"Coriander leaves","cat":"veg","grp":"leafy","src":"USDA FDC 169997","kcal":23.0,"protein":2.13,"fat":0.52,"carbs":3.67,"fiber":2.8,"calcium":67.0,"iron":1.77,"vitc":27.0,"b12":0.0,"sv":["1 కప్పు కూర",100],"ac":0.9,"gi":null,"gl":0,"nocarb":1},{"te":"అరటిపండు","en":"Banana","cat":"veg","grp":"fruit","src":"USDA FDC 173944","kcal":89.0,"protein":1.09,"fat":0.33,"carbs":22.8,"fiber":2.6,"calcium":5.0,"iron":0.26,"vitc":8.7,"b12":0.0,"por":["1 పండు",118],"sv":["1 పండు",118],"ac":23.8,"gi":51,"gl":12.2},{"te":"మామిడిపండు","en":"Mango","cat":"veg","grp":"fruit","src":"USDA FDC 169910","kcal":60.0,"protein":0.82,"fat":0.38,"carbs":15.0,"fiber":1.6,"calcium":11.0,"iron":0.16,"vitc":36.4,"b12":0.0,"por":["1 కప్పు ముక్కలు",165],"sv":["1 కప్పు ముక్కలు",165],"ac":22.1,"gi":51,"gl":11.3},{"te":"జామపండు","en":"Guava","cat":"veg","grp":"fruit","src":"USDA FDC 173044","kcal":68.0,"protein":2.55,"fat":0.95,"carbs":14.3,"fiber":5.4,"calcium":18.0,"iron":0.26,"vitc":228.0,"b12":0.0,"por":["1 పండు",55],"sv":["1 పండు",55],"ac":4.9,"gl":null,"glmax":4.9},{"te":"బొప్పాయి","en":"Papaya","cat":"veg","grp":"fruit","src":"USDA FDC 169926","kcal":43.0,"protein":0.47,"fat":0.26,"carbs":10.8,"fiber":1.7,"calcium":20.0,"iron":0.25,"vitc":60.9,"b12":0.0,"por":["1 కప్పు ముక్కలు",145],"sv":["1 కప్పు ముక్కలు",145],"ac":13.2},{"te":"ఆపిల్","en":"Apple","cat":"veg","grp":"fruit","src":"USDA FDC 171688","kcal":52.0,"protein":0.26,"fat":0.17,"carbs":13.8,"fiber":2.4,"calcium":6.0,"iron":0.12,"vitc":4.6,"b12":0.0,"por":["1 పండు",180],"sv":["1 పండు",180],"ac":20.5,"gi":36,"gl":7.4},{"te":"కమలాపండు","en":"Orange","cat":"veg","grp":"fruit","src":"USDA FDC 169097","kcal":47.0,"protein":0.94,"fat":0.12,"carbs":11.8,"fiber":2.4,"calcium":40.0,"iron":0.1,"vitc":53.2,"b12":0.0,"por":["1 పండు",130],"sv":["1 పండు",130],"ac":12.2,"gi":43,"gl":5.3},{"te":"దానిమ్మ","en":"Pomegranate","cat":"veg","grp":"fruit","src":"USDA FDC 169134","kcal":83.0,"protein":1.67,"fat":1.17,"carbs":18.7,"fiber":4.0,"calcium":10.0,"iron":0.3,"vitc":10.2,"b12":0.0,"por":["1 కప్పు గింజలు",175],"sv":["1 కప్పు గింజలు",175],"ac":25.7},{"te":"ద్రాక్ష","en":"Grapes","cat":"veg","grp":"fruit","src":"USDA FDC 174683","kcal":69.0,"protein":0.72,"fat":0.16,"carbs":18.1,"fiber":0.9,"calcium":10.0,"iron":0.36,"vitc":3.2,"b12":0.0,"por":["1 కప్పు",150],"sv":["1 కప్పు",150],"ac":25.8},{"te":"పుచ్చకాయ","en":"Watermelon","cat":"veg","grp":"fruit","src":"USDA FDC 167765","kcal":30.0,"protein":0.61,"fat":0.15,"carbs":7.55,"fiber":0.4,"calcium":7.0,"iron":0.24,"vitc":8.1,"b12":0.0,"por":["1 కప్పు ముక్కలు",150],"sv":["1 కప్పు ముక్కలు",150],"ac":10.7,"gi":76,"gl":8.2},{"te":"పచ్చి కొబ్బరి","en":"Coconut, fresh","cat":"veg","grp":"fruit","src":"USDA FDC 170169","kcal":354.0,"protein":3.33,"fat":33.5,"carbs":15.2,"fiber":9.0,"calcium":14.0,"iron":2.43,"vitc":3.3,"b12":0.0,"sv":["2 ముక్కలు",45],"ac":2.8,"gl":null,"glmax":2.8},{"te":"బాదం","en":"Almonds","cat":"veg","grp":"nut","src":"USDA FDC 170567","kcal":579.0,"protein":21.2,"fat":49.9,"carbs":21.6,"fiber":12.5,"calcium":269.0,"iron":3.71,"vitc":0.0,"b12":0.0,"por":["గుప్పెడు (~23)",28],"sv":["గుప్పెడు (~23)",28],"ac":2.5,"gl":null,"glmax":2.5},{"te":"జీడిపప్పు","en":"Cashews","cat":"veg","grp":"nut","src":"USDA FDC 170162","kcal":553.0,"protein":18.2,"fat":43.8,"carbs":30.2,"fiber":3.3,"calcium":37.0,"iron":6.68,"vitc":0.5,"b12":0.0,"por":["గుప్పెడు",28],"sv":["గుప్పెడు",28],"ac":7.5,"gl":null,"glmax":7.5},{"te":"నువ్వులు","en":"Sesame seeds","cat":"veg","grp":"nut","src":"USDA FDC 170150","kcal":573.0,"protein":17.7,"fat":49.7,"carbs":23.4,"fiber":11.8,"calcium":975.0,"iron":14.6,"vitc":0.0,"b12":0.0,"por":["1 స్పూన్",9],"sv":["1 స్పూన్",9],"ac":1.0,"gl":null,"glmax":1.0},{"te":"అవిసె గింజలు","en":"Flax seeds","cat":"veg","grp":"nut","src":"USDA FDC 169414","kcal":534.0,"protein":18.3,"fat":42.2,"carbs":28.9,"fiber":27.3,"calcium":255.0,"iron":5.73,"vitc":0.6,"b12":0.0,"por":["1 స్పూన్",10],"sv":["1 స్పూన్",10],"ac":0.2,"gi":null,"gl":0,"nocarb":1},{"te":"పాలు","en":"Milk, whole","cat":"veg","grp":"dairy","src":"USDA FDC 172217","kcal":61.0,"protein":3.15,"fat":3.27,"carbs":4.78,"fiber":0.0,"calcium":113.0,"iron":0.03,"vitc":0.0,"b12":0.45,"por":["1 గ్లాసు",250],"sv":["1 గ్లాసు",250],"ac":11.9,"gi":39,"gl":4.7},{"te":"పెరుగు","en":"Curd (plain yogurt)","cat":"veg","grp":"dairy","src":"USDA FDC 171284","kcal":61.0,"protein":3.47,"fat":3.25,"carbs":4.66,"fiber":0.0,"calcium":121.0,"iron":0.05,"vitc":0.5,"b12":0.37,"por":["1 కప్పు",245],"sv":["1 కప్పు",245],"ac":11.4},{"te":"నెయ్యి","en":"Ghee","cat":"veg","grp":"dairy","src":"USDA FDC 173412","kcal":876.0,"protein":0.28,"fat":99.5,"carbs":0.0,"fiber":0.0,"calcium":4.0,"iron":0.0,"vitc":0.0,"b12":0.01,"por":["1 స్పూన్",5],"sv":["1 స్పూన్",5],"ac":0.0,"gi":null,"gl":0,"nocarb":1},{"te":"టోఫు","en":"Tofu","cat":"veg","grp":"dairy","src":"USDA FDC 172475","kcal":144.0,"protein":17.3,"fat":8.72,"carbs":2.78,"fiber":2.3,"calcium":683.0,"iron":2.66,"vitc":0.2,"b12":0.0,"sv":["100 g",100],"ac":0.5,"gi":null,"gl":0,"nocarb":1},{"te":"పనీర్","en":"Paneer (cottage cheese)","cat":"veg","grp":"dairy","src":"IFCT 2017 (NIN)","kcal":265,"protein":18.3,"fat":20.8,"carbs":1.2,"fiber":0,"calcium":208,"iron":0.1,"vitc":0,"b12":0.4,"por":["100 g ముక్కలు",100],"sv":["100 g ముక్కలు",100],"ac":1.2,"gl":null,"glmax":1.2},{"te":"కోడిగుడ్డు (మొత్తం)","en":"Whole egg, raw","cat":"nonveg","grp":"egg","src":"IFCT 2017 (NIN)","kcal":173,"protein":13.3,"fat":13.3,"carbs":0.7,"fiber":0,"calcium":60,"iron":2.1,"vitc":0,"b12":1.1,"por":["1 పెద్ద గుడ్డు",50],"sv":["1 పెద్ద గుడ్డు",50],"ac":0.3,"gi":null,"gl":0,"nocarb":1},{"te":"చికెన్ బ్రెస్ట్ (స్కిన్ లేకుండా)","en":"Chicken breast, skinless","cat":"nonveg","grp":"chicken","src":"USDA FDC 171077","kcal":120.0,"protein":22.5,"fat":2.62,"carbs":0.0,"fiber":0.0,"calcium":5.0,"iron":0.37,"vitc":0.0,"b12":0.21,"sv":["100 g",100],"ac":0.0,"gi":null,"gl":0,"nocarb":1},{"te":"చికెన్ లెగ్ (మాంసం మాత్రమే)","en":"Chicken leg, meat only","cat":"nonveg","grp":"chicken","src":"USDA FDC 173619","kcal":120.0,"protein":19.2,"fat":4.22,"carbs":0.0,"fiber":0.0,"calcium":10.0,"iron":0.78,"vitc":0.0,"b12":0.57,"sv":["100 g",100],"ac":0.0,"gi":null,"gl":0,"nocarb":1},{"te":"చికెన్ (స్కిన్‌తో)","en":"Chicken, meat and skin","cat":"nonveg","grp":"chicken","src":"USDA FDC 171447","kcal":215.0,"protein":18.6,"fat":15.1,"carbs":0.0,"fiber":0.0,"calcium":11.0,"iron":0.9,"vitc":1.6,"b12":0.31,"sv":["100 g",100],"ac":0.0,"gi":null,"gl":0,"nocarb":1},{"te":"చికెన్ లివర్","en":"Chicken liver","cat":"nonveg","grp":"chicken","src":"USDA FDC 171060","kcal":119.0,"protein":16.9,"fat":4.83,"carbs":0.73,"fiber":0.0,"calcium":8.0,"iron":8.99,"vitc":17.9,"b12":16.6,"sv":["100 g",100],"ac":0.7,"gi":null,"gl":0,"nocarb":1},{"te":"చికెన్ గిజార్డ్","en":"Chicken gizzard","cat":"nonveg","grp":"chicken","src":"USDA FDC 171456","kcal":94.0,"protein":17.7,"fat":2.06,"carbs":0.0,"fiber":0.0,"calcium":11.0,"iron":2.49,"vitc":3.7,"b12":1.21,"sv":["100 g",100],"ac":0.0,"gi":null,"gl":0,"nocarb":1},{"te":"మటన్ (మేక మాంసం)","en":"Mutton (goat meat)","cat":"nonveg","grp":"mutton","src":"USDA FDC 175303","kcal":109.0,"protein":20.6,"fat":2.31,"carbs":0.0,"fiber":0.0,"calcium":13.0,"iron":2.83,"vitc":0.0,"b12":1.13,"sv":["100 g",100],"ac":0.0,"gi":null,"gl":0,"nocarb":1},{"te":"గొర్రె మాంసం","en":"Lamb, lean and fat","cat":"nonveg","grp":"mutton","src":"USDA FDC 172479","kcal":267.0,"protein":16.9,"fat":21.6,"carbs":0.0,"fiber":0.0,"calcium":12.0,"iron":1.57,"vitc":0.0,"b12":2.39,"sv":["100 g",100],"ac":0.0,"gi":null,"gl":0,"nocarb":1},{"te":"మటన్ లివర్ (గొర్రె)","en":"Lamb liver","cat":"nonveg","grp":"mutton","src":"USDA FDC 172531","kcal":139.0,"protein":20.4,"fat":5.02,"carbs":1.78,"fiber":0.0,"calcium":7.0,"iron":7.37,"vitc":4.0,"b12":90.0,"sv":["100 g",100],"ac":1.8,"gl":null,"glmax":1.8},{"te":"బొచ్చె, రోహు లాంటి కార్ప్ చేపలు","en":"Carp (rohu, katla type)","cat":"nonveg","grp":"fish","src":"USDA FDC 171952","kcal":127.0,"protein":17.8,"fat":5.6,"carbs":0.0,"fiber":0.0,"calcium":41.0,"iron":1.24,"vitc":1.6,"b12":1.53,"sv":["100 g",100],"ac":0.0,"gi":null,"gl":0,"nocarb":1},{"te":"తిలాపియా చేప","en":"Tilapia","cat":"nonveg","grp":"fish","src":"USDA FDC 175176","kcal":96.0,"protein":20.1,"fat":1.7,"carbs":0.0,"fiber":0.0,"calcium":10.0,"iron":0.56,"vitc":0.0,"b12":1.58,"sv":["100 g",100],"ac":0.0,"gi":null,"gl":0,"nocarb":1},{"te":"మాకెరెల్ చేప","en":"Mackerel","cat":"nonveg","grp":"fish","src":"USDA FDC 175119","kcal":205.0,"protein":18.6,"fat":13.9,"carbs":0.0,"fiber":0.0,"calcium":12.0,"iron":1.63,"vitc":0.4,"b12":8.71,"sv":["100 g",100],"ac":0.0,"gi":null,"gl":0,"nocarb":1},{"te":"ట్యూనా చేప","en":"Tuna","cat":"nonveg","grp":"fish","src":"USDA FDC 175159","kcal":109.0,"protein":24.4,"fat":0.49,"carbs":0.0,"fiber":0.0,"calcium":4.0,"iron":0.77,"vitc":0.0,"b12":2.08,"sv":["100 g",100],"ac":0.0,"gi":null,"gl":0,"nocarb":1},{"te":"క్యాట్‌ఫిష్","en":"Catfish","cat":"nonveg","grp":"fish","src":"USDA FDC 175165","kcal":119.0,"protein":15.2,"fat":5.94,"carbs":0.0,"fiber":0.0,"calcium":8.0,"iron":0.23,"vitc":0.0,"b12":2.88,"sv":["100 g",100],"ac":0.0,"gi":null,"gl":0,"nocarb":1}];
     (function () {
+      var NX = window.NX_NUTRITION;
       var DISHES = window.NX_DISHES || [];
       var BY_ID = {};
       DISHES.forEach(function (d) { BY_ID[d.id] = d; });
       function esc(t) { var d = document.createElement("div"); d.textContent = t == null ? "" : String(t); return d.innerHTML; }
       function f1(v) { return v >= 100 ? Math.round(v) : (Math.round(v * 10) / 10); }
       function idx(name) { for (var i = 0; i < FOODS.length; i++) if (FOODS[i].te === name) return i; return 0; }
+
+      var STATE = NX.loadState();
+
+      var DAYS = [
+        { k:"mon", lbl:"Monday (సోమ)" }, { k:"tue", lbl:"Tuesday (మంగళ)" }, { k:"wed", lbl:"Wednesday (బుధ)" },
+        { k:"thu", lbl:"Thursday (గురు)" }, { k:"fri", lbl:"Friday (శుక్ర)" }, { k:"sat", lbl:"Saturday (శని)" }, { k:"sun", lbl:"Sunday (ఆది)" }
+      ];
+      var SLOTS = [
+        { k:"breakfast", lbl:"Breakfast" },
+        { k:"mid_morning", lbl:"Mid-Morning" },
+        { k:"lunch", lbl:"Lunch" },
+        { k:"evening", lbl:"Evening Snack" },
+        { k:"dinner", lbl:"Dinner" }
+      ];
+
+      var BASE_WEEK = [
+        { breakfast:"pesarattu", mid_morning:"banana_almonds", lunch:"tomato_pappu_lunch", evening:"roasted_chana", dinner:"palak_paneer_dinner" },
+        { breakfast:"oats_upma", mid_morning:"papaya_bowl", lunch:"chicken_curry_lunch", evening:"boiled_eggs", dinner:"dal_tadka_dinner" },
+        { breakfast:"idli_sambar", mid_morning:"apple_walnuts", lunch:"gongura_pappu_lunch", evening:"sprouts_salad", dinner:"khichdi_dinner" },
+        { breakfast:"ragi_dosa", mid_morning:"ragi_malt", lunch:"fish_pulusu_lunch", evening:"poha", dinner:"tandoori_dinner" },
+        { breakfast:"moong_chilla", mid_morning:"guava_bowl", lunch:"rajma_lunch", evening:"dhokla", dinner:"gutti_vankaya_dinner" },
+        { breakfast:"millet_upma", mid_morning:"papaya_bowl", lunch:"sambar_lunch", evening:"roasted_chana", dinner:"steamed_fish_dinner" },
+        { breakfast:"veg_uthappam", mid_morning:"banana_almonds", lunch:"chole_lunch", evening:"sprouts_salad", dinner:"paneer_bhurji" }
+      ];
+
+      function buildEntry(dishId, allocKcal) {
+        var d = BY_ID[dishId];
+        return { id: dishId, ing: NX.scaleIngredientsForTarget(d.ing, allocKcal) };
+      }
+
+      function loadOrInitWeek() {
+        try {
+          var saved = JSON.parse(localStorage.getItem(NX.WEEK_KEY) || "null");
+          if (saved && Array.isArray(saved) && saved.length === 7 && saved[0].breakfast && Array.isArray(saved[0].breakfast.ing)) return saved;
+        } catch (e) {}
+        var alloc = NX.mealAllocations(STATE);
+        return BASE_WEEK.map(function (row) {
+          var o = {};
+          SLOTS.forEach(function (s) { o[s.k] = buildEntry(row[s.k], alloc[s.k]); });
+          return o;
+        });
+      }
+
+      var WEEK = loadOrInitWeek();
+      function saveWeek() { try { localStorage.setItem(NX.WEEK_KEY, JSON.stringify(WEEK)); } catch (e) {} }
+
+      // Populate Config Inputs
+      function syncConfigUI() {
+        document.getElementById("cfg-cal").value = STATE.dailyCalorieTarget;
+        document.getElementById("cfg-mp").value = STATE.macros.proteinPercentage;
+        document.getElementById("cfg-mc").value = STATE.macros.carbsPercentage;
+        document.getElementById("cfg-mf").value = STATE.macros.fatPercentage;
+        document.getElementById("cfg-mb").value = STATE.mealDistribution.breakfast;
+        document.getElementById("cfg-mm").value = STATE.mealDistribution.mid_morning;
+        document.getElementById("cfg-ml").value = STATE.mealDistribution.lunch;
+        document.getElementById("cfg-me").value = STATE.mealDistribution.evening;
+        document.getElementById("cfg-md").value = STATE.mealDistribution.dinner;
+        renderConfigReadouts();
+      }
+
+      function renderConfigReadouts() {
+        var m = NX.macroTargets(STATE), a = NX.mealAllocations(STATE);
+        document.getElementById("cfg-cal-readout").innerHTML = "Active Target: <b>" + STATE.dailyCalorieTarget.toLocaleString() + " kcal/day</b>";
+        document.getElementById("cfg-macro-readout").innerHTML = "Targets: <b>P " + f1(m.proteinG) + "g</b> · <b>C " + f1(m.carbsG) + "g</b> · <b>F " + f1(m.fatG) + "g</b>";
+        document.getElementById("cfg-meal-readout").innerHTML = "Allocations: Bfast <b>" + Math.round(a.breakfast) + "</b> · Mid-AM <b>" + Math.round(a.mid_morning) + "</b> · Lunch <b>" + Math.round(a.lunch) + "</b> · Evg <b>" + Math.round(a.evening) + "</b> · Dinner <b>" + Math.round(a.dinner) + "</b> kcal";
+      }
+
+      function applyConfig() {
+        var candidate = {
+          dailyCalorieTarget: Number(document.getElementById("cfg-cal").value),
+          macros: {
+            proteinPercentage: Number(document.getElementById("cfg-mp").value),
+            carbsPercentage: Number(document.getElementById("cfg-mc").value),
+            fatPercentage: Number(document.getElementById("cfg-mf").value)
+          },
+          mealDistribution: {
+            breakfast: Number(document.getElementById("cfg-mb").value),
+            mid_morning: Number(document.getElementById("cfg-mm").value),
+            lunch: Number(document.getElementById("cfg-ml").value),
+            evening: Number(document.getElementById("cfg-me").value),
+            dinner: Number(document.getElementById("cfg-md").value)
+          }
+        };
+        var errs = NX.validateState(candidate);
+        var errBox = document.getElementById("cfg-err");
+        if (errs.length) {
+          errBox.textContent = errs.join(" ");
+          errBox.hidden = false;
+          return;
+        }
+        errBox.hidden = true;
+        STATE = candidate;
+        NX.saveState(STATE);
+        renderConfigReadouts();
+        // Rescale all active week meals to new meal allocations
+        var alloc = NX.mealAllocations(STATE);
+        WEEK.forEach(function (row) {
+          SLOTS.forEach(function (s) {
+            var d = BY_ID[row[s.k].id];
+            if (d) row[s.k].ing = NX.scaleIngredientsForTarget(d.ing, alloc[s.k]);
+          });
+        });
+        saveWeek();
+        document.getElementById("tg-kcal").value = Math.round(alloc.lunch);
+        renderWeekly();
+        renderChart();
+        buildPlans();
+      }
+      document.getElementById("cfg-apply").addEventListener("click", applyConfig);
 
       // Top mode switch
       document.querySelectorAll(".mode-tabs button").forEach(function (b) {
@@ -304,40 +456,10 @@
         });
       });
 
-      // Populate cuisines
       var cuisines = [];
       DISHES.forEach(function (d) { if (cuisines.indexOf(d.cuisine) === -1) cuisines.push(d.cuisine); });
       var cSel = document.getElementById("wk-cuisine");
-      cuisines.sort().forEach(function (c) {
-        var o = document.createElement("option"); o.value = c; o.textContent = c; cSel.appendChild(o);
-      });
-
-      var DAYS = [
-        { k:"mon", lbl:"Monday (సోమ)" }, { k:"tue", lbl:"Tuesday (మంగళ)" }, { k:"wed", lbl:"Wednesday (బుధ)" },
-        { k:"thu", lbl:"Thursday (గురు)" }, { k:"fri", lbl:"Friday (శుక్ర)" }, { k:"sat", lbl:"Saturday (శని)" }, { k:"sun", lbl:"Sunday (ఆది)" }
-      ];
-      var SLOTS = [
-        { k:"breakfast", lbl:"Breakfast" },
-        { k:"mid_morning", lbl:"Mid-Morning Snack" },
-        { k:"lunch", lbl:"Lunch" },
-        { k:"evening", lbl:"Evening Snack" },
-        { k:"dinner", lbl:"Dinner" }
-      ];
-
-      // Initial sample menu (exact Mon/Tue/Wed + diverse Thu-Sun)
-      var WEEK = [
-        { breakfast:"pesarattu", mid_morning:"banana_almonds", lunch:"tomato_pappu_lunch", evening:"roasted_chana", dinner:"palak_paneer_dinner" },
-        { breakfast:"oats_upma", mid_morning:"papaya_bowl", lunch:"chicken_curry_lunch", evening:"boiled_eggs", dinner:"dal_tadka_dinner" },
-        { breakfast:"idli_sambar", mid_morning:"apple_walnuts", lunch:"gongura_pappu_lunch", evening:"sprouts_salad", dinner:"khichdi_dinner" },
-        { breakfast:"ragi_dosa", mid_morning:"ragi_malt", lunch:"fish_pulusu_lunch", evening:"poha", dinner:"tandoori_dinner" },
-        { breakfast:"moong_chilla", mid_morning:"guava_bowl", lunch:"rajma_lunch", evening:"dhokla", dinner:"gutti_vankaya_dinner" },
-        { breakfast:"millet_upma", mid_morning:"papaya_bowl", lunch:"sambar_lunch", evening:"roasted_chana", dinner:"steamed_fish_dinner" },
-        { breakfast:"veg_uthappam", mid_morning:"banana_almonds", lunch:"chole_lunch", evening:"sprouts_salad", dinner:"paneer_bhurji" }
-      ].map(function (d) {
-        var o = {};
-        SLOTS.forEach(function (s) { o[s.k] = { id: d[s.k], mult: 1 }; });
-        return o;
-      });
+      cuisines.sort().forEach(function (c) { var o = document.createElement("option"); o.value = c; o.textContent = c; cSel.appendChild(o); });
 
       var wkKind = "both", activeDay = "all", wkSeed = 0;
 
@@ -348,21 +470,16 @@
           if (wkKind === "veg" && d.cat !== "veg") return false;
           if (cui && d.cuisine !== cui) return false;
           if (goal && d.tags.indexOf(goal) === -1) return false;
-          if (q && (d.name + " " + d.te + " " + d.ingredients.join(" ")).toLowerCase().indexOf(q) === -1) return false;
+          if (q && (d.name + " " + d.te + " " + d.ing.map(function (x) { return NX.ING[x.id] ? NX.ING[x.id].name : x.id; }).join(" ")).toLowerCase().indexOf(q) === -1) return false;
           return true;
         });
-        if (!list.length && slotKey) {
-          list = DISHES.filter(function (d) {
-            if (d.slot.indexOf(slotKey) === -1) return false;
-            if (wkKind === "veg" && d.cat !== "veg") return false;
-            return true;
-          });
-        }
+        if (!list.length && slotKey) list = DISHES.filter(function (d) { return d.slot.indexOf(slotKey) !== -1 && (wkKind !== "veg" || d.cat === "veg"); });
         return list.length ? list : DISHES;
       }
 
       function generateWeek() {
         wkSeed += 1;
+        var alloc = NX.mealAllocations(STATE);
         WEEK = DAYS.map(function (_, di) {
           var row = {};
           SLOTS.forEach(function (s, si) {
@@ -372,56 +489,54 @@
               if (nv.length) pool = nv;
             }
             var pick = pool[(di * 3 + si + wkSeed) % pool.length];
-            row[s.k] = { id: pick.id, mult: 1 };
+            row[s.k] = buildEntry(pick.id, alloc[s.k]);
           });
           return row;
         });
+        saveWeek();
         renderWeekly();
       }
 
       function dayTotals(dayObj) {
-        var t = { kcal:0, p:0, c:0, f:0, sf:0, fib:0, sug:0, na:0, ca:0, fe:0, k:0, va:0, b12:0, vc:0, vd:0, fol:0 };
+        var t = { rawG:0 };
+        NX.NUT_KEYS.forEach(function (k) { t[k] = 0; });
         SLOTS.forEach(function (s) {
-          var entry = dayObj[s.k], d = BY_ID[entry.id];
-          if (!d) return;
-          Object.keys(t).forEach(function (k) { t[k] += (d.n[k] || 0) * entry.mult; });
+          var n = NX.calcIngredients(dayObj[s.k].ing);
+          NX.NUT_KEYS.forEach(function (k) { t[k] += n[k] || 0; });
+          t.rawG += n.rawG;
         });
         return t;
       }
 
-      function renderDayTabs() {
+      function statusBadge(val, tgt) {
+        var diff = Math.round(val - tgt);
+        if (Math.abs(diff) <= tgt * 0.08) return '<span class="badge ok">On Target</span>';
+        return diff < 0 ? '<span class="badge lo">Remaining: ' + Math.abs(diff) + '</span>' : '<span class="badge hi">Exceeded: ' + diff + '</span>';
+      }
+
+      function renderWeekly() {
         var btns = [{ k:"all", lbl:"All 7 Days" }].concat(DAYS);
         document.getElementById("wk-day-tabs").innerHTML = btns.map(function (b) {
           return '<button type="button" data-day="' + b.k + '" aria-pressed="' + (activeDay === b.k) + '">' + b.lbl + '</button>';
         }).join("");
-      }
 
-      function statusBadge(val, tgt) {
-        var r = val / tgt;
-        if (r < 0.85) return '<span class="badge lo">Below Target</span>';
-        if (r > 1.15) return '<span class="badge hi">Above Target</span>';
-        return '<span class="badge ok">Target Met</span>';
-      }
-
-      function renderWeekly() {
-        renderDayTabs();
-        var tgtKcal = Math.max(1200, Number(document.getElementById("wk-tgt").value) || 1800);
+        var tgtKcal = STATE.dailyCalorieTarget, mTgt = NX.macroTargets(STATE), alloc = NX.mealAllocations(STATE);
         var dTots = WEEK.map(dayTotals);
-        var avg = { kcal:0, p:0, c:0, f:0, sf:0, fib:0, sug:0, na:0, ca:0, fe:0, k:0, va:0, b12:0, vc:0, vd:0, fol:0 };
-        dTots.forEach(function (dt) { Object.keys(avg).forEach(function (k) { avg[k] += dt[k] / 7; }); });
+        var avg = {};
+        NX.NUT_KEYS.forEach(function (k) { avg[k] = 0; });
+        dTots.forEach(function (dt) { NX.NUT_KEYS.forEach(function (k) { avg[k] += dt[k] / 7; }); });
 
         document.getElementById("wk-summary").innerHTML = [
-          { lbl:"Avg Daily Calories", val:Math.round(avg.kcal) + " kcal", b:statusBadge(avg.kcal, tgtKcal) },
-          { lbl:"Avg Daily Protein", val:f1(avg.p) + " g", b:statusBadge(avg.p, 60) },
-          { lbl:"Avg Carbs / Fat", val:Math.round(avg.c) + "g / " + Math.round(avg.f) + "g", b:'<span class="badge ok">Balanced</span>' },
-          { lbl:"Avg Fibre", val:f1(avg.fib) + " g", b:statusBadge(avg.fib, 30) },
-          { lbl:"Avg Sugar", val:f1(avg.sug) + " g", b:'<span class="badge ok">&lt; 50g</span>' },
-          { lbl:"Avg Sodium", val:Math.round(avg.na) + " mg", b:avg.na <= 2300 ? '<span class="badge ok">Safe</span>' : '<span class="badge hi">High</span>' }
+          { lbl:"Actual Avg Calories", val:Math.round(avg.kcal) + " kcal", sub:"Target: " + tgtKcal + " kcal", b:statusBadge(avg.kcal, tgtKcal) },
+          { lbl:"Actual Avg Protein", val:f1(avg.p) + " g", sub:"Target: " + f1(mTgt.proteinG) + "g (" + STATE.macros.proteinPercentage + "%)", b:statusBadge(avg.p, mTgt.proteinG) },
+          { lbl:"Actual Avg Carbs", val:f1(avg.c) + " g", sub:"Target: " + f1(mTgt.carbsG) + "g (" + STATE.macros.carbsPercentage + "%)", b:statusBadge(avg.c, mTgt.carbsG) },
+          { lbl:"Actual Avg Fat", val:f1(avg.f) + " g", sub:"Target: " + f1(mTgt.fatG) + "g (" + STATE.macros.fatPercentage + "%)", b:statusBadge(avg.f, mTgt.fatG) },
+          { lbl:"Actual Avg Fibre", val:f1(avg.fib) + " g", sub:"Ref: 30 g/day", b:statusBadge(avg.fib, 30) },
+          { lbl:"Actual Avg Sodium", val:Math.round(avg.na) + " mg", sub:"Ref: < 2,300 mg", b:avg.na <= 2300 ? '<span class="badge ok">Safe</span>' : '<span class="badge hi">High</span>' }
         ].map(function (x) {
-          return '<div class="sum-card"><span>' + x.lbl + '</span><strong>' + x.val + '</strong>' + x.b + '</div>';
+          return '<div class="sum-card"><span>' + x.lbl + '</span><strong>' + x.val + '</strong><small>' + x.sub + '</small>' + x.b + '</div>';
         }).join("");
 
-        // Bar Chart (Mon-Sun Calories)
         var maxK = Math.max.apply(null, dTots.map(function (x) { return x.kcal; }).concat([tgtKcal, 2200]));
         var barsSvg = dTots.map(function (dt, i) {
           var h = Math.round((dt.kcal / maxK) * 95), x = 14 + i * 48, y = 110 - h;
@@ -433,8 +548,7 @@
         barsSvg += '<line x1="8" y1="' + ty + '" x2="350" y2="' + ty + '" stroke="#2FBF71" stroke-dasharray="4 3" stroke-width="1.5"/>';
         document.getElementById("wk-bar-svg").innerHTML = barsSvg;
 
-        // Macro Pie
-        var slices = [{ k:"c", lbl:"Carbs", col:"#FFD23F" }, { k:"f", lbl:"Fat", col:"#2FBF71" }, { k:"p", lbl:"Protein", col:"#FF8C00" }];
+        var slices = [{ k:"c", lbl:"Carbs", col:"#FFD23F", tgt:mTgt.carbsG }, { k:"f", lbl:"Fat", col:"#2FBF71", tgt:mTgt.fatG }, { k:"p", lbl:"Protein", col:"#FF8C00", tgt:mTgt.proteinG }];
         var sumM = avg.c + avg.f + avg.p, r = 42, circ = 2 * Math.PI * r, off = 0, pSvg = "";
         slices.forEach(function (s) {
           var len = sumM > 0 ? (avg[s.k] / sumM) * circ : 0;
@@ -443,113 +557,117 @@
         });
         document.getElementById("wk-pie-svg").innerHTML = pSvg;
         document.getElementById("wk-pie-leg").innerHTML = slices.map(function (s) {
-          return '<div><b style="color:' + s.col + '">■</b> ' + s.lbl + ': <b>' + f1(avg[s.k]) + 'g (' + Math.round(avg[s.k] / sumM * 100) + '%)</b></div>';
+          return '<div><b style="color:' + s.col + '">■</b> ' + s.lbl + ': <b>' + f1(avg[s.k]) + 'g</b> / ' + f1(s.tgt) + 'g</div>';
         }).join("");
 
-        // Micronutrient Coverage Bars
-        var micros = [
+        document.getElementById("wk-micro-bars").innerHTML = [
           { k:"ca", lbl:"Calcium", t:1000, u:"mg", col:"#2FBF71" },
           { k:"fe", lbl:"Iron", t:19, u:"mg", col:"#ff7a75" },
+          { k:"mg", lbl:"Magnesium", t:350, u:"mg", col:"#FFD23F" },
           { k:"vc", lbl:"Vitamin C", t:80, u:"mg", col:"#A78BFA" },
-          { k:"b12", lbl:"Vitamin B12", t:2.4, u:"µg", col:"#F472B6" },
           { k:"fol", lbl:"Folate", t:300, u:"µg", col:"#5BC0EB" }
-        ];
-        document.getElementById("wk-micro-bars").innerHTML = micros.map(function (m) {
+        ].map(function (m) {
           var pct = Math.min(100, Math.round((avg[m.k] / m.t) * 100));
-          return '<div class="bar-row"><div class="bar-top"><span>' + m.lbl + '</span><b>' + f1(avg[m.k]) + ' / ' + m.t + ' ' + m.u + ' (' + pct + '%)</b></div>' +
-                 '<div class="bar-track"><div class="bar-fill" style="width:' + pct + '%;background:' + m.col + '"></div></div></div>';
+          return '<div class="bar-row"><div class="bar-top"><span>' + m.lbl + '</span><b>' + f1(avg[m.k]) + ' / ' + m.t + ' ' + m.u + ' (' + pct + '%)</b></div><div class="bar-track"><div class="bar-fill" style="width:' + pct + '%;background:' + m.col + '"></div></div></div>';
         }).join("");
 
-        // Day Cards
-        var q = document.getElementById("wk-q").value.trim().toLowerCase();
-        var goal = document.getElementById("wk-goal").value;
-        var cui = cSel.value;
+        var q = document.getElementById("wk-q").value.trim().toLowerCase(), goal = document.getElementById("wk-goal").value, cui = cSel.value;
         document.getElementById("wk-out").innerHTML = DAYS.map(function (day, di) {
           if (activeDay !== "all" && activeDay !== day.k) return "";
-          var dt = dTots[di], row = WEEK[di];
+          var dt = dTots[di], row = WEEK[di], diff = Math.round(dt.kcal - tgtKcal);
+          var diffTxt = diff === 0 ? "Exact Target" : (diff < 0 ? "Rem " + Math.abs(diff) + " kcal" : "+" + diff + " kcal");
           var mealsHtml = SLOTS.map(function (s) {
             var entry = row[s.k], d = BY_ID[entry.id];
             if (!d) return "";
-            if (wkKind === "veg" && d.cat !== "veg") {
-              var vegAlt = DISHES.find(function (x) { return x.cat === "veg" && x.slot.indexOf(s.k) !== -1; });
-              if (vegAlt) { d = vegAlt; entry.id = vegAlt.id; }
-            }
-            var match = (!cui || d.cuisine === cui) && (!goal || d.tags.indexOf(goal) !== -1) && (!q || (d.name + " " + d.te + " " + d.ingredients.join(" ")).toLowerCase().indexOf(q) !== -1);
+            var n = NX.calcIngredients(entry.ing);
+            var cookedG = Math.round(n.rawG * (d.cookedFactor || 1));
+            var match = (!cui || d.cuisine === cui) && (!goal || d.tags.indexOf(goal) !== -1) && (!q || (d.name + " " + d.te).toLowerCase().indexOf(q) !== -1);
             var alts = DISHES.filter(function (x) { return x.slot.indexOf(s.k) !== -1 && (wkKind !== "veg" || x.cat === "veg"); });
             var altOpts = alts.map(function (a) { return '<option value="' + a.id + '"' + (a.id === d.id ? ' selected' : '') + '>' + esc(a.name) + '</option>'; }).join("");
-            var m = entry.mult;
             return '<div class="meal-card" style="' + (match ? '' : 'opacity:.42;') + '">' +
-              '<div class="meal-top">' +
-                '<span class="item-pic" style="background:' + d.bg + '">' + d.pic + '</span>' +
-                '<div><div class="meal-slot">' + s.lbl + ' · ' + esc(d.cuisine) + '</div>' +
-                '<button type="button" class="meal-title" data-dish="' + d.id + '" data-mult="' + m + '">' + esc(d.name) + '</button>' +
-                '<div class="meal-sub">' + esc(d.te) + ' · ' + esc(d.serving) + (m !== 1 ? ' (×' + m + ')' : '') + '</div></div>' +
-              '</div>' +
-              '<div class="meal-macros"><span><b>' + Math.round(d.n.kcal * m) + '</b> kcal</span><span>P <b>' + f1(d.n.p * m) + 'g</b></span><span>C <b>' + f1(d.n.c * m) + 'g</b></span><span>F <b>' + f1(d.n.f * m) + 'g</b></span><span>Fib <b>' + f1(d.n.fib * m) + 'g</b></span></div>' +
+              '<div class="meal-top"><span class="item-pic" style="background:' + d.bg + '">' + d.pic + '</span>' +
+                '<div><div class="meal-slot">' + s.lbl + ' (Alloc: ' + Math.round(alloc[s.k]) + ' kcal) · ' + esc(d.cuisine) + '</div>' +
+                '<button type="button" class="meal-title" data-open="' + di + ':' + s.k + '">' + esc(d.name) + '</button>' +
+                '<div class="meal-sub">Raw: ' + Math.round(n.rawG) + 'g → Cooked: ~' + cookedG + 'g (' + esc(d.servingLabel) + ')</div></div></div>' +
+              '<div class="meal-macros"><span><b>' + Math.round(n.kcal) + '</b> kcal</span><span>P <b>' + f1(n.p) + 'g</b></span><span>C <b>' + f1(n.c) + 'g</b></span><span>F <b>' + f1(n.f) + 'g</b></span><span>Fib <b>' + f1(n.fib) + 'g</b></span></div>' +
               '<div class="meal-actions">' +
                 '<select aria-label="Replace dish" data-swap="' + di + ':' + s.k + '">' + altOpts + '</select>' +
-                '<select aria-label="Serving size" data-mult-sel="' + di + ':' + s.k + '">' +
-                  [0.5, 1, 1.5, 2].map(function (v) { return '<option value="' + v + '"' + (v === m ? ' selected' : '') + '>' + v + '× serving</option>'; }).join("") +
-                '</select>' +
-                '<button type="button" data-dish="' + d.id + '" data-mult="' + m + '">Recipe &amp; 16 Nutrients</button>' +
+                '<button type="button" data-open="' + di + ':' + s.k + '">Edit Ingredients &amp; 23 Nutrients</button>' +
               '</div></div>';
           }).join("");
-          return '<article class="wk-day"><h3>' + day.lbl + '<small>' + Math.round(dt.kcal) + ' kcal · ' + f1(dt.p) + 'g P · ' + f1(dt.fib) + 'g Fib</small></h3>' + mealsHtml + '</article>';
+          return '<article class="wk-day"><h3>' + day.lbl + '<small>' + Math.round(dt.kcal) + ' / ' + tgtKcal + ' kcal (' + diffTxt + ') · P ' + f1(dt.p) + 'g</small></h3>' + mealsHtml + '</article>';
         }).join("");
 
-        // Consolidated Grocery List
+        // Consolidated Grocery List with exact summed grams/ml
         var groc = {};
         WEEK.forEach(function (row) {
           SLOTS.forEach(function (s) {
-            var d = BY_ID[row[s.k].id];
-            if (!d) return;
-            d.ingredients.forEach(function (ing) {
-              var key = ing.replace(/\s*\([^)]*\)/g, "").trim();
-              groc[key] = (groc[key] || 0) + 1;
+            row[s.k].ing.forEach(function (it) {
+              var ref = NX.ING[it.id]; if (!ref) return;
+              if (!groc[it.id]) groc[it.id] = { name: ref.name, cat: ref.cat, u: ref.u, total: 0 };
+              groc[it.id].total += Number(it.g) || 0;
             });
           });
         });
-        var gKeys = Object.keys(groc).sort();
-        var half = Math.ceil(gKeys.length / 3);
-        var cols = [gKeys.slice(0, half), gKeys.slice(half, half * 2), gKeys.slice(half * 2)];
-        var colTitles = ["Staples, Dals &amp; Grains", "Vegetables, Greens &amp; Fruits", "Dairy, Proteins &amp; Spices"];
-        document.getElementById("wk-groc").innerHTML = cols.map(function (list, ci) {
-          return '<div class="groc-box"><h4>' + colTitles[ci] + '</h4>' + list.map(function (k) {
-            return '<label><input type="checkbox"><span>' + esc(k) + ' (×' + groc[k] + ' meals)</span></label>';
-          }).join("") + '</div>';
+        var cats = {};
+        Object.keys(groc).forEach(function (k) {
+          var g = groc[k];
+          if (!cats[g.cat]) cats[g.cat] = [];
+          cats[g.cat].push(g);
+        });
+        document.getElementById("wk-groc").innerHTML = Object.keys(cats).sort().map(function (c) {
+          var items = cats[c].sort(function (a, b) { return a.name.localeCompare(b.name); }).map(function (x) {
+            return '<label><input type="checkbox"><span>' + esc(x.name) + ': <b>' + Math.round(x.total) + ' ' + x.u + '</b></span></label>';
+          }).join("");
+          return '<div class="groc-box"><h4>' + esc(c) + '</h4>' + items + '</div>';
         }).join("");
       }
 
-      // Dish detail modal
-      var dlg = document.getElementById("dish-dlg");
-      function openDish(id, mult) {
-        var d = BY_ID[id]; if (!d) return;
-        var m = Number(mult) || 1;
+      // Editable Ingredient Modal
+      var dlg = document.getElementById("dish-dlg"), activeEdit = null;
+      function renderModal() {
+        if (!activeEdit) return;
+        var entry = WEEK[activeEdit.di][activeEdit.sk], d = BY_ID[entry.id];
+        var n = NX.calcIngredients(entry.ing), cookedG = Math.round(n.rawG * (d.cookedFactor || 1));
         document.getElementById("dlg-pic").textContent = d.pic;
         document.getElementById("dlg-pic").style.background = d.bg;
         document.getElementById("dlg-name").textContent = d.name + " (" + d.te + ")";
-        document.getElementById("dlg-meta").textContent = d.cuisine + " · " + (d.cat === "veg" ? "Vegetarian" : "Non-Vegetarian") + " · Prep: " + d.prep + " · " + d.diff + " · " + d.src;
-        document.getElementById("dlg-serv").textContent = "Serving: " + d.serving + (m !== 1 ? " × " + m : "") + " | Raw base: " + d.rawNote;
-        document.getElementById("dlg-ing").innerHTML = d.ingredients.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("");
+        document.getElementById("dlg-meta").textContent = d.cuisine + " · " + (d.cat === "veg" ? "Vegetarian" : "Non-Vegetarian") + " · Prep: " + d.prep + " · " + d.src;
+        document.getElementById("dlg-serv").textContent = "Raw total: " + Math.round(n.rawG) + " g → Cooked edible serving: ~" + cookedG + " g (" + d.servingLabel + ")";
+        document.getElementById("dlg-ing").innerHTML = entry.ing.map(function (it, idxIng) {
+          var ref = NX.ING[it.id];
+          return '<div class="ing-edit-row"><span>' + esc(ref ? ref.name : it.id) + ' (' + (ref ? ref.u : "g") + ')</span><input type="number" min="0" max="1000" step="5" value="' + it.g + '" data-ing-i="' + idxIng + '"></div>';
+        }).join("");
         document.getElementById("dlg-steps").innerHTML = d.steps.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("");
         var rows = [
-          ["Energy", Math.round(d.n.kcal * m) + " kcal"], ["Protein", f1(d.n.p * m) + " g"],
-          ["Carbohydrates", f1(d.n.c * m) + " g"], ["Total Fat", f1(d.n.f * m) + " g"],
-          ["Saturated Fat", f1(d.n.sf * m) + " g"], ["Dietary Fibre", f1(d.n.fib * m) + " g"],
-          ["Total Sugars", f1(d.n.sug * m) + " g"], ["Sodium", Math.round(d.n.na * m) + " mg"],
-          ["Calcium", Math.round(d.n.ca * m) + " mg"], ["Iron", f1(d.n.fe * m) + " mg"],
-          ["Potassium", Math.round(d.n.k * m) + " mg"], ["Vitamin A", Math.round(d.n.va * m) + " µg"],
-          ["Vitamin B12", f1(d.n.b12 * m) + " µg"], ["Vitamin C", f1(d.n.vc * m) + " mg"],
-          ["Vitamin D", f1(d.n.vd * m) + " µg"], ["Folate", Math.round(d.n.fol * m) + " µg"]
+          ["Energy", Math.round(n.kcal) + " kcal"], ["Protein", f1(n.p) + " g"],
+          ["Carbohydrates", f1(n.c) + " g"], ["Total Fat", f1(n.f) + " g"],
+          ["Saturated Fat", f1(n.sf) + " g"], ["Unsaturated Fat", f1(n.uf) + " g"],
+          ["Dietary Fibre", f1(n.fib) + " g"], ["Total Sugars", f1(n.sug) + " g"],
+          ["Added Sugars", f1(n.asug) + " g"], ["Sodium", Math.round(n.na) + " mg"],
+          ["Calcium", Math.round(n.ca) + " mg"], ["Iron", f1(n.fe) + " mg"],
+          ["Potassium", Math.round(n.k) + " mg"], ["Magnesium", Math.round(n.mg) + " mg"],
+          ["Zinc", f1(n.zn) + " mg"], ["Vitamin A", Math.round(n.va) + " µg"],
+          ["Vitamin B1", f1(n.b1) + " mg"], ["Vitamin B2", f1(n.b2) + " mg"],
+          ["Vitamin B6", f1(n.b6) + " mg"], ["Vitamin B12", f1(n.b12) + " µg"],
+          ["Vitamin C", f1(n.vc) + " mg"], ["Vitamin D", f1(n.vd) + " µg"],
+          ["Folate", Math.round(n.fol) + " µg"]
         ];
         document.getElementById("dlg-nut").innerHTML = rows.map(function (r) { return "<tr><th>" + r[0] + "</th><td>" + r[1] + "</td></tr>"; }).join("");
         document.getElementById("dlg-store").textContent = "Allergens: " + d.allergens.join(", ") + ". Storage: " + d.storage;
         document.getElementById("dlg-alt").textContent = (d.alt || []).map(function (aid) { return BY_ID[aid] ? BY_ID[aid].name : aid; }).join(", ") || "—";
-        if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
       }
+
+      document.getElementById("dlg-ing").addEventListener("input", function (e) {
+        var inp = e.target.closest("[data-ing-i]"); if (!inp || !activeEdit) return;
+        var i = Number(inp.getAttribute("data-ing-i"));
+        WEEK[activeEdit.di][activeEdit.sk].ing[i].g = Math.max(0, Number(inp.value) || 0);
+        saveWeek();
+        renderModal();
+        renderWeekly();
+      });
       document.getElementById("dlg-close").addEventListener("click", function () { if (dlg.close) dlg.close(); else dlg.removeAttribute("open"); });
 
-      // Weekly event listeners
       document.querySelectorAll("#wk-kind button").forEach(function (b) {
         b.addEventListener("click", function () {
           wkKind = b.getAttribute("data-wk");
@@ -560,22 +678,20 @@
       cSel.addEventListener("change", renderWeekly);
       document.getElementById("wk-goal").addEventListener("change", renderWeekly);
       document.getElementById("wk-q").addEventListener("input", renderWeekly);
-      document.getElementById("wk-tgt").addEventListener("change", renderWeekly);
       document.getElementById("wk-gen").addEventListener("click", generateWeek);
       document.getElementById("wk-print").addEventListener("click", function () { window.print(); });
       document.getElementById("wk-dl").addEventListener("click", function () {
-        var rows = [["Day","Meal","Dish","Cuisine","Serving_Multiplier","Calories_kcal","Protein_g","Carbs_g","Fat_g","Fibre_g","Calcium_mg","Iron_mg"]];
+        var rows = [["Day","Meal","Dish","Cuisine","Raw_g","Calories_kcal","Protein_g","Carbs_g","Fat_g","Fibre_g","Calcium_mg","Iron_mg"]];
         WEEK.forEach(function (row, di) {
           SLOTS.forEach(function (s) {
-            var e = row[s.k], d = BY_ID[e.id]; if (!d) return;
-            var m = e.mult;
-            rows.push([DAYS[di].lbl, s.lbl, d.name, d.cuisine, m, Math.round(d.n.kcal*m), f1(d.n.p*m), f1(d.n.c*m), f1(d.n.f*m), f1(d.n.fib*m), Math.round(d.n.ca*m), f1(d.n.fe*m)]);
+            var e = row[s.k], d = BY_ID[e.id], n = NX.calcIngredients(e.ing);
+            rows.push([DAYS[di].lbl, s.lbl, d.name, d.cuisine, Math.round(n.rawG), Math.round(n.kcal), f1(n.p), f1(n.c), f1(n.f), f1(n.fib), Math.round(n.ca), f1(n.fe)]);
           });
         });
         var csv = "\uFEFF" + rows.map(function (r) { return r.map(function (c) { return '"' + String(c).replace(/"/g, '""') + '"'; }).join(","); }).join("\n");
         var a = document.createElement("a");
         a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
-        a.download = "navenxa-indian-weekly-menu.csv";
+        a.download = "navenxa-weekly-menu-" + STATE.dailyCalorieTarget + "kcal.csv";
         a.click();
       });
       document.getElementById("wk-day-tabs").addEventListener("click", function (e) {
@@ -583,24 +699,20 @@
         activeDay = b.getAttribute("data-day"); renderWeekly();
       });
       document.getElementById("wk-out").addEventListener("change", function (e) {
-        var sw = e.target.closest("[data-swap]");
-        if (sw) {
-          var p = sw.getAttribute("data-swap").split(":");
-          WEEK[Number(p[0])][p[1]].id = sw.value; renderWeekly(); return;
-        }
-        var ms = e.target.closest("[data-mult-sel]");
-        if (ms) {
-          var p2 = ms.getAttribute("data-mult-sel").split(":");
-          WEEK[Number(p2[0])][p2[1]].mult = Number(ms.value) || 1; renderWeekly();
-        }
+        var sw = e.target.closest("[data-swap]"); if (!sw) return;
+        var p = sw.getAttribute("data-swap").split(":"), alloc = NX.mealAllocations(STATE);
+        WEEK[Number(p[0])][p[1]] = buildEntry(sw.value, alloc[p[1]]);
+        saveWeek(); renderWeekly();
       });
       document.getElementById("wk-out").addEventListener("click", function (e) {
-        var btn = e.target.closest("[data-dish]"); if (!btn) return;
-        openDish(btn.getAttribute("data-dish"), btn.getAttribute("data-mult"));
+        var btn = e.target.closest("[data-open]"); if (!btn) return;
+        var p = btn.getAttribute("data-open").split(":");
+        activeEdit = { di: Number(p[0]), sk: p[1] };
+        renderModal();
+        if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
       });
-      renderWeekly();
 
-      // Mode 2: Custom Food Chart (Pie + Daily Requirement Fill Bars)
+      // Mode 2: Custom Food Chart synced to STATE
       var mcPick = document.getElementById("mc-pick"), mcG = document.getElementById("mc-g");
       mcPick.innerHTML = ["veg","nonveg"].map(function (c) {
         return '<optgroup label="' + (c === "veg" ? "Veg" : "Non-Veg") + '">' +
@@ -621,11 +733,16 @@
         });
         document.getElementById("mc-pie").innerHTML = svgHtml || '<circle cx="60" cy="60" r="46" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="18"/>';
         document.getElementById("mc-leg").innerHTML = slices.map(function (s) { return '<div><i style="background:' + s.col + '"></i><span>' + s.lbl + '</span><b>' + f1(tot[s.k]) + 'g</b></div>'; }).join("");
-        var T = { kcal:2000, protein:60, fiber:30, calcium:1000, iron:19, vitc:80, b12:2.4 };
+        var mTgt = NX.macroTargets(STATE);
+        var T = { kcal:STATE.dailyCalorieTarget, protein:f1(mTgt.proteinG), carbs:f1(mTgt.carbsG), fat:f1(mTgt.fatG), fiber:30, calcium:1000, iron:19 };
         document.getElementById("mc-bars").innerHTML = [
-          { k:"kcal", lbl:"Calories", u:"kcal", col:"#FFD23F" }, { k:"protein", lbl:"Protein", u:"g", col:"#FF8C00" },
-          { k:"fiber", lbl:"Fiber", u:"g", col:"#5BC0EB" }, { k:"calcium", lbl:"Calcium", u:"mg", col:"#2FBF71" },
-          { k:"iron", lbl:"Iron", u:"mg", col:"#ff7a75" }, { k:"vitc", lbl:"Vit C", u:"mg", col:"#A78BFA" }, { k:"b12", lbl:"Vit B12", u:"µg", col:"#F472B6" }
+          { k:"kcal", lbl:"Calories (Active Target)", u:"kcal", col:"#FFD23F" },
+          { k:"protein", lbl:"Protein (" + STATE.macros.proteinPercentage + "%)", u:"g", col:"#FF8C00" },
+          { k:"carbs", lbl:"Carbs (" + STATE.macros.carbsPercentage + "%)", u:"g", col:"#5BC0EB" },
+          { k:"fat", lbl:"Fat (" + STATE.macros.fatPercentage + "%)", u:"g", col:"#2FBF71" },
+          { k:"fiber", lbl:"Fiber", u:"g", col:"#A78BFA" },
+          { k:"calcium", lbl:"Calcium", u:"mg", col:"#F472B6" },
+          { k:"iron", lbl:"Iron", u:"mg", col:"#ff7a75" }
         ].map(function (q) {
           var cur = tot[q.k], tgt = T[q.k], pct = Math.min(100, Math.round((cur / tgt) * 100));
           return '<div class="bar-row"><div class="bar-top"><span>' + q.lbl + '</span><b>' + f1(cur) + ' / ' + tgt + ' ' + q.u + ' (' + pct + '%)</b></div><div class="bar-track"><div class="bar-fill" style="width:' + pct + '%;background:' + q.col + '"></div></div></div>';
@@ -650,9 +767,8 @@
         var rm = e.target.closest("[data-crm]"); if (!rm) return;
         chart.splice(Number(rm.getAttribute("data-crm")), 1); renderChart();
       });
-      renderChart();
 
-      // Mode 3: Target Calories -> Meal Options
+      // Mode 3: Meal Target Matcher
       var tKind = "veg";
       document.querySelectorAll("#tg-kind button").forEach(function (b) {
         b.addEventListener("click", function () {
@@ -662,21 +778,21 @@
         });
       });
       function buildPlans() {
-        var target = Math.max(150, Math.min(3500, Number(document.getElementById("tg-kcal").value) || 500));
+        var target = Math.max(100, Math.min(2500, Number(document.getElementById("tg-kcal").value) || 500));
         var pool = DISHES.filter(function (d) { return tKind === "veg" ? d.cat === "veg" : (tKind === "nonveg" ? d.cat === "nonveg" : true); });
-        var picks = pool.slice().sort(function (a, b) { return Math.abs(a.n.kcal - target) - Math.abs(b.n.kcal - target); }).slice(0, 6);
-        document.getElementById("tg-out").innerHTML = picks.map(function (d) {
-          return '<article class="plan-card"><h3>' + esc(d.name) + '<small>' + d.n.kcal + ' kcal</small></h3>' +
-            '<p style="font-size:13px;color:var(--muted);">' + esc(d.te) + ' · ' + esc(d.cuisine) + ' · ' + esc(d.serving) + '</p>' +
-            '<div class="meal-macros"><span>P <b>' + d.n.p + 'g</b></span><span>C <b>' + d.n.c + 'g</b></span><span>F <b>' + d.n.f + 'g</b></span><span>Fib <b>' + d.n.fib + 'g</b></span></div>' +
-            '<button type="button" class="btn-pri" data-open-dish="' + d.id + '">View Recipe &amp; 16 Nutrients</button></article>';
+        document.getElementById("tg-out").innerHTML = pool.slice(0, 6).map(function (d) {
+          var scaled = NX.scaleIngredientsForTarget(d.ing, target), n = NX.calcIngredients(scaled);
+          return '<article class="plan-card"><h3>' + esc(d.name) + '<small>' + Math.round(n.kcal) + ' / ' + target + ' kcal</small></h3>' +
+            '<p style="font-size:12px;color:var(--muted);">' + esc(d.te) + ' · ' + esc(d.cuisine) + ' · Raw ' + Math.round(n.rawG) + 'g</p>' +
+            '<div class="meal-macros"><span>P <b>' + f1(n.p) + 'g</b></span><span>C <b>' + f1(n.c) + 'g</b></span><span>F <b>' + f1(n.f) + 'g</b></span><span>Fib <b>' + f1(n.fib) + 'g</b></span></div></article>';
         }).join("");
       }
       document.getElementById("tg-go").addEventListener("click", buildPlans);
       document.getElementById("tg-kcal").addEventListener("change", buildPlans);
-      document.getElementById("tg-out").addEventListener("click", function (e) {
-        var b = e.target.closest("[data-open-dish]"); if (b) openDish(b.getAttribute("data-open-dish"), 1);
-      });
+
+      syncConfigUI();
+      renderWeekly();
+      renderChart();
       buildPlans();
     })();
   </script>
