@@ -47,6 +47,9 @@
   }
 
   function initWidget() {
+    if (document.cookie.indexOf("googtrans=") === -1) {
+      document.cookie = "googtrans=/te/en; path=/";
+    }
     ensureTile();
     window.googleTranslateElementInit = function () {
       var el = document.getElementById("google_translate_element");
