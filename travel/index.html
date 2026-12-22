@@ -54,6 +54,22 @@
     .pills button[aria-pressed="true"] { background:var(--yellow); color:#000; border-color:var(--yellow); }
     #map { width:100%; height:360px; border-radius:16px; border:1px solid var(--edge); margin-bottom:18px; background:#1a1d24; z-index:1; }
     .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(310px, 1fr)); gap:14px; }
+    .place-list { display:flex; flex-direction:column; gap:14px; }
+    .place-row { display:grid; grid-template-columns:170px 1fr 210px; gap:16px; padding:16px; border-radius:16px; border:1px solid var(--edge); background:rgba(255,255,255,.045); align-items:start; }
+    .place-thumb { width:170px; height:135px; border-radius:12px; overflow:hidden; border:1px solid var(--edge); background:rgba(255,140,0,.1); display:grid; place-items:center; position:relative; }
+    .place-thumb img { width:100%; height:100%; object-fit:cover; display:block; }
+    .place-thumb .ph { font-size:12px; color:var(--yellow); font-weight:700; text-align:center; padding:8px; }
+    .place-body { display:flex; flex-direction:column; gap:6px; min-width:0; }
+    .place-body h3 { font-size:18px; color:#fff; line-height:1.25; }
+    .place-meta { font-size:12px; color:var(--accent); font-weight:600; }
+    .place-desc { font-size:13px; color:var(--muted); }
+    .place-facts { display:grid; grid-template-columns:1fr 1fr; gap:4px 14px; font-size:12px; color:var(--muted); background:rgba(0,0,0,.22); padding:8px 10px; border-radius:10px; }
+    .place-facts b { color:var(--text); }
+    .place-itin { font-size:12px; color:#d9f5e5; background:rgba(47,191,113,.09); border-left:3px solid var(--green); padding:6px 10px; border-radius:0 8px 8px 0; }
+    .place-side { display:flex; flex-direction:column; gap:8px; border-left:1px solid var(--edge); padding-left:14px; }
+    .place-side .dist strong { display:block; font-size:22px; color:var(--yellow); line-height:1.1; }
+    .place-side .dist span { font-size:12px; color:var(--muted); display:block; }
+    @media (max-width:860px) { .place-row { grid-template-columns:1fr; } .place-thumb { width:100%; height:180px; } .place-side { border-left:0; border-top:1px solid var(--edge); padding-left:0; padding-top:10px; } .place-facts { grid-template-columns:1fr; } }
     .card { padding:16px; border-radius:16px; border:1px solid var(--edge); background:rgba(255,255,255,.045); display:flex; flex-direction:column; gap:8px; }
     .card-top { display:flex; justify-content:space-between; gap:10px; align-items:flex-start; }
     .card h3 { font-size:17px; line-height:1.3; color:#fff; }
@@ -189,7 +205,7 @@
       </div>
       <div id="map"></div>
       <p id="dir-count" style="font-size:13px;color:var(--muted);margin-bottom:12px;"></p>
-      <div class="grid" id="dir-grid"></div>
+      <div class="place-list" id="dir-grid"></div>
     </section>
 
     <!-- TAB 2: SMART ITINERARY GENERATOR -->
@@ -414,17 +430,41 @@
         document.getElementById("dir-count").textContent = "Showing " + list.length + " verified destinations within " + maxD + " km by road from " + startPt.name + ".";
         document.getElementById("dir-grid").innerHTML = list.map(function (p) {
           var d = getDist(p);
-          return '<article class="card">' +
-            '<div class="card-top"><div><div class="meta">' + esc(p.cat) + ' · ' + esc(p.district) + ', ' + esc(p.state) + '</div><h3>' + esc(p.name) + '</h3></div>' +
-            '<div class="dist"><strong>' + d.km + ' km</strong><span>' + fmtTime(d.min) + '</span></div></div>' +
-            '<p class="desc">' + esc(p.desc) + '</p>' +
-            '<div class="chips"><span class="chip ok">' + esc(p.recDuration) + '</span><span class="chip">' + esc(p.bestTime) + '</span><span class="chip">' + (d.live ? "Live Road" : "Est. Road") + '</span></div>' +
-            '<div class="card-acts">' +
-              '<button type="button" class="btn-pri" data-open-p="' + p.id + '">Full Details</button>' +
-              '<button type="button" class="btn-sec" data-add-p="' + p.id + '">+ Route</button>' +
-              '<a class="btn-sec" href="https://www.google.com/maps/dir/?api=1&origin=' + startPt.lat + ',' + startPt.lng + '&destination=' + p.lat + ',' + p.lng + '&travelmode=driving" target="_blank" rel="noopener">Maps</a>' +
-            '</div></article>';
+          var nearbyNames = (p.nearby || []).map(function (nid) { return BY_ID[nid] ? BY_ID[nid].name : ""; }).filter(Boolean).slice(0, 3).join(", ");
+          var sampleItin = p.tripTypes.indexOf("two_day") !== -1
+            ? "2-Day Plan: Morning start -> " + p.name + " (" + p.recDuration + ") -> " + (nearbyNames || "local sightseeing") + " -> Overnight stay & next-day return."
+            : "Day Plan: Start 6:30 AM -> " + p.name + " (" + p.recDuration + ") -> " + (p.activities.slice(0,2).join(", ")) + " -> Return same day.";
+          var wikiSlug = encodeURIComponent(p.name.split(" (")[0].replace(/\s+/g, "_"));
+          return '<article class="place-row">' +
+            '<div class="place-thumb" data-thumb-id="' + p.id + '" data-wiki="' + wikiSlug + '"><span class="ph">' + esc(p.cat) + '<br>' + esc(p.state) + '</span></div>' +
+            '<div class="place-body">' +
+              '<div class="place-meta">' + esc(p.cat) + ' · ' + esc(p.district) + ', ' + esc(p.state) + ' · Ref: ' + esc(p.src) + ' (Verified ' + esc(p.verifiedDate) + ')</div>' +
+              '<h3>' + esc(p.name) + '</h3>' +
+              '<p class="place-desc">' + esc(p.desc) + '</p>' +
+              '<div class="place-facts">' +
+                '<div><b>Best Time:</b> ' + esc(p.bestTime) + '</div>' +
+                '<div><b>Hours:</b> ' + esc(p.hours) + '</div>' +
+                '<div><b>Entry Fee:</b> ' + esc(p.entryFee) + '</div>' +
+                '<div><b>Difficulty:</b> ' + esc(p.difficulty) + ' · <b>Duration:</b> ' + esc(p.recDuration) + '</div>' +
+                '<div><b>Food:</b> ' + esc(p.foodNotes) + '</div>' +
+                '<div><b>Stay &amp; Parking:</b> ' + esc(p.stayNotes) + ' | ' + esc(p.parking) + '</div>' +
+              '</div>' +
+              '<div class="place-itin"><b>Suggested Itinerary:</b> ' + esc(sampleItin) + (nearbyNames ? ' | <b>Nearby:</b> ' + esc(nearbyNames) : '') + '</div>' +
+              '<div class="chips">' + p.activities.map(function (a) { return '<span class="chip">' + esc(a) + '</span>'; }).join("") + '</div>' +
+            '</div>' +
+            '<div class="place-side">' +
+              '<div class="dist"><strong>' + d.km + ' km</strong><span>Round-trip: ' + (d.km * 2).toFixed(0) + ' km</span><span>Drive: ' + fmtTime(d.min) + ' (' + (d.live ? "Live OSRM" : "Est.") + ')</span><span>Route: ' + esc(p.routeRef) + '</span></div>' +
+              '<div class="card-acts">' +
+                '<button type="button" class="btn-pri" data-open-p="' + p.id + '">Full Details</button>' +
+                '<button type="button" class="btn-sec" data-plan-p="' + p.id + '">Build Itinerary</button>' +
+                '<button type="button" class="btn-sec" data-add-p="' + p.id + '">+ Route</button>' +
+                '<a class="btn-sec" href="https://www.google.com/maps/dir/?api=1&origin=' + startPt.lat + ',' + startPt.lng + '&destination=' + p.lat + ',' + p.lng + '&travelmode=driving" target="_blank" rel="noopener">Directions</a>' +
+                '<a class="btn-sec" href="https://en.wikipedia.org/wiki/' + wikiSlug + '" target="_blank" rel="noopener">Ref / Wiki</a>' +
+              '</div>' +
+            '</div>' +
+          '</article>';
         }).join("");
+        loadWikiThumbs();
 
         if (map && markersLayer) {
           markersLayer.clearLayers();
@@ -485,8 +525,37 @@
         if (pdlg.close) pdlg.close();
         document.querySelector('[data-tab="itin"]').click();
       });
+      var THUMB_KEY = "nx-wiki-thumbs-v1", thumbCache = {};
+      try { thumbCache = JSON.parse(localStorage.getItem(THUMB_KEY) || "{}"); } catch (e) {}
+      function applyThumb(box, url) {
+        if (!url) return;
+        box.innerHTML = '<img src="' + esc(url) + '" alt="' + esc(box.getAttribute("data-thumb-id")) + '" loading="lazy">';
+      }
+      function loadWikiThumbs() {
+        var boxes = document.querySelectorAll("[data-thumb-id]");
+        boxes.forEach(function (box) {
+          var id = box.getAttribute("data-thumb-id"), slug = box.getAttribute("data-wiki");
+          if (thumbCache[id]) { applyThumb(box, thumbCache[id]); return; }
+          if (thumbCache[id] === "") return;
+          fetch("https://en.wikipedia.org/api/rest_v1/page/summary/" + slug)
+            .then(function (r) { return r.ok ? r.json() : null; })
+            .then(function (d) {
+              var src = d && d.thumbnail && d.thumbnail.source ? d.thumbnail.source : "";
+              thumbCache[id] = src;
+              try { localStorage.setItem(THUMB_KEY, JSON.stringify(thumbCache)); } catch (e) {}
+              if (src) applyThumb(box, src);
+            }).catch(function () {});
+        });
+      }
+
       document.getElementById("dir-grid").addEventListener("click", function (e) {
         var o = e.target.closest("[data-open-p]"); if (o) { openPlace(o.getAttribute("data-open-p")); return; }
+        var pl = e.target.closest("[data-plan-p]"); if (pl) {
+          document.getElementById("it-anchor").value = pl.getAttribute("data-plan-p");
+          buildItinerary();
+          document.querySelector('[data-tab="itin"]').click();
+          return;
+        }
         var a = e.target.closest("[data-add-p]"); if (a) {
           var id = a.getAttribute("data-add-p");
           if (routeStops.indexOf(id) === -1) routeStops.push(id);
