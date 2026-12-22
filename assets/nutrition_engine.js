@@ -54,7 +54,7 @@
     coconut:      { name:"Fresh coconut", cat:"Fruits & Nuts", u:"g", kcal:354, p:3.33, c:15.23, f:33.49, sf:29.7, uf:1.8, fib:9.0, sug:6.23, asug:0, na:20, ca:14, fe:2.43, k:356, mg:32, zn:1.1, va:0, b1:0.07, b2:0.02, b6:0.05, b12:0, vc:3.3, vd:0, fol:26 },
     oil:          { name:"Cooking oil (vegetable)", cat:"Oils, Spices & Condiments", u:"ml", kcal:884, p:0, c:0, f:100, sf:14.0, uf:82.0, fib:0, sug:0, asug:0, na:0, ca:0, fe:0, k:0, mg:0, zn:0, va:0, b1:0, b2:0, b6:0, b12:0, vc:0, vd:0, fol:0 },
     ghee:         { name:"Desi ghee", cat:"Oils, Spices & Condiments", u:"ml", kcal:900, p:0, c:0, f:100, sf:62.0, uf:33.0, fib:0, sug:0, asug:0, na:0, ca:0, fe:0, k:0, mg:0, zn:0, va:840, b1:0, b2:0, b6:0, b12:0, vc:0, vd:1.5, fol:0 },
-    salt_spices:  { name:"Salt, ginger, chilli & spices", cat:"Oils, Spices & Condiments", u:"g", kcal:40, p:1.2, c:7.5, f:0.5, sf:0.1, uf:0.3, fib:2.0, sug:0.5, asug:0, na:15500, ca:45, fe:1.8, k:180, mg:20, zn:0.3, va:15, b1:0.02, b2:0.03, b6:0.08, b12:0, vc:8, vd:0, fol:8 }
+    salt_spices:  { name:"Salt, ginger, chilli & spices", cat:"Oils, Spices & Condiments", u:"g", kcal:40, p:1.2, c:7.5, f:0.5, sf:0.1, uf:0.3, fib:2.0, sug:0.5, asug:0, na:8000, ca:45, fe:1.8, k:180, mg:20, zn:0.3, va:15, b1:0.02, b2:0.03, b6:0.08, b12:0, vc:8, vd:0, fol:8 }
   };
 
   var NUT_KEYS = ["kcal","p","c","f","sf","uf","fib","sug","asug","na","ca","fe","k","mg","zn","va","b1","b2","b6","b12","vc","vd","fol"];
@@ -127,7 +127,8 @@
     return tot;
   }
 
-  // Scale only staple & protein ingredients sensibly to match targetSlotKcal, keeping oil/salt/spices authentic
+  // Scale only staple & protein ingredients within realistic culinary caps; keep veg, fat & spice authentic
+  var MAX_CAP = { chicken:240, fish_rohu:240, paneer:160, curd:250, buttermilk:250, idli_batter:280, apple:240, papaya:250, banana:200, egg_whole:150 };
   function scaleIngredientsForTarget(ingList, targetSlotKcal) {
     var base = calcIngredients(ingList);
     if (!base.kcal || targetSlotKcal <= 0) return ingList.map(function (x) { return { id: x.id, g: x.g, role: x.role }; });
@@ -135,14 +136,27 @@
     ingList.forEach(function (item) {
       var ref = ING[item.id]; if (!ref) return;
       var k = (ref.kcal || 0) * (item.g / 100);
-      if (item.role === "fat" || item.role === "spice") fixedKcal += k; else flexKcal += k;
+      if (item.role === "fat" || item.role === "spice" || item.role === "veg") fixedKcal += k; else flexKcal += k;
     });
-    var factor = flexKcal > 0 ? Math.max(0.5, Math.min(2.6, (targetSlotKcal - fixedKcal) / flexKcal)) : 1;
-    return ingList.map(function (item) {
-      if (item.role === "fat" || item.role === "spice") return { id: item.id, g: item.g, role: item.role };
-      var scaled = Math.max(5, Math.round((item.g * factor) / 5) * 5);
-      return { id: item.id, g: scaled, role: item.role };
+    var factor = flexKcal > 0 ? Math.max(0.65, Math.min(1.75, (targetSlotKcal - fixedKcal) / flexKcal)) : 1;
+    var scaledList = ingList.map(function (item) {
+      if (item.role === "fat" || item.role === "spice" || item.role === "veg") return { id: item.id, g: item.g, role: item.role };
+      var rawScaled = Math.max(5, Math.round((item.g * factor) / 5) * 5);
+      var cap = MAX_CAP[item.id] || 300;
+      return { id: item.id, g: Math.min(cap, rawScaled), role: item.role };
     });
+    // If high calorie target still has >90 kcal gap after realistic caps, add a healthy nut/ghee boost
+    var after = calcIngredients(scaledList);
+    var gap = targetSlotKcal - after.kcal;
+    if (gap > 90) {
+      var nutOrFat = scaledList.find(function (x) { return x.id === "almonds" || x.id === "walnuts" || x.id === "peanuts" || x.id === "ghee" || x.id === "oil"; });
+      if (nutOrFat) {
+        var refNF = ING[nutOrFat.id];
+        var addG = Math.min(nutOrFat.role === "fat" ? 10 : 25, Math.round((gap / (refNF.kcal / 100)) / 5) * 5);
+        if (addG > 0) nutOrFat.g += addG;
+      }
+    }
+    return scaledList;
   }
 
   root.NX_NUTRITION = {
