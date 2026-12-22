@@ -138,39 +138,42 @@
     .nut-tbl th { font-weight:500; color:var(--muted); text-align:left; }
     .nut-tbl td { font-weight:700; color:var(--yellow); text-align:right; }
     footer { border-top:1px solid var(--edge); padding:26px 0 40px; margin-top:30px; font-size:13px; color:var(--muted); }
-    .tt-wrap { overflow-x:auto; border-radius:16px; border:1px solid var(--edge); background:rgba(0,0,0,.22); margin-bottom:16px; }
-    .tt-tbl { width:100%; min-width:860px; border-collapse:collapse; font-size:13px; }
-    .tt-tbl th, .tt-tbl td { padding:10px; border:1px solid var(--edge); vertical-align:top; text-align:left; }
-    .tt-tbl th { background:rgba(255,140,0,.14); color:var(--yellow); position:sticky; top:0; }
-    .tt-tbl td strong { display:block; color:var(--text); margin-bottom:2px; }
-    .tt-tbl td small { color:var(--muted); font-size:11px; }
+    .tt-wrap { overflow-x:auto; border-radius:16px; border:1px solid #3a2d22; background:#1a1614; margin-bottom:16px; }
+    .tt-tbl { width:100%; min-width:920px; border-collapse:collapse; font-size:13px; }
+    .tt-tbl th, .tt-tbl td { padding:10px 11px; border:1px solid #3a2d22; vertical-align:top; text-align:left; }
+    .tt-tbl thead th { background:#2a1e14; color:#FFD23F; font-weight:700; position:sticky; top:0; }
+    .tt-tbl tbody tr:nth-child(odd) { background:#1a1614; }
+    .tt-tbl tbody tr:nth-child(even) { background:#211b17; }
+    .tt-tbl tbody th { color:#FFD23F; font-weight:700; white-space:nowrap; }
+    .tt-tbl td strong { display:block; color:#ffffff; font-weight:700; margin-bottom:3px; line-height:1.3; }
+    .tt-tbl td small { display:block; color:rgba(255,255,255,.72); font-size:11px; line-height:1.35; }
     #nx-print-doc { display:none; }
     @media (max-width:900px) { .cfg-grid { grid-template-columns:1fr; } }
     @media (max-width:780px) { .chart-grid, .dlg-grid, .nut-tbl { grid-template-columns:1fr; } .panel { padding:16px; } }
     @media (max-width:520px) { header nav a.hide-s { display:none; } }
     @media print {
-      @page { size: A4 landscape; margin: 12mm; }
-      body { background:#fff !important; color:#000 !important; font-family:Arial,Helvetica,sans-serif !important; }
+      @page { size: A4 landscape; margin: 10mm; }
+      body { background:#14161B !important; color:#fff !important; font-family:Arial,Helvetica,sans-serif !important; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
       .no-print, header, main, footer, dialog, #nxb, .nx-bg, .nx-gs, .lang-tile { display:none !important; }
-      #nx-print-doc { display:block !important; color:#000; }
-      #nx-print-doc h1 { font-size:20pt; margin:0 0 6pt; color:#111; }
-      #nx-print-doc h2 { font-size:14pt; margin:14pt 0 6pt; color:#111; border-bottom:1.5px solid #333; padding-bottom:3pt; }
-      #nx-print-doc .p-meta { display:grid; grid-template-columns:repeat(4,1fr); gap:8pt; margin:10pt 0 14pt; padding:10pt; border:1px solid #bbb; background:#f7f7f7; font-size:9.5pt; }
-      #nx-print-doc .p-meta div strong { display:block; font-size:8pt; color:#555; text-transform:uppercase; }
-      #nx-print-doc table { width:100%; border-collapse:collapse; margin-bottom:12pt; font-size:8.8pt; }
+      #nx-print-doc { display:block !important; color:#fff; }
+      #nx-print-doc h1 { font-size:18pt; margin:0 0 4pt; color:#FFD23F; }
+      #nx-print-doc .p-sub { font-size:8.5pt; color:#d4cfc9; margin-bottom:8pt; }
+      #nx-print-doc table { width:100%; border-collapse:collapse; font-size:8pt; }
       #nx-print-doc thead { display:table-header-group; }
       #nx-print-doc tr { break-inside:avoid; page-break-inside:avoid; }
-      #nx-print-doc th, #nx-print-doc td { border:1px solid #bbb; padding:5pt 6pt; text-align:left; vertical-align:top; word-wrap:break-word; }
-      #nx-print-doc th { background:#ececec !important; font-size:9.2pt; font-weight:700; color:#111; }
-      #nx-print-doc tbody tr:nth-child(even) { background:#fafafa; }
-      #nx-print-doc .num { text-align:right; }
+      #nx-print-doc th, #nx-print-doc td { border:1px solid #3a2d22; padding:5pt 6pt; text-align:left; vertical-align:top; word-wrap:break-word; }
+      #nx-print-doc thead th { background:#2a1e14 !important; color:#FFD23F !important; font-size:8.5pt; font-weight:700; }
+      #nx-print-doc tbody tr:nth-child(odd) { background:#1a1614 !important; }
+      #nx-print-doc tbody tr:nth-child(even) { background:#211b17 !important; }
+      #nx-print-doc tbody th { color:#FFD23F !important; font-weight:700; }
+      #nx-print-doc td strong { display:block; color:#fff !important; font-weight:700; margin-bottom:2pt; }
+      #nx-print-doc td small { display:block; color:#cfcac4 !important; font-size:7.2pt; }
       #nx-print-doc .p-break { page-break-before:always; break-before:page; }
-      #nx-print-doc .p-foot { margin-top:6pt; font-size:7.5pt; color:#555; border-top:1px solid #ccc; padding-top:3pt; }
-      #nx-print-doc .p2-nut th, #nx-print-doc .p2-nut td { padding:2.2pt 4pt; font-size:7.2pt; }
-      #nx-print-doc .p2-groc { display:grid; grid-template-columns:repeat(3,1fr); gap:6pt; font-size:7.5pt; }
-      #nx-print-doc .p2-gbox { border:1px solid #bbb; padding:4pt 6pt; break-inside:avoid; }
-      #nx-print-doc .p2-gbox h4 { font-size:8pt; margin:0 0 3pt; color:#111; border-bottom:1px solid #ddd; padding-bottom:2pt; }
-      #nx-print-doc .p2-gbox div { line-height:1.35; }
+      #nx-print-doc h2 { font-size:14pt; margin:0 0 8pt; color:#FFD23F; }
+      #nx-print-doc .p2-groc { display:grid; grid-template-columns:repeat(3,1fr); gap:8pt; font-size:8pt; }
+      #nx-print-doc .p2-gbox { border:1px solid #3a2d22; background:#1a1614 !important; padding:6pt 8pt; break-inside:avoid; }
+      #nx-print-doc .p2-gbox h4 { font-size:9pt; margin:0 0 4pt; color:#FFD23F; border-bottom:1px solid #3a2d22; padding-bottom:2pt; }
+      #nx-print-doc .p2-gbox div { line-height:1.4; color:#e5e2de; }
     }
   </style>
 </head>
@@ -252,10 +255,9 @@
       <div class="controls">
         <label style="font-size:13px;color:var(--muted);">People: <input type="number" id="wk-people" value="1" min="1" max="12" style="width:64px;"></label>
         <button type="button" class="btn-pri" id="wk-gen">Generate New Weekly Plan</button>
-        <button type="button" class="btn-pri" id="wk-pdf" style="background:var(--yellow);">Download 2-Page PDF</button>
-        <button type="button" class="btn-sec" id="wk-print">Print (2 Pages)</button>
-        <button type="button" class="btn-sec" id="wk-dl">Download CSV</button>
-        <button type="button" class="btn-sec" id="wk-view-toggle">Table View</button>
+        <button type="button" class="btn-pri" id="wk-pdf" style="background:var(--yellow);">Download PDF</button>
+        <button type="button" class="btn-sec" id="wk-print">Print</button>
+        <button type="button" class="btn-sec" id="wk-view-toggle">Cards View</button>
       </div>
 
       <div class="sum-cards" id="wk-summary"></div>
@@ -279,8 +281,8 @@
       </div>
 
       <div class="day-tabs" id="wk-day-tabs" role="group" aria-label="Day view"></div>
-      <div class="tt-wrap" id="wk-tt-wrap" hidden><table class="tt-tbl" id="wk-tt"></table></div>
-      <div class="wk-grid" id="wk-out"></div>
+      <div class="tt-wrap" id="wk-tt-wrap"><table class="tt-tbl" id="wk-tt"></table></div>
+      <div class="wk-grid" id="wk-out" hidden></div>
 
       <div style="margin-top:26px;">
         <h3 style="font-size:19px;margin-bottom:4px;">Consolidated 7-Day Grocery Shopping List (Actual Quantities)</h3>
@@ -512,7 +514,7 @@
         document.getElementById("wk-state-rule").textContent = "Region: " + st.sub + " · Authentic Lunch Pattern: " + st.lunchRule;
       }
 
-      var wkKind = "both", activeDay = "all", wkSeed = 0, isTableView = false;
+      var wkKind = "both", activeDay = "all", wkSeed = 0, isTableView = true;
 
       function statePool(slotKey) {
         var list = SD.getStateDishes(activeState);
@@ -685,18 +687,18 @@
           return '<div class="groc-box"><h4>' + esc(c) + '</h4>' + items + '</div>';
         }).join("");
 
-        // Desktop/Mobile Timetable View
+        // Desktop/Mobile 6-column Timetable View with full 5-macro nutrition under every meal
         document.getElementById("wk-tt").innerHTML = '<thead><tr><th>Day</th>' + SLOTS.map(function (s) { return '<th>' + s.lbl + '</th>'; }).join("") + '</tr></thead><tbody>' +
           DAYS.map(function (day, di) {
             var row = WEEK[di];
             return '<tr><th>' + day.lbl.split(" ")[0] + '</th>' + SLOTS.map(function (s) {
               var e = row[s.k], d = BY_ID[e.id], n = NX.calcIngredients(e.ing);
-              return '<td><strong>' + esc(d.name) + '</strong><small>' + Math.round(n.kcal) + ' kcal · P ' + f1(n.p) + 'g</small></td>';
+              return '<td><strong>' + esc(d.name) + '</strong><small>' + Math.round(n.kcal) + ' kcal · P ' + f1(n.p) + 'g · C ' + f1(n.c) + 'g · F ' + f1(n.f) + 'g · Fib ' + f1(n.fib) + 'g</small></td>';
             }).join("") + '</tr>';
           }).join("") + '</tbody>';
       }
 
-      // Exact 2-Page Structured Report Builder (shared by both Print & Download PDF)
+      // Structured Report Builder (Page 1: Timetable with per-meal nutrition | Page 2: Grocery List only)
       function buildReportData() {
         var st = SD.STATES.find(function (s) { return s.code === activeState; }) || { name: activeState, sub: "Regional Indian" };
         var people = Math.max(1, Math.min(12, Number(document.getElementById("wk-people").value) || 1));
@@ -711,29 +713,18 @@
         var timetable = DAYS.map(function (day, di) {
           var row = WEEK[di];
           return [day.lbl.split(" ")[0]].concat(SLOTS.map(function (s) {
-            var e = row[s.k], d = BY_ID[e.id];
-            return d ? d.name : "";
+            var e = row[s.k], d = BY_ID[e.id], n = NX.calcIngredients(e.ing);
+            return d.name + "\n" + Math.round(n.kcal) + " kcal · P " + f1(n.p) + "g · C " + f1(n.c) + "g · F " + f1(n.f) + "g · Fib " + f1(n.fib) + "g";
           }));
         });
 
-        var dTots = WEEK.map(dayTotals);
-        var nutRowsSpec = [
-          ["Calories (kcal)", "kcal", 0], ["Protein (g)", "p", 1], ["Carbohydrates (g)", "c", 1],
-          ["Total Fat (g)", "f", 1], ["Saturated Fat (g)", "sf", 1], ["Fibre (g)", "fib", 1],
-          ["Total Sugar (g)", "sug", 1], ["Sodium (mg)", "na", 0], ["Calcium (mg)", "ca", 0],
-          ["Iron (mg)", "fe", 1], ["Potassium (mg)", "k", 0], ["Magnesium (mg)", "mg", 0],
-          ["Zinc (mg)", "zn", 1], ["Vitamin A (ug)", "va", 0], ["Vitamin B12 (ug)", "b12", 1],
-          ["Vitamin C (mg)", "vc", 1], ["Vitamin D (ug)", "vd", 1], ["Folate (ug)", "fol", 0]
-        ];
-        var nutritionMatrix = nutRowsSpec.map(function (sp) {
-          var k = sp[1], dec = sp[2], sum = 0;
-          var vals = dTots.map(function (dt) { sum += dt[k]; return dec ? f1(dt[k]) : Math.round(dt[k]); });
-          var avgV = sum / 7;
-          return [sp[0]].concat(vals).concat([dec ? f1(avgV) : Math.round(avgV)]);
+        var timetableHtmlRows = DAYS.map(function (day, di) {
+          var row = WEEK[di];
+          return [day.lbl.split(" ")[0]].concat(SLOTS.map(function (s) {
+            var e = row[s.k], d = BY_ID[e.id], n = NX.calcIngredients(e.ing);
+            return { name: d.name, nut: Math.round(n.kcal) + " kcal · P " + f1(n.p) + "g · C " + f1(n.c) + "g · F " + f1(n.f) + "g · Fib " + f1(n.fib) + "g" };
+          }));
         });
-        var diffSum = 0;
-        var diffVals = dTots.map(function (dt) { var d = Math.round(dt.kcal - tgt); diffSum += d; return (d >= 0 ? "+" : "") + d; });
-        nutritionMatrix.splice(1, 0, ["Diff vs " + tgt + " kcal"].concat(diffVals).concat([Math.round(diffSum / 7)]));
 
         var grocMap = {};
         WEEK.forEach(function (row) {
@@ -770,7 +761,7 @@
             generated: fmtD(today)
           },
           timetable: timetable,
-          nutritionMatrix: nutritionMatrix,
+          timetableHtmlRows: timetableHtmlRows,
           groceryCats: groceryCats
         };
       }
@@ -779,12 +770,10 @@
       function renderPrintDoc() {
         var R = buildReportData(), M = R.meta;
         var ttHtml = '<table><thead><tr><th>Day</th><th>Breakfast</th><th>Mid-Morning</th><th>Lunch</th><th>Evening Snack</th><th>Dinner</th></tr></thead><tbody>' +
-          R.timetable.map(function (r) {
-            return '<tr><th>' + esc(r[0]) + '</th>' + r.slice(1).map(function (c) { return '<td>' + esc(c) + '</td>'; }).join("") + '</tr>';
-          }).join("") + '</tbody></table>';
-        var nutHtml = '<table class="p2-nut"><thead><tr><th>Nutrient</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th><th>Sun</th><th>Avg</th></tr></thead><tbody>' +
-          R.nutritionMatrix.map(function (r) {
-            return '<tr><td>' + esc(r[0]) + '</td>' + r.slice(1).map(function (c) { return '<td class="num">' + esc(c) + '</td>'; }).join("") + '</tr>';
+          R.timetableHtmlRows.map(function (r) {
+            return '<tr><th>' + esc(r[0]) + '</th>' + r.slice(1).map(function (c) {
+              return '<td><strong>' + esc(c.name) + '</strong><small>' + esc(c.nut) + '</small></td>';
+            }).join("") + '</tr>';
           }).join("") + '</tbody></table>';
         var grocHtml = '<div class="p2-groc">' + R.groceryCats.map(function (gc) {
           return '<div class="p2-gbox"><h4>' + esc(gc.cat) + '</h4>' + gc.items.map(function (it) {
@@ -794,61 +783,46 @@
 
         document.getElementById("nx-print-doc").innerHTML =
           '<h1>' + esc(M.title) + '</h1>' +
-          '<div class="p-meta">' +
-            '<div><strong>State &amp; Cuisine</strong>' + esc(M.state) + ' (' + esc(M.cuisine) + ')</div>' +
-            '<div><strong>Diet &amp; Target</strong>' + esc(M.diet) + ' · ' + esc(M.target) + '</div>' +
-            '<div><strong>Macros &amp; Household</strong>' + esc(M.macros) + ' · ' + esc(M.people) + '</div>' +
-            '<div><strong>Duration &amp; Generated</strong>' + esc(M.dateRange) + ' · ' + esc(M.generated) + '</div>' +
-          '</div>' +
-          '<h2>Weekly Meal Timetable (Monday to Sunday)</h2>' + ttHtml +
-          '<div class="p-foot">Page 1 of 2 · NAVENXA Weekly Indian Food Planner (navenxa.com/food/custom/)</div>' +
+          '<div class="p-sub">' + esc(M.cuisine) + ' · ' + esc(M.diet) + ' · Target: ' + esc(M.target) + ' (' + esc(M.macros) + ') · ' + esc(M.dateRange) + ' · ' + esc(M.people) + '</div>' +
+          ttHtml +
           '<div class="p-break"></div>' +
-          '<h2>Section A: Complete 7-Day Nutrition Summary (IFCT 2017 + USDA Est.)</h2>' + nutHtml +
-          '<h2>Section B: Consolidated Weekly Grocery List (' + esc(M.people) + ')</h2>' + grocHtml +
-          '<div class="p-foot">Page 2 of 2 · Target: ' + esc(M.target) + ' · Generated ' + esc(M.generated) + '</div>';
+          '<h2>Consolidated Weekly Grocery Shopping List (' + esc(M.people) + ')</h2>' + grocHtml;
       }
 
       function downloadPDF() {
         var R = buildReportData(), M = R.meta;
         if (!window.jspdf || !window.jspdf.jsPDF) { renderPrintDoc(); window.print(); return; }
         var doc = new window.jspdf.jsPDF({ orientation: "landscape", unit: "mm", format: "a4" });
-        // PAGE 1: Weekly Food Menu Timetable (A4 Landscape: 297 x 210 mm)
-        doc.setFontSize(17);
-        doc.text(M.title, 12, 13);
-        doc.setFontSize(8.5);
-        doc.text("Cuisine: " + M.cuisine + "  |  Diet: " + M.diet + "  |  Daily Target: " + M.target + "  |  Macros: " + M.macros, 12, 19);
-        doc.text("Duration: " + M.dateRange + "  |  Household: " + M.people + "  |  Generated: " + M.generated, 12, 23.5);
+        doc.setFillColor(20, 22, 27);
+        doc.rect(0, 0, 297, 210, "F");
+        doc.setTextColor(255, 210, 63);
+        doc.setFontSize(16);
+        doc.text(M.title, 10, 12);
+        doc.setTextColor(200, 195, 190);
+        doc.setFontSize(8.2);
+        doc.text(M.cuisine + "  |  " + M.diet + "  |  Target: " + M.target + " (" + M.macros + ")  |  " + M.dateRange + "  |  " + M.people, 10, 17.5);
+
         doc.autoTable({
-          startY: 27,
-          margin: { left: 12, right: 12, bottom: 12 },
+          startY: 21,
+          margin: { left: 10, right: 10, bottom: 8 },
           head: [["Day","Breakfast","Mid-Morning","Lunch","Evening Snack","Dinner"]],
           body: R.timetable,
-          styles: { fontSize: 8.2, cellPadding: 2.4, overflow: "linebreak", valign: "top" },
-          headStyles: { fillColor: [224, 224, 224], textColor: [20, 20, 20], fontStyle: "bold" },
-          alternateRowStyles: { fillColor: [248, 248, 248] },
-          columnStyles: { 0: { cellWidth: 23, fontStyle: "bold" }, 1: { cellWidth: 46 }, 2: { cellWidth: 38 }, 3: { cellWidth: 66 }, 4: { cellWidth: 38 }, 5: { cellWidth: 62 } }
+          styles: { fontSize: 7.4, cellPadding: 2.2, overflow: "linebreak", valign: "top", fillColor: [26, 22, 20], textColor: [240, 238, 235], lineColor: [58, 45, 34], lineWidth: 0.25 },
+          headStyles: { fillColor: [42, 30, 20], textColor: [255, 210, 63], fontStyle: "bold", fontSize: 8.2 },
+          alternateRowStyles: { fillColor: [33, 27, 23] },
+          columnStyles: { 0: { cellWidth: 22, fontStyle: "bold", textColor: [255, 210, 63] }, 1: { cellWidth: 51 }, 2: { cellWidth: 44 }, 3: { cellWidth: 62 }, 4: { cellWidth: 44 }, 5: { cellWidth: 54 } }
         });
 
-        // PAGE 2: Complete Nutrition Summary + Consolidated Grocery List (A4 Landscape)
         doc.addPage("a4", "landscape");
-        doc.setFontSize(11);
-        doc.text("Section A: Complete Weekly Nutrition Summary (IFCT 2017 / USDA Est. | Target: " + M.target + ")", 12, 11);
-        doc.autoTable({
-          startY: 13.5,
-          margin: { left: 12, right: 12 },
-          head: [["Nutrient","Mon","Tue","Wed","Thu","Fri","Sat","Sun","Avg"]],
-          body: R.nutritionMatrix,
-          styles: { fontSize: 6.6, cellPadding: 1.05, halign: "right" },
-          headStyles: { fillColor: [224, 224, 224], textColor: [20, 20, 20], fontStyle: "bold", halign: "right" },
-          alternateRowStyles: { fillColor: [248, 248, 248] },
-          columnStyles: { 0: { halign: "left", cellWidth: 38, fontStyle: "bold" } }
-        });
+        doc.setFillColor(20, 22, 27);
+        doc.rect(0, 0, 297, 210, "F");
+        doc.setTextColor(255, 210, 63);
+        doc.setFontSize(14);
+        doc.text("Consolidated Weekly Grocery Shopping List (" + M.people + ") - " + M.state, 10, 12);
+        doc.setTextColor(200, 195, 190);
+        doc.setFontSize(8.2);
+        doc.text("Calculated from active 7-day recipes (" + M.dateRange + ")  |  Target: " + M.target, 10, 17.5);
 
-        var gStartY = doc.lastAutoTable.finalY + 5;
-        doc.setFontSize(11);
-        doc.text("Section B: Consolidated Weekly Grocery List (" + M.people + ")", 12, gStartY);
-
-        // Arrange 7 grocery categories cleanly into 3 side-by-side columns on Page 2
         var flatItems = [];
         R.groceryCats.forEach(function (gc) {
           flatItems.push({ hdr: gc.cat });
@@ -865,23 +839,14 @@
           ]);
         }
         doc.autoTable({
-          startY: gStartY + 2.5,
-          margin: { left: 12, right: 12, bottom: 10 },
+          startY: 21,
+          margin: { left: 10, right: 10, bottom: 8 },
           body: grocTableBody,
-          styles: { fontSize: 6.5, cellPadding: 0.9, overflow: "linebreak" },
-          theme: "grid",
-          columnStyles: { 0: { cellWidth: 91 }, 1: { cellWidth: 91 }, 2: { cellWidth: 91 } }
+          styles: { fontSize: 7.5, cellPadding: 1.5, overflow: "linebreak", fillColor: [26, 22, 20], textColor: [235, 232, 228], lineColor: [58, 45, 34], lineWidth: 0.25 },
+          alternateRowStyles: { fillColor: [33, 27, 23] },
+          columnStyles: { 0: { cellWidth: 92 }, 1: { cellWidth: 92 }, 2: { cellWidth: 93 } }
         });
 
-        // Page footers (strictly Page 1 of 2, Page 2 of 2)
-        var totalPages = doc.internal.getNumberOfPages();
-        for (var p = 1; p <= totalPages; p++) {
-          doc.setPage(p);
-          doc.setFontSize(7.5);
-          doc.setTextColor(110);
-          doc.text("NAVENXA Weekly Indian Food & Nutrition Planner (navenxa.com/food/custom/)", 12, 204);
-          doc.text("Page " + p + " of " + totalPages, 272, 204);
-        }
         doc.save("navenxa-weekly-menu-" + activeState + "-" + STATE.dailyCalorieTarget + "kcal.pdf");
       }
 
@@ -953,20 +918,6 @@
         document.getElementById("wk-tt-wrap").hidden = !isTableView;
         document.getElementById("wk-out").hidden = isTableView;
         e.target.textContent = isTableView ? "Cards View" : "Table View";
-      });
-      document.getElementById("wk-dl").addEventListener("click", function () {
-        var rows = [["Day","Meal","Dish","Cuisine","Raw_g","Calories_kcal","Protein_g","Carbs_g","Fat_g","Fibre_g","Calcium_mg","Iron_mg"]];
-        WEEK.forEach(function (row, di) {
-          SLOTS.forEach(function (s) {
-            var e = row[s.k], d = BY_ID[e.id], n = NX.calcIngredients(e.ing);
-            rows.push([DAYS[di].lbl, s.lbl, d.name, d.cuisine, Math.round(n.rawG), Math.round(n.kcal), f1(n.p), f1(n.c), f1(n.f), f1(n.fib), Math.round(n.ca), f1(n.fe)]);
-          });
-        });
-        var csv = "\uFEFF" + rows.map(function (r) { return r.map(function (c) { return '"' + String(c).replace(/"/g, '""') + '"'; }).join(","); }).join("\n");
-        var a = document.createElement("a");
-        a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
-        a.download = "navenxa-weekly-menu-" + STATE.dailyCalorieTarget + "kcal.csv";
-        a.click();
       });
       document.getElementById("wk-day-tabs").addEventListener("click", function (e) {
         var b = e.target.closest("[data-day]"); if (!b) return;
