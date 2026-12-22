@@ -1,5 +1,5 @@
 {
- "updated": "21 Dec 2026",
+ "updated": "22 Dec 2026",
  "channels": {
   "navenxa": {
    "name": "@navenxa",
@@ -33,7 +33,17 @@
      "thumbnail": "https://i1.ytimg.com/vi/XsoaPqrSokE/hqdefault.jpg",
      "short": false,
      "likes": 2,
-     "views": 21
+     "views": 23
+    },
+    {
+     "id": "J5MVVLRhWvc",
+     "title": "నెయ్యి గుండెకి మంచిదా? లెక్క ఇదే 🧈 #shorts",
+     "link": "https://www.youtube.com/shorts/J5MVVLRhWvc",
+     "pubDate": "2026-12-22T00:30:35+00:00",
+     "thumbnail": "https://i3.ytimg.com/vi/J5MVVLRhWvc/hqdefault.jpg",
+     "short": true,
+     "likes": 1,
+     "views": 45
     },
     {
      "id": "X0ZTCvSKSy4",
@@ -52,18 +62,8 @@
      "pubDate": "2026-12-21T00:30:31+00:00",
      "thumbnail": "https://i2.ytimg.com/vi/IaxLO8W7F0Y/hqdefault.jpg",
      "short": true,
-     "likes": 4,
-     "views": 83
-    },
-    {
-     "id": "ChaVIQ12Sb0",
-     "title": "మైక్రోవేవ్ కాదు, అసలు విలన్ ఇది! 😱 #shorts",
-     "link": "https://www.youtube.com/shorts/ChaVIQ12Sb0",
-     "pubDate": "2026-12-20T01:00:01+00:00",
-     "thumbnail": "https://i4.ytimg.com/vi/ChaVIQ12Sb0/hqdefault.jpg",
-     "short": true,
-     "likes": 10,
-     "views": 1000
+     "likes": 5,
+     "views": 108
     }
    ]
   },
