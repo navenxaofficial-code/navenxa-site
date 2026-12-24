@@ -28,7 +28,7 @@ a.nx-logo, div.nx-logo {
 /* Unified fixed-position site header & page width across all pages */
 html { scrollbar-gutter: stable; }
 .wrap { max-width: 1140px !important; margin: 0 auto !important; padding: 0 20px !important; }
-header { padding: 16px 0 !important; border-bottom: 1px solid rgba(255,255,255,.14) !important; }
+header { position: relative !important; z-index: 50 !important; padding: 16px 0 !important; border-bottom: 1px solid rgba(255,255,255,.14) !important; }
 header .wrap { max-width: none !important; width: 100% !important; margin: 0 auto !important; padding: 0 28px !important; display: flex !important; justify-content: flex-start !important; align-items: center !important; gap: 22px !important; flex-wrap: nowrap !important; }
 header nav { margin-left: auto !important; display: flex !important; align-items: center !important; gap: 20px !important; flex-wrap: nowrap !important; }
 header nav a { margin: 0 !important; font-size: 16.5px !important; font-weight: 600 !important; line-height: 1.2 !important; white-space: nowrap !important; text-decoration: none !important; color: rgba(255,255,255,.76) !important; }

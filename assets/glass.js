@@ -55,6 +55,7 @@
       document.head.appendChild(ts);
     }
   }
+  window.nxOpenAbout = function () { window.location.href = "/about/"; };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build); else build();
   window.addEventListener("storage", function (e) { if (e.key === KEY) set(e.newValue === "clear" ? "clear" : "tinted"); });
 })();
