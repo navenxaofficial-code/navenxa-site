@@ -25,3 +25,14 @@ a.nx-logo, div.nx-logo {
   .nx-logo svg path { stroke: #000000; }
   .nx-logo span { color: #000000; }
 }
+/* Unified fixed-position site header across all pages */
+header { padding: 18px 0 !important; border-bottom: 1px solid rgba(255,255,255,.14) !important; }
+header .wrap { max-width: 1140px !important; margin: 0 auto !important; padding: 0 20px !important; display: flex !important; justify-content: space-between !important; align-items: center !important; gap: 16px !important; }
+header nav { display: flex !important; align-items: center !important; gap: 20px !important; flex-wrap: nowrap !important; }
+header nav a { margin: 0 !important; font-size: 16.5px !important; font-weight: 600 !important; line-height: 1.2 !important; white-space: nowrap !important; text-decoration: none !important; color: rgba(255,255,255,.72) !important; }
+header nav a:hover, header nav a[aria-current="page"] { color: #FFD23F !important; }
+@media (max-width: 680px) {
+  header nav { gap: 12px !important; }
+  header nav a { font-size: 14.5px !important; }
+  header nav a.hide-s { display: none !important; }
+}
