@@ -1,4 +1,4 @@
-/* NAVENXA help chat. Answers only from this site's own content (search.json, ott.json).
+/* NAVENXA help chat. Answers only from this site's own content (search.json).
    Runs fully in the browser: questions are not sent anywhere. */
 (function () {
   if (window.__nxBot) return;
@@ -293,26 +293,6 @@
       links: [["మోసాల నుంచి జాగ్రత్త", "/#guard"], ["cybercrime.gov.in", "https://cybercrime.gov.in"]] };
   }
 
-  function loadOtt() {
-    if (OTT) return Promise.resolve(OTT);
-    return fetch("/ott.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (d) { OTT = d; return d; }).catch(function () { return null; });
-  }
-  function ottAnswer(q, qx) {
-    var ottWord = has(q, ["ott","సినిమా","movie","film","netflix","prime","hotstar","aha","zee5","sony","ఓటీటీ","సినిమాలు"]);
-    return loadOtt().then(function (d) {
-      if (!d || !d.items) return ottWord ? { html: "<p>OTT లిస్ట్ ఇప్పుడు లోడ్ అవ్వలేదు.</p>", links: [["OTT పేజీ", "/ott/"]] } : null;
-      var qt = tokens(qx), hits = d.items.filter(function (it) { return score(qt, it.title) >= 2; });
-      var prov = null;
-      ["netflix","prime","hotstar","aha","zee5","sony","sun nxt","etv"].forEach(function (p) { if (q.indexOf(p) !== -1) prov = p; });
-      if (!hits.length && prov) hits = d.items.filter(function (it) { return it.providers.join(" ").toLowerCase().indexOf(prov) !== -1; });
-      if (!hits.length && !ottWord) return null;
-      var list = (hits.length ? hits : d.items).slice(0, 8);
-      return { html: "<p>" + (hits.length ? "దొరికినవి:" : "ఈ వారం OTT లో తెలుగు సినిమాలు:") + "</p><ul>" + list.map(function (it) {
-        return "<li><b>" + esc(it.title) + "</b>: " + esc(it.providers.join(", ")) + "<br><small>" + esc(it.label || "") + "</small></li>"; }).join("") +
-        "</ul><p><small>అప్‌డేట్: " + esc(d.updated) + "</small></p>", links: [["OTT పేజీ చూడండి", "/ott/"]] };
-    });
-  }
-
   function generalAnswer(qx) {
     var qt = tokens(qx), res = [];
     DATA.pages.concat(DATA.calcs).forEach(function (p) {
@@ -327,22 +307,19 @@
   }
 
   function greet(q) {
-    if (/^(hi|hello|hey|హాయ్|హలో|నమస్తే|నమస్కారం)\b/.test(q)) return { html: "<p>నమస్తే! సెలవులు, ఆహారం, EMI, BMI, OTT సినిమాలు, ఆన్‌లైన్ మోసాలు, ఏదైనా అడగండి.</p>" };
-    if (has(q, ["thank","థాంక్స్","ధన్యవాద"])) return { html: "<p>సంతోషం! రోజూ ఒక కొత్త విషయం కోసం YouTube లో Subscribe చేయండి.</p>", links: [["Subscribe", "https://www.youtube.com/@navenxa?sub_confirmation=1"]] };
+    if (/^(hi|hello|hey|హాయ్|హలో|నమస్తే|నమస్కారం)\b/.test(q)) return { html: "<p>Hello! Ask anything about Nutrition, Weekly Meal Plans, Bangalore Travel, Holidays, EMI, BMI, or Online Safety.</p>" };
+    if (has(q, ["thank","థాంక్స్","ధన్యవాద"])) return { html: "<p>You're welcome! Subscribe on YouTube for daily educational updates.</p>", links: [["Subscribe", "https://www.youtube.com/@navenxa?sub_confirmation=1"]] };
     return null;
   }
 
   function answer(raw) {
     var q = " " + norm(raw) + " ", qx = expand(q);
-    if (has(q, ["ott","సినిమా","movie","film","netflix","hotstar","zee5","ఓటీటీ"])) return ottAnswer(q, qx).then(function (o) { return o || generalAnswer(qx); });
     if (has(q, ["సజెషన్","suggest","feedback","ఫీడ్‌బ్యాక్","ఫీడ్ బ్యాక్","టాపిక్ పంప","contact","కాంటాక్ట్","మీకు మెసేజ్","complaint"]))
       return Promise.resolve({ html: "<p>మీ సజెషన్ లేదా వీడియో టాపిక్ ఇక్కడే రాసి పంపండి. నేరుగా మాకు ఈమెయిల్‌గా వస్తుంది.</p>", suggest: true });
     var a = greet(q.trim()) || safetyAnswer(q) || calcAnswer(q) || holidayAnswer(q, qx) || factAnswer(qx) || foodAnswer(q, qx) || calcLink(q);
     if (a) return Promise.resolve(a);
-    return ottAnswer(q, qx).then(function (o) {
-      return o || generalAnswer(qx) || { html: "<p>క్షమించండి, సైట్‌లో దీని గురించి దొరకలేదు. ఈ టాపిక్ మీద వీడియో కావాలంటే కింద రాసి పంపండి, మాకు నేరుగా చేరుతుంది.</p>",
-        links: [["Instagram లో అడగండి", "https://www.instagram.com/navenxaofficial/"]], suggest: true };
-    });
+    return Promise.resolve(generalAnswer(qx) || { html: "<p>క్షమించండి, సైట్‌లో దీని గురించి దొరకలేదు. ఈ టాపిక్ మీద వీడియో కావాలంటే కింద రాసి పంపండి, మాకు నేరుగా చేరుతుంది.</p>",
+      links: [["Instagram లో అడగండి", "https://www.instagram.com/navenxaofficial/"]], suggest: true });
   }
 
   // ---------- UI ----------

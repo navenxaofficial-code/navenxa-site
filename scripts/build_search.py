@@ -3,7 +3,6 @@
 
 Reads the site's own pages, so the chat always answers from what is on the site.
 Run from the site folder after changing a page:  python3 scripts/build_search.py
-OTT movies are not stored here; the chat reads /ott.json live.
 """
 import html
 import json
@@ -32,27 +31,26 @@ def js_field(obj, name):
 home = read("home/index.html")
 
 pages = [
-    {"t": "హోమ్ పేజీ", "u": "/", "d": "హెల్త్, డబ్బు, టెక్, సైన్స్, రోజువారీ విషయాలు సింపుల్ తెలుగులో.", "k": "home navenxa హోమ్ వెబ్‌సైట్"},
-    {"t": "తాజా వీడియోలు", "u": "/#videos", "d": "మా కొత్త Shorts, పూర్తి వీడియోలు.", "k": "videos youtube shorts వీడియో వీడియోలు యూట్యూబ్ షార్ట్స్"},
-    {"t": "కాలిక్యులేటర్లు", "u": "/calculators/", "d": "లోన్ EMI, FD, RD, SIP, PPF, BMI, రోజుకు కేలరీలు.", "k": "calculator కాలిక్యులేటర్ లెక్క"},
-    {"t": "ఆహారం న్యూట్రిషన్", "u": "/food/", "d": "వెజ్, నాన్ వెజ్ ఆహారాల్లో ప్రోటీన్, ఐరన్, కాల్షియం, GI, GL. పైన BMI, రోజుకు కేలరీల కాలిక్యులేటర్.", "k": "food nutrition ఆహారం న్యూట్రిషన్ ప్రోటీన్ gi gl షుగర్ diet డైట్"},
-    {"t": "కస్టమ్ ఫుడ్ చార్ట్ & మీల్ ప్లానర్", "u": "/food/custom/", "d": "ఆహారాలు ఎంచుకుని కేలరీలు, పై చార్ట్ చూడండి లేదా 500 కేలరీలలాంటి టార్గెట్ ఇచ్చి వెజ్/నాన్ వెజ్ మీల్ ఐటమ్స్ పొందండి.", "k": "custom food chart meal plan calories 500 kcal pie chart కస్టమ్ ఫుడ్ చార్ట్ మీల్"},
+    {"t": "Nutrition & Food Guide", "u": "/", "d": "Daily Indian foods with protein, fiber, iron, calcium, GI & GL, plus BMI and calorie calculator.", "k": "home navenxa nutrition food హోమ్ వెబ్‌సైట్"},
+    {"t": "Latest Educational Videos", "u": "/home/#videos", "d": "Our latest Shorts and full videos on YouTube.", "k": "videos youtube shorts వీడియో వీడియోలు యూట్యూబ్ షార్ట్స్"},
+    {"t": "Calculators", "u": "/calculators/", "d": "Loan EMI, FD, RD, SIP, PPF, BMI, and Daily Calories.", "k": "calculator కాలిక్యులేటర్ లెక్క"},
+    {"t": "Food Nutrition Table", "u": "/food/", "d": "Veg & non-veg nutrition table with protein, iron, calcium, GI, GL, BMI & calorie calculator.", "k": "food nutrition ఆహారం న్యూట్రిషన్ ప్రోటీన్ gi gl షుగర్ diet డైట్"},
+    {"t": "Custom Food Chart & Weekly Meal Planner", "u": "/food/custom/", "d": "Custom calorie target, macro & meal splits, 7-day state-wise Indian meal plans, and grocery list.", "k": "custom food chart meal plan calories 500 kcal pie chart కస్టమ్ ఫుడ్ చార్ట్ మీల్"},
     {"t": "Bangalore Travel Explorer", "u": "/travel/", "d": "Bengaluru city attractions and verified road-trip destinations within 200 km across Karnataka, Tamil Nadu & Andhra Pradesh.", "k": "bangalore bengaluru travel explorer road trip nandi hills mysuru lepakshi hogenakkal budget itinerary map"},
-    {"t": "BMI, రోజుకు కేలరీలు (ఆహారం పేజీ)", "u": "/food/#health", "d": "మీ BMI, రోజుకు ఎన్ని కేలరీలు, ఎంత ప్రోటీన్ కావాలి. పక్కనే ఆహారాల లిస్ట్.", "k": "bmi calorie calories కేలరీలు బరువు weight diet డైట్ ప్రోటీన్"},
-    {"t": "2027 క్యాలెండర్, సెలవులు", "u": "/calendar/", "d": "AP, తెలంగాణ, కేంద్ర ప్రభుత్వ హాలిడేస్, లాంగ్ వీకెండ్స్.", "k": "calendar holiday holidays క్యాలెండర్ సెలవు సెలవులు హాలిడే పండగ 2027"},
-    {"t": "OTT లో కొత్త తెలుగు సినిమాలు", "u": "/ott/", "d": "ఈ వారం OTT లోకి వచ్చిన తెలుగు సినిమాలు, ఏ యాప్‌లో.", "k": "ott movie movies cinema సినిమా సినిమాలు ఓటీటీ netflix prime hotstar aha zee5"},
-    {"t": "ఇల్లు కొనాలా? అద్దెకి ఉండాలా?", "u": "/#calc", "d": "అద్దె vs EMI కాలిక్యులేటర్, తులసి డాలీ వీడియో లెక్కలు.", "k": "rent buy house home అద్దె ఇల్లు ఫ్లాట్ కొనాలా sip"},
-    {"t": "నిజమా? కాదా? చిన్న క్విజ్", "u": "/#facts", "d": "మనం రోజూ వినే మాటల వెనక అసలు సంగతి.", "k": "quiz myth fact క్విజ్ నిజమా"},
-    {"t": "ఆన్‌లైన్ మోసాల నుంచి జాగ్రత్త", "u": "/#guard", "d": "ఫేక్ మెసేజ్‌లు, మోసపు లింక్‌లు గుర్తుపట్టే టిప్స్. సైబర్ క్రైమ్ 1930.", "k": "fraud scam fake otp cyber మోసం ఫేక్ సైబర్ లింక్"},
-    {"t": "ఏ విషయం మీద వీడియో కావాలి?", "u": "/#send", "d": "మీ ప్రశ్న, టాపిక్ మాకు పంపండి.", "k": "contact request topic suggest పంపండి అడగండి కాంటాక్ట్"},
-    {"t": "YouTube ఛానెల్", "u": "https://www.youtube.com/@navenxa?sub_confirmation=1", "d": "Subscribe చేసి రోజూ ఒక కొత్త విషయం నేర్చుకోండి.", "k": "youtube subscribe channel యూట్యూబ్ సబ్‌స్క్రైబ్"},
-    {"t": "Instagram", "u": "https://www.instagram.com/navenxaofficial/", "d": "@navenxaofficial లో రీల్స్, మమ్మల్ని అడగండి.", "k": "instagram reels ఇన్‌స్టాగ్రామ్ insta"},
+    {"t": "BMI & Daily Calories", "u": "/#health", "d": "Calculate your BMI, daily calorie needs, and protein target.", "k": "bmi calorie calories కేలరీలు బరువు weight diet డైట్ ప్రోటీన్"},
+    {"t": "2027 Calendar & Holidays", "u": "/calendar/", "d": "AP, Telangana, and Central Government holidays and long weekends.", "k": "calendar holiday holidays క్యాలెండర్ సెలవు సెలవులు హాలిడే పండగ 2027"},
+    {"t": "Buy vs Rent House Calculator", "u": "/home/#calc", "d": "Rent vs EMI calculator and interactive comparison.", "k": "rent buy house home అద్దె ఇల్లు ఫ్లాట్ కొనాలా sip"},
+    {"t": "Myth vs Fact Quiz", "u": "/home/#facts", "d": "Quick myth-vs-fact quiz on everyday health and science topics.", "k": "quiz myth fact క్విజ్ నిజమా"},
+    {"t": "Online Fraud & Safety Tips", "u": "/home/#guard", "d": "How to spot fake messages and scam links. Cyber Crime 1930.", "k": "fraud scam fake otp cyber మోసం ఫేక్ సైబర్ లింక్"},
+    {"t": "Suggest a Video Topic", "u": "/home/#send", "d": "Send your question or video topic directly to us.", "k": "contact request topic suggest పంపండి అడగండి కాంటాక్ట్"},
+    {"t": "YouTube Channel", "u": "https://www.youtube.com/@navenxa?sub_confirmation=1", "d": "Subscribe to learn something new every week.", "k": "youtube subscribe channel యూట్యూబ్ సబ్‌స్క్రైబ్"},
+    {"t": "Instagram", "u": "https://www.instagram.com/navenxaofficial/", "d": "Reels and quick tips on @navenxaofficial.", "k": "instagram reels ఇన్‌స్టాగ్రామ్ insta"},
 ]
 
 # Topics section
 m = re.search(r'<section[^>]*id="topics".*?</section>', home, re.S)
 for h3, p in re.findall(r"<h3[^>]*>(.*?)</h3>\s*<p[^>]*>(.*?)</p>", m.group(0), re.S):
-    pages.append({"t": text(h3), "u": "/#topics", "d": text(p), "k": "topic టాపిక్"})
+    pages.append({"t": text(h3), "u": "/home/#topics", "d": text(p), "k": "topic టాపిక్"})
 
 # Calculators
 calc_page = read("calculators/index.html")
@@ -78,7 +76,7 @@ cm = re.search(r"var CARDS = \[(.*?)\];", home, re.S)
 for obj in re.findall(r"\{(.*?)\}", cm.group(1), re.S):
     link = js_field(obj, "link")
     facts.append({"q": js_field(obj, "claim"), "v": js_field(obj, "verdict"), "a": js_field(obj, "fact"),
-                  "u": "/" + link if link.startswith("#") else link})
+                  "u": "/home/" + link if link.startswith("#") else link})
 
 # Safety tips
 tips = []

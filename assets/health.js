@@ -10,7 +10,7 @@
     var m = cm / 100, b = m > 0 ? kg / (m * m) : 0;
     // India / WHO Asia-Pacific cut-offs: 23 overweight, 25 obese
     return { bmi: b, lo: 18.5 * m * m, hi: 22.9 * m * m,
-      cls: b < 18.5 ? "తక్కువ బరువు" : b < 23 ? "నార్మల్" : b < 25 ? "అధిక బరువు (ఇండియా లిమిట్)" : "ఊబకాయం (ఇండియా లిమిట్)" };
+      cls: b < 18.5 ? "Underweight" : b < 23 ? "Normal" : b < 25 ? "Overweight (India limit)" : "Obese (India limit)" };
   }
   function calOf(sex, age, kg, cm, act) {
     // Mifflin-St Jeor BMR x activity factor; floors 1500 (men) / 1200 (women)
@@ -23,24 +23,24 @@
     var kg = num(f, "kg"), r = bmiOf(kg, num(f, "cm")), b = r.bmi, c = r.cls, lo = r.lo, hi = r.hi;
     o.bmi.textContent = b.toFixed(1);
     o.cls.textContent = c;
-    o.range.textContent = Math.round(lo) + " నుంచి " + Math.round(hi) + " కిలోలు";
-    o.tip.textContent = kg > hi ? "నార్మల్ రేంజ్‌కి దాదాపు " + Math.round(kg - hi) + " కిలోలు తగ్గాలి. నెలకి 2 కిలోలు తగ్గడం సేఫ్ వేగం." :
-      kg < lo ? "నార్మల్ రేంజ్‌కి దాదాపు " + Math.round(lo - kg) + " కిలోలు పెరగాలి. ప్రోటీన్ ఉన్న ఆహారం పెంచండి." :
-      "మీ బరువు మీ ఎత్తుకి సరిగ్గా ఉంది. ఇలాగే కొనసాగించండి.";
+    o.range.textContent = Math.round(lo) + " to " + Math.round(hi) + " kg";
+    o.tip.textContent = kg > hi ? "You are about " + Math.round(kg - hi) + " kg above the healthy range. Losing ~2 kg per month is a safe pace." :
+      kg < lo ? "You are about " + Math.round(lo - kg) + " kg below the healthy range. Increase protein-rich foods." :
+      "Your weight is right in the healthy range for your height. Keep it up!";
   }
 
   function cal(f, o, sec) {
     var on = sec.querySelector('[data-sex][aria-pressed="true"]'), sex = on ? on.getAttribute("data-sex") : "m";
     var kg = num(f, "kg"), r = calOf(sex, num(f, "age"), kg, num(f, "cm"), parseFloat(f.elements.act.value));
     var bmr = r.bmr, tdee = r.tdee, floor = r.floor;
-    function low(v) { return v < floor ? r10(floor) + " (ఇంతకంటే తగ్గించకండి)" : r10(v) + " కేలరీలు"; }
-    o.keep.textContent = r10(tdee) + " కేలరీలు";
+    function low(v) { return v < floor ? r10(floor) + " kcal (minimum safe floor)" : r10(v) + " kcal"; }
+    o.keep.textContent = r10(tdee) + " kcal";
     o.lose1.textContent = low(tdee - 250);
     o.lose2.textContent = low(tdee - 500);
-    o.gain1.textContent = r10(tdee + 250) + " కేలరీలు";
-    o.gain2.textContent = r10(tdee + 500) + " కేలరీలు";
-    o.prot.textContent = Math.round(r.protLo) + " నుంచి " + Math.round(r.protHi) + " గ్రాములు";
-    o.tip.textContent = "మీ శరీరం విశ్రాంతిలోనే రోజుకు దాదాపు " + r10(bmr) + " కేలరీలు వాడుతుంది (BMR). బరువు తగ్గాలంటే తినడం తగ్గించడంతో పాటు నడక పెంచడం మేలు. రోజుకు " + floor + " కేలరీల కంటే తక్కువ తినడం డాక్టర్ సలహా లేకుండా చేయకండి.";
+    o.gain1.textContent = r10(tdee + 250) + " kcal";
+    o.gain2.textContent = r10(tdee + 500) + " kcal";
+    o.prot.textContent = Math.round(r.protLo) + " to " + Math.round(r.protHi) + " g";
+    o.tip.textContent = "Your body burns about " + r10(bmr) + " kcal/day at rest (BMR). For weight loss, combine modest calorie reduction with daily walking. Never drop below " + floor + " kcal/day without medical advice.";
   }
 
   function bind(sec, kind) {
