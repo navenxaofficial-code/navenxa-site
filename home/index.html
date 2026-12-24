@@ -225,7 +225,8 @@
     .guide-wrap { position: relative; }
 
     /* Latest videos (auto-updated) */
-    .video-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; margin-bottom: 36px; }
+    .video-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-bottom: 36px; }
+    @media (max-width: 900px) { .video-grid { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); } }
     .vcard { overflow: hidden; display: flex; flex-direction: column; transition: transform .25s ease; }
     .vcard:hover { transform: translateY(-6px); }
     .vcard img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; background: #111; }
@@ -238,7 +239,7 @@
     .vtabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
     .vtab { font: inherit; font-size: 14px; font-weight: 600; padding: 8px 18px; border-radius: 999px; cursor: pointer; border: 1px solid var(--edge); background: rgba(255,255,255,0.05); color: var(--muted); transition: all .2s ease; }
     .vtab[aria-pressed="true"] { background: var(--accent); color: #000; border-color: var(--accent); }
-    .video-grid.shorts { grid-template-columns: repeat(auto-fill, minmax(180px, 220px)); }
+    .video-grid.shorts { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
     .video-grid.shorts .vcard img { aspect-ratio: 9 / 16; }
     .video-grid.shorts .vcard h3 { font-size: 17px; }
 
@@ -403,7 +404,8 @@
       .send .btn-row { justify-content: flex-start; }
     }
 
-    .with-rail { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+    /* Single-column full-width flow (OTT removed) */
+    .with-rail { max-width: 1320px !important; margin: 0 auto; padding: 0 24px; }
     .main-col .wrap { max-width: none !important; padding: 0 !important; }
 
     /* Myth vs fact cards */
@@ -496,15 +498,12 @@
     <div class="hero">
       <div class="wrap hero-grid">
         <div>
-          <h1>
-            <span class="dim">సింపుల్‌గా.</span>
-            <span class="dim">సోర్స్‌తో.</span>
-            <span class="lime">తెలుగులో.</span>
-          </h1>
-          <p class="lead">హెల్త్, డబ్బు, టెక్, సైన్స్, రోజువారీ విషయాలు. మనకు ఉపయోగపడేవి సింపుల్ తెలుగులో, సోర్స్‌తో, అప్పుడప్పుడు చిన్న కథలతో చెప్పే వీడియోలు.</p>
+          <span class="eyebrow" id="hero-topic-tag">Curious Question From Our Videos</span>
+          <h1 id="hero-q" style="font-size:clamp(36px,5vw,60px);line-height:1.14;text-transform:none;color:var(--yellow);">Is 10,000 steps a day actually necessary?</h1>
+          <p class="lead">Science-backed answers in simple language, straight from our latest YouTube videos and official sources.</p>
           <div class="btn-row">
-            <a class="btn" href="#videos">వీడియోలు చూడండి</a>
-            <a class="btn ghost" href="https://www.youtube.com/@navenxa?sub_confirmation=1" target="_blank" rel="noopener">YouTube లో Subscribe</a>
+            <a class="btn" id="hero-watch" href="#videos">Watch This Video</a>
+            <button type="button" class="btn ghost" id="hero-next-q">Next Question →</button>
           </div>
         </div>
 
@@ -727,8 +726,43 @@
         if (data && data.channels) {
           dataRef = data;
           renderChannel(active);
+          if (window.__nxSetHeroQuestions) {
+            var qs = [];
+            Object.keys(data.channels).forEach(function (ck) {
+              var ch = data.channels[ck];
+              (ch.items || []).slice(0, 6).forEach(function (v) {
+                if (v.title) qs.push({ q: v.title, url: v.url || "#videos", tag: ch.name || "NAVENXA Video" });
+              });
+            });
+            if (qs.length) window.__nxSetHeroQuestions(qs);
+          }
         } else { fallback(); }
       }).catch(function () { fallback(); });
+
+      (function () {
+        var hq = document.getElementById("hero-q"), tag = document.getElementById("hero-topic-tag"), btn = document.getElementById("hero-watch"), nxt = document.getElementById("hero-next-q");
+        if (!hq) return;
+        var list = [
+          { q: "Is 10,000 steps a day actually necessary, or is 7,000 enough?", url: "https://www.youtube.com/shorts/7NCVQ-wtvAY", tag: "Health & Science" },
+          { q: "Where does Vitamin B12 really come from if plants have zero?", url: "https://www.youtube.com/shorts/jCaDErqmwEw", tag: "Nutrition Fact" },
+          { q: "Why does eye power change in your 20s vs after age 40?", url: "https://www.youtube.com/watch?v=5A1Umun404I", tag: "Body Science" }
+        ];
+        var idx = Math.floor(Math.random() * list.length);
+        function showQ() {
+          var item = list[idx % list.length];
+          hq.textContent = item.q;
+          if (tag) tag.textContent = item.tag;
+          if (btn) btn.href = item.url;
+        }
+        window.__nxSetHeroQuestions = function (arr) {
+          list = arr.concat(list);
+          idx = 0;
+          showQ();
+        };
+        if (nxt) nxt.addEventListener("click", function () { idx = (idx + 1) % list.length; showQ(); });
+        setInterval(function () { idx = (idx + 1) % list.length; showQ(); }, 6000);
+        showQ();
+      })();
     })();
   </script>
 
