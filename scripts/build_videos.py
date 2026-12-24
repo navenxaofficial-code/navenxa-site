@@ -83,7 +83,7 @@ def main():
         try:
             items = parse_entries(fetch_feed(cid))
             longs = [x for x in items if not x["short"]][:3]
-            shorts = [x for x in items if x["short"]][:3]
+            shorts = [x for x in items if x["short"]][:6]
             channels[key] = {"name": label, "url": url, "items": longs + shorts}
             print(f"{label}: {len(longs)} longs, {len(shorts)} shorts")
         except (urllib.error.URLError, TimeoutError, ET.ParseError) as e:
