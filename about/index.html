@@ -23,10 +23,13 @@
     body { background:var(--bg) radial-gradient(ellipse 80% 50% at 50% -10%, rgba(255,122,0,.22), transparent 70%) no-repeat; color:var(--text); font-family:"Inter","Noto Sans Telugu",Arial,sans-serif; line-height:1.6; }
     a { color:inherit; }
     .wrap { max-width:1140px; margin:0 auto; padding:0 20px; }
-    h1 { font-size:clamp(36px,5.2vw,54px); line-height:1.15; margin:34px 0 10px; }
-    h1 span { color:var(--yellow); }
-    .sub { color:var(--muted); font-size:16px; max-width:760px; margin-bottom:24px; }
-    .about-grid { display:grid; grid-template-columns:1.3fr 1fr; gap:24px; padding:28px; border-radius:20px; border:1px solid rgba(255,140,0,.38); background:rgba(255,255,255,.045); margin-bottom:34px; }
+    .hero-banner { position:relative; margin:28px 0 20px; padding:34px 30px; border-radius:20px; border:1px solid rgba(255,140,0,.32); background:linear-gradient(95deg, rgba(20,22,27,.93) 0%, rgba(20,22,27,.78) 52%, rgba(20,22,27,.30) 100%), url('/assets/nutrition-hero-bg.jpg') right center / cover no-repeat; overflow:hidden; box-shadow:0 16px 40px rgba(0,0,0,.35); }
+    .hero-banner h1 { font-size:clamp(40px,6vw,62px); line-height:1.15; margin:0 0 12px; text-shadow:0 2px 12px rgba(0,0,0,.55); }
+    .hero-banner h1 span { color:var(--yellow); }
+    .hero-banner .sub { color:rgba(255,255,255,.86); font-size:16px; max-width:620px; margin:0; text-shadow:0 1px 8px rgba(0,0,0,.6); }
+    @media(max-width:640px){ .hero-banner { padding:24px 18px; background:linear-gradient(180deg, rgba(20,22,27,.90) 0%, rgba(20,22,27,.78) 65%, rgba(20,22,27,.55) 100%), url('/assets/nutrition-hero-bg.jpg') right center / cover no-repeat; } }
+    .sub { color:var(--muted); font-size:16px; max-width:760px; margin-bottom:20px; }
+    .about-grid { display:grid; grid-template-columns:1.3fr 1fr; gap:24px; padding:28px; border-radius:20px; border:1px solid rgba(255,140,0,.38); background:rgba(255,255,255,.045); margin-bottom:24px; }
     .about-grid h2 { font-size:23px; margin-bottom:10px; color:var(--yellow); }
     .about-grid p { color:var(--muted); font-size:15px; margin-bottom:12px; }
     .about-pts { list-style:none; display:flex; flex-direction:column; gap:8px; font-size:14.5px; color:rgba(255,255,255,.86); }
@@ -64,8 +67,10 @@
     </div>
   </header>
   <main class="wrap">
-    <h1>About <span>NAVENXA</span></h1>
-    <p class="sub">Science-backed nutrition, personal finance, tech, and everyday facts explained simply with official sources.</p>
+    <section class="hero-banner" aria-label="About Overview">
+      <h1>About <span>NAVENXA</span></h1>
+      <p class="sub">Science-backed nutrition, personal finance, tech, and everyday facts explained simply with official sources.</p>
+    </section>
 
     <section class="about-grid glass" aria-labelledby="ab-h">
       <div>
