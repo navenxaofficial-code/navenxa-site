@@ -40,7 +40,8 @@ pages = [
     {"t": "BMI & Daily Calories", "u": "/#health", "d": "Calculate your BMI, daily calorie needs, and protein target.", "k": "bmi calorie calories కేలరీలు బరువు weight diet డైట్ ప్రోటీన్"},
     {"t": "2027 Calendar & Holidays", "u": "/calendar/", "d": "AP, Telangana, and Central Government holidays and long weekends.", "k": "calendar holiday holidays క్యాలెండర్ సెలవు సెలవులు హాలిడే పండగ 2027"},
     {"t": "Myth vs Fact Quiz", "u": "/home/#facts", "d": "Quick myth-vs-fact quiz on everyday health and science topics.", "k": "quiz myth fact క్విజ్ నిజమా"},
-    {"t": "Online Fraud & Safety Tips", "u": "/home/#guard", "d": "How to spot fake messages and scam links. Cyber Crime 1930.", "k": "fraud scam fake otp cyber మోసం ఫేక్ సైబర్ లింక్"},
+    {"t": "Online Fraud & Safety Tips", "u": "/about/#guard", "d": "How to spot fake messages and scam links. Cyber Crime 1930.", "k": "fraud scam fake otp cyber మోసం ఫేక్ సైబర్ లింక్"},
+    {"t": "About NAVENXA", "u": "/about/", "d": "About Venkat Narla, official sources, YouTube channels, and online scam safety.", "k": "about navenxa venkat narla subscribe"},
     {"t": "Suggest a Video Topic", "u": "/home/#send", "d": "Send your question or video topic directly to us.", "k": "contact request topic suggest పంపండి అడగండి కాంటాక్ట్"},
     {"t": "YouTube Channel", "u": "https://www.youtube.com/@navenxa?sub_confirmation=1", "d": "Subscribe to learn something new every week.", "k": "youtube subscribe channel యూట్యూబ్ సబ్‌స్క్రైబ్"},
     {"t": "Instagram", "u": "https://www.instagram.com/navenxaofficial/", "d": "Reels and quick tips on @navenxaofficial.", "k": "instagram reels ఇన్‌స్టాగ్రామ్ insta"},
@@ -78,8 +79,9 @@ for obj in re.findall(r"\{(.*?)\}", cm.group(1), re.S):
                   "u": "/home/" + link if link.startswith("#") else link})
 
 # Safety tips
+about_page = read("about/index.html")
 tips = []
-gm = re.search(r'<section[^>]*id="guard".*?</section>', home, re.S).group(0)
+gm = re.search(r'<section[^>]*id="guard".*?</section>', about_page, re.S).group(0)
 for h, p in re.findall(r"<li><strong>(.*?)</strong><span>(.*?)</span></li>", gm, re.S):
     tips.append({"t": text(h), "a": text(p)})
 tips.append({"t": "మోసం జరిగితే వెంటనే 1930 కి కాల్ చేయండి",
