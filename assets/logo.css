@@ -33,7 +33,7 @@ header .wrap { max-width: none !important; width: 100% !important; margin: 0 aut
 header nav { margin-left: auto !important; display: flex !important; align-items: center !important; gap: 20px !important; flex-wrap: nowrap !important; }
 header nav a { margin: 0 !important; font-size: 16.5px !important; font-weight: 600 !important; line-height: 1.2 !important; white-space: nowrap !important; text-decoration: none !important; color: rgba(255,255,255,.76) !important; }
 header nav a:hover, header nav a[aria-current="page"] { color: #FFD23F !important; }
-.nx-head-right { margin-left: 16px !important; }
+header .nx-head-right { margin-left: 18px !important; }
 @media (max-width: 1060px) {
   header .wrap { flex-wrap: wrap !important; gap: 12px !important; }
   header nav { margin-left: 0 !important; flex-wrap: wrap !important; gap: 10px 14px !important; }
