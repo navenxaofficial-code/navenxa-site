@@ -39,7 +39,6 @@ pages = [
     {"t": "Bangalore Travel Explorer", "u": "/travel/", "d": "Bengaluru city attractions and verified road-trip destinations within 200 km across Karnataka, Tamil Nadu & Andhra Pradesh.", "k": "bangalore bengaluru travel explorer road trip nandi hills mysuru lepakshi hogenakkal budget itinerary map"},
     {"t": "BMI & Daily Calories", "u": "/#health", "d": "Calculate your BMI, daily calorie needs, and protein target.", "k": "bmi calorie calories కేలరీలు బరువు weight diet డైట్ ప్రోటీన్"},
     {"t": "2027 Calendar & Holidays", "u": "/calendar/", "d": "AP, Telangana, and Central Government holidays and long weekends.", "k": "calendar holiday holidays క్యాలెండర్ సెలవు సెలవులు హాలిడే పండగ 2027"},
-    {"t": "Buy vs Rent House Calculator", "u": "/home/#calc", "d": "Rent vs EMI calculator and interactive comparison.", "k": "rent buy house home అద్దె ఇల్లు ఫ్లాట్ కొనాలా sip"},
     {"t": "Myth vs Fact Quiz", "u": "/home/#facts", "d": "Quick myth-vs-fact quiz on everyday health and science topics.", "k": "quiz myth fact క్విజ్ నిజమా"},
     {"t": "Online Fraud & Safety Tips", "u": "/home/#guard", "d": "How to spot fake messages and scam links. Cyber Crime 1930.", "k": "fraud scam fake otp cyber మోసం ఫేక్ సైబర్ లింక్"},
     {"t": "Suggest a Video Topic", "u": "/home/#send", "d": "Send your question or video topic directly to us.", "k": "contact request topic suggest పంపండి అడగండి కాంటాక్ట్"},

@@ -575,54 +575,6 @@
       </div>
     </section>
 
-    <section id="calc">
-      <div class="wrap">
-        <h2>ఇల్లు కొనాలా? అద్దెకి ఉండాలా?</h2>
-        <p class="meta sec-sub">మీ నంబర్లు మార్చి చూడండి. మొదట ఉన్నవి మా తులసి, డాలీ వీడియోలోని లెక్కలు: ₹1 కోటి ఫ్లాట్, 20 ఏళ్ళు.</p>
-        <div class="calc glass">
-          <form class="calc-in" id="calc-form" onsubmit="return false;">
-            <label>ఫ్లాట్ ధర (లక్షల్లో)<input type="number" name="price" value="100" min="5" step="1" inputmode="decimal"></label>
-            <label>డౌన్ పేమెంట్ (%)<input type="number" name="down" value="20" min="0" max="90" step="1" inputmode="decimal"></label>
-            <label>లోన్ వడ్డీ (% ఏడాదికి)<input type="number" name="rate" value="8.5" min="1" max="20" step="0.05" inputmode="decimal"></label>
-            <label>లోన్ ఏళ్ళు<input type="number" name="years" value="20" min="1" max="30" step="1" inputmode="numeric"></label>
-            <label>అదే ఇంటి నెల అద్దె (₹)<input type="number" name="rent" value="25000" min="0" step="500" inputmode="numeric"></label>
-            <label>నెల జీతం (₹, ఆప్షనల్)<input type="number" name="salary" value="" min="0" step="1000" inputmode="numeric" placeholder="ఉదా: 140000"></label>
-            <details class="calc-more">
-              <summary>ఇంకా అంచనాలు మార్చాలా?</summary>
-              <div class="calc-more-grid">
-                <label>అద్దె పెరుగుదల (% ఏడాదికి)<input type="number" name="rentUp" value="5" min="0" max="20" step="0.5" inputmode="decimal"></label>
-                <label>ఫ్లాట్ ధర పెరుగుదల (% ఏడాదికి)<input type="number" name="appr" value="6" min="0" max="20" step="0.5" inputmode="decimal"></label>
-                <label>SIP రిటర్న్ (% ఏడాదికి)<input type="number" name="sip" value="11" min="0" max="20" step="0.5" inputmode="decimal"></label>
-                <label>రిజిస్ట్రేషన్, ఇంటీరియర్స్ (% ధరలో)<input type="number" name="costs" value="7" min="0" max="20" step="0.5" inputmode="decimal"></label>
-              </div>
-            </details>
-          </form>
-          <div class="calc-out" aria-live="polite">
-            <div class="calc-row"><span>నెల EMI</span><strong id="c-emi"></strong></div>
-            <p class="calc-note" id="c-salary"></p>
-            <div class="calc-row"><span>బ్యాంక్‌కి కట్టే మొత్తం వడ్డీ</span><strong id="c-int"></strong></div>
-            <div class="calc-vs">
-              <div class="calc-card buy">
-                <span class="calc-who">కొంటే (<span class="c-y"></span> ఏళ్ళ తర్వాత)</span>
-                <strong id="c-buy"></strong>
-                <span class="calc-small">సొంత ఇంటి విలువ, లోన్ పూర్తి</span>
-              </div>
-              <div class="calc-card rent">
-                <span class="calc-who">అద్దెకి ఉండి SIP చేస్తే</span>
-                <strong id="c-rent"></strong>
-                <span class="calc-small">మిగిలిన ప్రతి రూపాయి SIP లో పెడితే</span>
-              </div>
-            </div>
-            <p class="calc-note warn" id="c-real"></p>
-            <p class="calc-note" id="c-rule"></p>
-            <a class="fwd-link" href="https://www.youtube.com/@navenxa/videos" target="_blank" rel="noopener">ఈ లెక్క వెనక కథ: తులసి vs డాలీ వీడియో</a>
-            <a class="calc-all" href="/calculators/">ఇంకా కాలిక్యులేటర్లు: లోన్ EMI, FD, RD, SIP, PPF</a>
-          </div>
-        </div>
-        <p class="disclaimer">ఇది అంచనా మాత్రమే. వడ్డీ, ధరలు, రిటర్న్స్ మారుతుంటాయి. పెద్ద నిర్ణయం తీసుకునే ముందు ఆర్థిక నిపుణుడిని సంప్రదించండి.</p>
-      </div>
-    </section>
-
     <section id="facts">
       <div class="wrap">
         <h2>నిజమా? కాదా? చిన్న క్విజ్</h2>
@@ -828,7 +780,7 @@
     (function () {
       var items = [
         { claim: "రోజుకు ఎన్ని అడుగులు నడిస్తే సరిపోతుంది?", stamp: "హెల్త్", fact: "10,000 అనే నంబర్ 1965 లో జపాన్‌లో ఒక మార్కెటింగ్ నుంచి వచ్చింది. స్టడీల ప్రకారం రోజుకు 6,000 నుంచి 7,500 అడుగులకే మంచి లాభం ఉంటుంది.", link: "https://www.youtube.com/shorts/7NCVQ-wtvAY" },
-        { claim: "₹1 కోటి ఫ్లాట్ కొనాలా? అద్దెకి ఉండి SIP చేయాలా?", stamp: "డబ్బు", fact: "తులసి, డాలీ కథలో 20 ఏళ్ళ లెక్క: ఫ్లాట్ విలువ ₹3.21 కోట్లు. అద్దెకి ఉండి క్రమంగా SIP చేస్తే ₹5.48 కోట్లు. గెలిపించేది క్రమశిక్షణ.", link: "#calc" },
+        { claim: "₹1 కోటి ఫ్లాట్ కొనాలా? అద్దెకి ఉండి SIP చేయాలా?", stamp: "డబ్బు", fact: "తులసి, డాలీ కథలో 20 ఏళ్ళ లెక్క: ఫ్లాట్ విలువ ₹3.21 కోట్లు. అద్దెకి ఉండి క్రమంగా SIP చేస్తే ₹5.48 కోట్లు. గెలిపించేది క్రమశిక్షణ.", link: "/calculators/#emi" },
         { claim: "వయసు పెరిగే కొద్దీ కంటి పవర్ ఎందుకు మారుతుంది?", stamp: "సైన్స్", fact: "టీనేజ్‌లో కనుగుడ్డు పెరగడం వల్ల మైనస్ పవర్ వస్తుంది. 40 దాటాక కంటి లెన్స్ గట్టిపడి దగ్గరి అక్షరాలు మసకబారుతాయి.", link: "https://www.youtube.com/watch?v=5A1Umun404I" },
         { claim: "బి12 అసలు ఎక్కడి నుంచి వస్తుంది?", stamp: "హెల్త్", fact: "బి12 ని మొక్కలు కాదు, బ్యాక్టీరియా తయారు చేస్తాయి. అందుకే శాకాహారులకు పాలు, పెరుగు ముఖ్యం.", link: "https://www.youtube.com/shorts/jCaDErqmwEw" }
       ];
@@ -866,7 +818,7 @@
           link: "https://www.youtube.com/@navenxa/shorts" },
         { claim: "అద్దెకి ఉండటం అంటే డబ్బు వృథా", verdict: "సగం నిజం", half: true,
           fact: "అద్దెకి ఉండి మిగిలిన డబ్బు క్రమంగా SIP చేస్తే లెక్కలో గెలవొచ్చు. కానీ ఆ డబ్బు ఖర్చు పెట్టేస్తే సొంత ఇల్లే మేలు. గెలిపించేది క్రమశిక్షణ. కింద కాలిక్యులేటర్‌లో చూడండి.",
-          link: "#calc" }
+          link: "/calculators/#emi" }
       ];
       var grid = document.getElementById("mf-grid");
       if (!grid) return;
