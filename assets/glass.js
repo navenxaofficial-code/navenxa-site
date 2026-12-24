@@ -54,6 +54,40 @@
       ts.src = "/assets/translate.js";
       document.head.appendChild(ts);
     }
+    bindAbout();
+  }
+
+  function bindAbout() {
+    if (document.getElementById("nx-about-dlg")) return;
+    var dlg = document.createElement("dialog");
+    dlg.id = "nx-about-dlg";
+    dlg.setAttribute("aria-labelledby", "nx-about-h");
+    dlg.style.cssText = "margin:auto;max-width:560px;width:calc(100% - 32px);border:1px solid rgba(255,140,0,.45);border-radius:20px;background:#191c23;color:#fff;padding:24px 24px 22px;box-shadow:0 24px 60px rgba(0,0,0,.65);font-family:Inter,'Noto Sans Telugu',Arial,sans-serif;";
+    dlg.innerHTML =
+      '<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;">' +
+      '<h2 id="nx-about-h" style="font-size:22px;margin:0;color:#FFD23F;">About NAVENXA</h2>' +
+      '<button type="button" id="nx-about-x" aria-label="Close" style="background:rgba(255,255,255,.1);color:#fff;border:0;width:32px;height:32px;border-radius:50%;font-size:18px;cursor:pointer;line-height:1;">×</button>' +
+      '</div>' +
+      '<p style="color:rgba(255,255,255,.82);font-size:15px;line-height:1.6;margin:0 0 12px;">NAVENXA is an educational platform by Venkat Narla delivering science-backed nutrition, personal finance, tech, and everyday facts in simple language with verified sources.</p>' +
+      '<ul style="margin:0 0 16px 18px;color:rgba(255,255,255,.78);font-size:14px;line-height:1.6;">' +
+      '<li>Nutrition values sourced from IFCT 2017 (NIN), ICMR-NIN &amp; USDA FoodData Central.</li>' +
+      '<li>Weekly Shorts &amp; deep-dive YouTube videos with source links in every description.</li>' +
+      '</ul>' +
+      '<div style="display:flex;flex-wrap:wrap;gap:10px;">' +
+      '<a href="https://www.youtube.com/@navenxa?sub_confirmation=1" target="_blank" rel="noopener" style="padding:10px 16px;border-radius:12px;background:#FF0000;color:#fff;font-weight:700;font-size:14px;text-decoration:none;">Subscribe @navenxa</a>' +
+      '<a href="https://www.youtube.com/@NavenxaStories?sub_confirmation=1" target="_blank" rel="noopener" style="padding:10px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;font-weight:700;font-size:14px;text-decoration:none;">Subscribe @NavenxaStories</a>' +
+      '<a href="https://www.instagram.com/navenxaofficial/" target="_blank" rel="noopener" style="padding:10px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;font-weight:700;font-size:14px;text-decoration:none;">Instagram</a>' +
+      '<a href="/home/#send" style="padding:10px 16px;border-radius:12px;border:1px solid rgba(255,140,0,.5);background:rgba(255,140,0,.14);color:#FFD23F;font-weight:700;font-size:14px;text-decoration:none;">Suggest a Topic →</a>' +
+      '</div>';
+    document.body.appendChild(dlg);
+    dlg.querySelector("#nx-about-x").addEventListener("click", function () { dlg.close(); });
+    dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest('a[href$="#about-subscribe"], a[href="#about"], a[data-nx-about]');
+      if (!a) return;
+      e.preventDefault();
+      if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
+    });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build); else build();
   window.addEventListener("storage", function (e) { if (e.key === KEY) set(e.newValue === "clear" ? "clear" : "tinted"); });
