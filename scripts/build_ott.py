@@ -261,6 +261,7 @@ def write_sitemap(today):
     xml = f"""<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>{SITE}/</loc><lastmod>{d}</lastmod></url>
+  <url><loc>{SITE}/home/</loc><lastmod>{d}</lastmod></url>
   <url><loc>{SITE}/ott/</loc><lastmod>{d}</lastmod><changefreq>daily</changefreq></url>
   <url><loc>{SITE}/calculators/</loc><lastmod>{d}</lastmod></url>
   <url><loc>{SITE}/food/</loc><lastmod>{d}</lastmod></url>

@@ -29,7 +29,7 @@ def js_field(obj, name):
     return m.group(1) if m else ""
 
 
-home = read("index.html")
+home = read("home/index.html")
 
 pages = [
     {"t": "హోమ్ పేజీ", "u": "/", "d": "హెల్త్, డబ్బు, టెక్, సైన్స్, రోజువారీ విషయాలు సింపుల్ తెలుగులో.", "k": "home navenxa హోమ్ వెబ్‌సైట్"},
