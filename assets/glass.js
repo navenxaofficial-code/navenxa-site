@@ -54,11 +54,14 @@
       ts.src = "/assets/translate.js";
       document.head.appendChild(ts);
     }
-    bindAbout();
   }
 
   function bindAbout() {
     if (document.getElementById("nx-about-dlg")) return;
+    if (!document.body) return;
+    var st = document.createElement("style");
+    st.textContent = "#nx-about-dlg::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(4px);}";
+    document.head.appendChild(st);
     var dlg = document.createElement("dialog");
     dlg.id = "nx-about-dlg";
     dlg.setAttribute("aria-labelledby", "nx-about-h");
@@ -82,13 +85,24 @@
     document.body.appendChild(dlg);
     dlg.querySelector("#nx-about-x").addEventListener("click", function () { dlg.close(); });
     dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
-    document.addEventListener("click", function (e) {
-      var a = e.target.closest('a[href$="#about-subscribe"], a[href="#about"], a[data-nx-about]');
-      if (!a) return;
-      e.preventDefault();
-      if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
-    });
   }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build); else build();
+
+  window.nxOpenAbout = function () {
+    bindAbout();
+    var dlg = document.getElementById("nx-about-dlg");
+    if (!dlg) return;
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
+  };
+
+  document.addEventListener("click", function (e) {
+    var el = e.target && e.target.nodeType === 1 ? e.target : e.target && e.target.parentElement;
+    var a = el && el.closest ? el.closest('a[href$="#about-subscribe"], a[href="#about"], a[data-nx-about]') : null;
+    if (!a) return;
+    e.preventDefault();
+    window.nxOpenAbout();
+  });
+
+  function initAll() { build(); bindAbout(); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initAll); else initAll();
   window.addEventListener("storage", function (e) { if (e.key === KEY) set(e.newValue === "clear" ? "clear" : "tinted"); });
 })();
