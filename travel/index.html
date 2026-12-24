@@ -221,6 +221,7 @@
         </select>
         <select id="it-anchor" aria-label="Primary Destination"></select>
         <button type="button" class="btn-pri" id="it-go">Generate Itinerary</button>
+        <button type="button" class="btn-pri" id="it-wa" style="background:#25D366;color:#000;">Share Trip on WhatsApp</button>
       </div>
       <div id="it-out"></div>
     </section>
@@ -631,6 +632,11 @@
         }).join("");
       }
       document.getElementById("it-go").addEventListener("click", buildItinerary);
+      document.getElementById("it-wa").addEventListener("click", function () {
+        var out = document.getElementById("it-out");
+        var txt = "*NAVENXA Bangalore Trip Itinerary*\n" + (out ? out.innerText.replace(/\n{3,}/g, "\n\n").trim() : "") + "\n\nExplore: https://navenxa.com/travel/";
+        window.open("https://wa.me/?text=" + encodeURIComponent(txt.slice(0, 1800)), "_blank", "noopener");
+      });
       itSel.addEventListener("change", buildItinerary);
 
       // Route Optimizer (Nearest-Neighbor + OSRM Multi-Stop Route + Polyline)

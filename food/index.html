@@ -144,7 +144,25 @@
     .hc-tip:empty { display:none; }
     .hc-how { margin-top:14px; font-size:14px; color:var(--muted); max-width:80ch; }
     .hc-how a { color:var(--accent); }
-    @media (max-width:820px) { .hc-box { grid-template-columns:1fr; } }
+    .chk-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .chk-q { padding:11px 13px; border-radius:12px; border:1px solid var(--edge); background:rgba(0,0,0,.25); display:flex; justify-content:space-between; align-items:center; gap:10px; font-size:14px; }
+    .chk-q button { font:inherit; font-size:13px; font-weight:700; padding:6px 13px; border-radius:999px; border:1px solid var(--edge); background:rgba(255,255,255,.06); color:var(--muted); cursor:pointer; }
+    .chk-q button[aria-pressed="true"] { background:var(--veg); border-color:var(--veg); color:#000; }
+    .chk-res { display:flex; flex-direction:column; gap:8px; }
+    .chk-badge { padding:9px 12px; border-radius:10px; font-size:13.5px; border-left:3px solid var(--veg); background:rgba(47,191,113,.1); }
+    .chk-badge.warn { border-left-color:var(--accent); background:rgba(255,140,0,.1); }
+    .por-bar { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin:10px 0 6px; }
+    .por-toggle { display:inline-flex; gap:4px; padding:3px; border-radius:999px; border:1px solid var(--edge); background:rgba(255,255,255,.04); }
+    .por-toggle button { font:inherit; font-size:13px; font-weight:700; padding:6px 14px; border-radius:999px; border:0; background:none; color:var(--muted); cursor:pointer; }
+    .por-toggle button[aria-pressed="true"] { background:var(--yellow); color:#000; }
+    .combo-bar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:8px 0 4px; }
+    .combo-bar span { font-size:12.5px; color:var(--muted); font-weight:600; }
+    .combo-bar button { font:inherit; font-size:13px; font-weight:600; padding:5px 12px; border-radius:999px; cursor:pointer; border:1px solid rgba(47,191,113,.45); background:rgba(47,191,113,.08); color:#6ce6a5; }
+    .combo-bar button[aria-pressed="true"] { background:var(--veg); color:#000; }
+    .combo-tip { font-size:13.5px; color:#6ce6a5; background:rgba(47,191,113,.1); border-left:3px solid var(--veg); padding:8px 12px; border-radius:0 10px 10px 0; margin:6px 0 10px; }
+    .combo-tip:empty { display:none; }
+    .budget-tag { font-size:12.5px; font-weight:700; color:var(--yellow); background:rgba(255,210,63,.1); border:1px solid rgba(255,210,63,.35); border-radius:8px; padding:4px 9px; align-self:flex-start; }
+    @media (max-width:820px) { .hc-box, .chk-grid { grid-template-columns:1fr; } }
     @media (max-width:520px) { .hc { padding:16px; } .hc-box form { grid-template-columns:1fr; } .hc-row { flex-direction:column; gap:2px; } .hc-row strong { text-align:left; } }
   </style>
 </head>
@@ -167,6 +185,7 @@
       <div class="hc-tabs" role="group" aria-label="Calculator">
         <button type="button" data-t="cal" aria-pressed="true">Daily Calories</button>
         <button type="button" data-t="bmi" aria-pressed="false">BMI</button>
+        <button type="button" data-t="chk" aria-pressed="false">60s Nutrition Check</button>
       </div>
       <div class="hc-box" data-hc="cal" id="hc-cal">
         <form>
@@ -207,6 +226,15 @@
           <p class="hc-tip" data-o="tip"></p>
         </div>
       </div>
+      <div class="hc-box" data-hc="chk" id="hc-chk" hidden>
+        <div class="chk-grid" id="chk-qs">
+          <div class="chk-q"><span>Do you eat dairy (milk/curd/paneer) or eggs daily?</span><button type="button" data-cq="b12" aria-pressed="false">No</button></div>
+          <div class="chk-q"><span>Do you get 15+ min morning sunlight 4+ days/week?</span><button type="button" data-cq="vitd" aria-pressed="false">No</button></div>
+          <div class="chk-q"><span>Do you eat greens, dals, or iron-rich foods with Vit C?</span><button type="button" data-cq="iron" aria-pressed="false">No</button></div>
+          <div class="chk-q"><span>Do you include a clear protein source in every meal?</span><button type="button" data-cq="prot" aria-pressed="false">No</button></div>
+        </div>
+        <div class="chk-res" id="chk-out" aria-live="polite"></div>
+      </div>
       <p class="hc-how">Formulas and cut-offs are explained on the <a href="/calculators/#cal">Calculators page</a> (Mifflin-St Jeor equation, India BMI cut-offs 23/25, ICMR-NIN protein). Consult a doctor or dietitian if you have diabetes, BP, or thyroid conditions. <a href="#list">Jump to food list</a></p>
     </section>
 
@@ -232,8 +260,24 @@
       <button type="button" data-s="b12" aria-pressed="false">High B12</button>
       <button type="button" data-s="low" aria-pressed="false">Low Calorie</button>
       <button type="button" data-s="gl" aria-pressed="false">Low GL (Sugar Friendly)</button>
+      <button type="button" data-s="budget" aria-pressed="false">Best Protein per ₹10</button>
     </div>
-    <p class="per">All values are per 100 g, raw (before cooking).</p>
+    <div class="combo-bar" role="group" aria-label="Quick Health Combos">
+      <span>Health Combos:</span>
+      <button type="button" data-cb="" aria-pressed="true">All Foods</button>
+      <button type="button" data-cb="ironvitc" aria-pressed="false">Iron + Vit C Boost</button>
+      <button type="button" data-cb="b12" aria-pressed="false">Veg B12 Sources</button>
+      <button type="button" data-cb="lowgi" aria-pressed="false">Diabetes Friendly (Low GL)</button>
+      <button type="button" data-cb="gut" aria-pressed="false">Gentle Gut / Easy Digest</button>
+    </div>
+    <div class="combo-tip" id="combo-tip" aria-live="polite"></div>
+    <div class="por-bar">
+      <p class="per" id="per-txt">All values are per 100 g, raw (before cooking).</p>
+      <div class="por-toggle" role="group" aria-label="Serving unit">
+        <button type="button" data-u="100g" aria-pressed="true">Per 100g Raw</button>
+        <button type="button" data-u="serving" aria-pressed="false">Per Serving (Katori / Piece)</button>
+      </div>
+    </div>
     <div id="list" aria-live="polite"></div>
 
     <section class="cmp" aria-labelledby="cmp-title">
@@ -263,7 +307,26 @@
       var GROUPS = { grain:"Grains & Flours", pulse:"Pulses & Legumes", vegetable:"Vegetables", leafy:"Leafy Greens", fruit:"Fruits", nut:"Nuts & Seeds", dairy:"Dairy", egg:"Eggs", chicken:"Chicken", mutton:"Mutton", fish:"Fish" };
       var LBL = { protein:"Protein", carbs:"Carbs", fat:"Fat", fiber:"Fiber", calcium:"Calcium", iron:"Iron", vitc:"Vitamin C", b12:"B12" };
       var UNIT = { protein:"g", carbs:"g", fat:"g", fiber:"g", calcium:"mg", iron:"mg", vitc:"mg", b12:"mcg" };
-      var kind = "veg", sort = "", q = "";
+      var kind = "veg", sort = "", q = "", unitMode = "100g", combo = "";
+      var PRICE_KG = {
+        "Whole egg, raw": 140, "Chicken breast, skinless": 320, "Chicken leg, meat only": 260, "Chicken liver": 220,
+        "Paneer (homemade/fresh)": 420, "Cow milk, whole": 65, "Curd / yogurt (whole milk)": 90,
+        "Toor dal (red gram), raw": 160, "Moong dal (green gram), raw": 145, "Bengal gram (chana dal), raw": 115,
+        "Chickpeas (kabuli chana), raw": 135, "Rajma (kidney beans), raw": 150, "Peanuts, raw": 160,
+        "Ragi (finger millet), raw": 65, "Oats, raw": 180, "Whole wheat flour (atta)": 50, "White rice, raw": 65,
+        "Almonds": 850, "Walnuts": 1100, "Sesame seeds": 220, "Carp (rohu, katla type)": 280, "Tilapia": 240, "Mutton (goat meat)": 800
+      };
+      function protPer10(f) {
+        var pk = PRICE_KG[f.en];
+        if (!pk || !f.protein) return 0;
+        return (f.protein * 100) / pk;
+      }
+      var COMBO_TIPS = {
+        ironvitc: "Tip: Pair iron-rich dals, spinach, and ragi with Vitamin C foods (guava, lemon, amla) to boost iron absorption up to 3x.",
+        b12: "Tip: Plant foods contain zero B12. Vegetarians rely on milk, curd, and paneer for daily Vitamin B12.",
+        lowgi: "Tip: Foods with Glycemic Load (GL) of 10 or below cause minimal blood sugar spikes per serving.",
+        gut: "Tip: Gentle, low-fat, balanced-fiber foods that are easy on digestion and help reduce acidity and bloating."
+      };
       var LV = { lo:"Low", mid:"Medium", hiq:"High" };
       var VERD = { lo:"Minimal blood sugar spike", mid:"Eat in moderation", hiq:"Keep portions small; watch blood sugar" };
       function giC(v) { return v <= 55 ? "lo" : v < 70 ? "mid" : "hiq"; }
@@ -272,15 +335,21 @@
       function esc(t) { var d = document.createElement("div"); d.textContent = t; return d.innerHTML; }
       function f1(v) { return v >= 100 ? Math.round(v) : (Math.round(v * 10) / 10); }
       function card(f, rank) {
-        var hi = sort && sort !== "low" && sort !== "gl" ? sort : "";
+        var svG = f.por ? f.por[1] : (f.sv ? f.sv[1] : 100);
+        var scale = unitMode === "serving" ? (svG / 100) : 1;
+        var svLbl = unitMode === "serving" ? ((f.por ? f.por[0] : f.sv[0]) + " (" + svG + " g)") : "100 g";
+        var hi = sort && sort !== "low" && sort !== "gl" && sort !== "budget" ? sort : "";
         var mac = ["protein","carbs","fat","fiber"].map(function (k) {
-          return '<div' + (hi === k ? ' class="hi"' : '') + '><span>' + LBL[k] + '</span><b>' + f1(f[k]) + ' g</b></div>';
+          return '<div' + (hi === k ? ' class="hi"' : '') + '><span>' + LBL[k] + '</span><b>' + f1(f[k] * scale) + ' g</b></div>';
         }).join("");
         var mins = ["iron","calcium","vitc","b12"].map(function (k) {
-          return '<span' + (hi === k ? ' class="hi"' : '') + '>' + LBL[k] + ' <b>' + f1(f[k]) + ' ' + UNIT[k] + '</b></span>';
+          return '<span' + (hi === k ? ' class="hi"' : '') + '>' + LBL[k] + ' <b>' + f1(f[k] * scale) + ' ' + UNIT[k] + '</b></span>';
         }).join("");
         var por = "";
-        if (f.por) { var g = f.por[1] / 100; por = '<div class="por">' + esc(f.por[0]) + ' (' + f.por[1] + ' g): ' + Math.round(f.kcal * g) + ' kcal, ' + f1(f.protein * g) + ' g protein</div>'; }
+        if (unitMode === "100g" && f.por) { var g = f.por[1] / 100; por = '<div class="por">' + esc(f.por[0]) + ' (' + f.por[1] + ' g): ' + Math.round(f.kcal * g) + ' kcal, ' + f1(f.protein * g) + ' g protein</div>'; }
+        else if (unitMode === "serving") { por = '<div class="por">Showing nutrition for: <b>' + esc(svLbl) + '</b></div>'; }
+        var p10 = protPer10(f);
+        var budg = p10 > 0 && (sort === "budget" || p10 >= 8) ? '<div class="budget-tag">~' + f1(p10) + ' g protein / ₹10 (est.)</div>' : "";
         var gi = "";
         if (f.nocarb) gi = '<div class="gi"><span class="lo">Virtually Zero Carbs</span><small>GI/GL not applicable; does not raise blood sugar</small></div>';
         else {
@@ -292,19 +361,33 @@
           if (c) gi += '<div class="verdict ' + c + '">' + VERD[c] + '</div>';
         }
         return '<article class="card">' + (rank ? '<span class="rank">#' + rank + '</span>' : '') +
-          '<div class="top"><h3>' + esc(f.en) + '<span class="en">' + esc(f.te) + '</span></h3><div class="kcal"><strong>' + Math.round(f.kcal) + '</strong><small>kcal</small></div></div>' +
-          '<div class="macros">' + mac + '</div><div class="mins">' + mins + '</div>' + gi + por + '</article>';
+          '<div class="top"><h3>' + esc(f.en) + '<span class="en">' + esc(f.te) + '</span></h3><div class="kcal"><strong>' + Math.round(f.kcal * scale) + '</strong><small>kcal / ' + (unitMode === "serving" ? "serving" : "100 g") + '</small></div></div>' +
+          '<div class="macros">' + mac + '</div><div class="mins">' + mins + '</div>' + budg + gi + por + '</article>';
+      }
+      function matchCombo(f) {
+        if (!combo) return true;
+        if (combo === "ironvitc") return f.iron >= 2.5 || f.vitc >= 25;
+        if (combo === "b12") return f.cat === "veg" && f.b12 > 0;
+        if (combo === "lowgi") return glv(f) <= 10 || f.nocarb;
+        if (combo === "gut") return f.fat <= 5 && (f.grp === "fruit" || f.grp === "vegetable" || f.grp === "leafy" || f.grp === "grain" || f.en.indexOf("Curd") !== -1);
+        return true;
       }
       function render() {
-        var items = FOODS.filter(function (f) { return f.cat === kind; });
+        var items = FOODS.filter(function (f) { return (combo ? true : f.cat === kind) && matchCombo(f); });
         if (q) {
           var s = q.toLowerCase();
-          items = FOODS.filter(function (f) { return (f.te + " " + f.en).toLowerCase().indexOf(s) !== -1; });
+          items = FOODS.filter(function (f) { return (f.te + " " + f.en).toLowerCase().indexOf(s) !== -1 && matchCombo(f); });
         }
+        document.getElementById("combo-tip").textContent = COMBO_TIPS[combo] || "";
+        document.getElementById("per-txt").textContent = unitMode === "serving" ? "Showing nutrition per typical household serving (katori / cup / piece)." : "All values are per 100 g, raw (before cooking).";
         var box = document.getElementById("list");
         if (!items.length) { box.innerHTML = '<p class="empty">No results for "' + esc(q) + '". Try searching: ragi, spinach, paneer, fish.</p>'; return; }
         if (sort) {
-          items = items.slice().sort(function (a, b) { return sort === "low" ? a.kcal - b.kcal : sort === "gl" ? glv(a) - glv(b) : b[sort] - a[sort]; });
+          items = items.slice().sort(function (a, b) {
+            if (sort === "budget") return protPer10(b) - protPer10(a);
+            return sort === "low" ? a.kcal - b.kcal : sort === "gl" ? glv(a) - glv(b) : b[sort] - a[sort];
+          });
+          if (sort === "budget") items = items.filter(function (f) { return protPer10(f) > 0; });
           box.innerHTML = '<div class="grid">' + items.map(function (f, i) { return card(f, i + 1); }).join("") + '</div>';
           return;
         }
@@ -332,6 +415,20 @@
         });
       });
       document.getElementById("q").addEventListener("input", function (e) { q = e.target.value.trim(); render(); });
+      document.querySelectorAll(".por-toggle button").forEach(function (b) {
+        b.addEventListener("click", function () {
+          unitMode = b.getAttribute("data-u");
+          document.querySelectorAll(".por-toggle button").forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
+          render();
+        });
+      });
+      document.querySelectorAll(".combo-bar button").forEach(function (b) {
+        b.addEventListener("click", function () {
+          combo = b.getAttribute("data-cb");
+          document.querySelectorAll(".combo-bar button").forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
+          render();
+        });
+      });
       render();
 
       var A = document.getElementById("a"), B = document.getElementById("b");
@@ -362,10 +459,35 @@
     document.querySelectorAll(".hc-tabs button").forEach(function (b) {
       b.addEventListener("click", function () {
         document.querySelectorAll(".hc-tabs button").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
-        document.getElementById("hc-cal").hidden = b.getAttribute("data-t") !== "cal";
-        document.getElementById("hc-bmi").hidden = b.getAttribute("data-t") !== "bmi";
+        var t = b.getAttribute("data-t");
+        document.getElementById("hc-cal").hidden = t !== "cal";
+        document.getElementById("hc-bmi").hidden = t !== "bmi";
+        document.getElementById("hc-chk").hidden = t !== "chk";
       });
     });
+    (function () {
+      var qs = document.getElementById("chk-qs"), out = document.getElementById("chk-out");
+      if (!qs || !out) return;
+      var ans = { b12: false, vitd: false, iron: false, prot: false };
+      function drawChk() {
+        var html = "";
+        html += ans.b12 ? '<div class="chk-badge"><b>Vitamin B12:</b> Good! Dairy/eggs help maintain B12 levels.</div>' : '<div class="chk-badge warn"><b>Vitamin B12 Risk:</b> Plant foods have zero B12. Add milk, curd, or paneer daily, or check <a href="https://www.youtube.com/shorts/jCaDErqmwEw" target="_blank" rel="noopener">our B12 Short</a>.</div>';
+        html += ans.vitd ? '<div class="chk-badge"><b>Vitamin D:</b> Great! Regular morning sun supports bone &amp; immunity health.</div>' : '<div class="chk-badge warn"><b>Vitamin D Risk:</b> Low sun exposure is the #1 cause of Vitamin D deficiency in India. Aim for 15-20 min morning sun.</div>';
+        html += ans.iron ? '<div class="chk-badge"><b>Iron Absorption:</b> Good! Pairing greens/dals with Vitamin C boosts absorption.</div>' : '<div class="chk-badge warn"><b>Iron Risk:</b> Try the <b>Iron + Vit C Boost</b> filter below (ragi/spinach/dal + guava/lemon).</div>';
+        html += ans.prot ? '<div class="chk-badge"><b>Protein Intake:</b> Good habit! Spreading protein across meals improves fullness &amp; muscle health.</div>' : '<div class="chk-badge warn"><b>Protein Gap:</b> Use the <b>Best Protein per ₹10</b> filter below to add affordable protein to every meal.</div>';
+        out.innerHTML = html;
+      }
+      qs.addEventListener("click", function (e) {
+        var b = e.target.closest("button[data-cq]");
+        if (!b) return;
+        var k = b.getAttribute("data-cq");
+        ans[k] = !ans[k];
+        b.setAttribute("aria-pressed", ans[k] ? "true" : "false");
+        b.textContent = ans[k] ? "Yes" : "No";
+        drawChk();
+      });
+      drawChk();
+    })();
     function hcHash() {
       var h = location.hash;
       if (h !== "#bmi" && h !== "#health" && h !== "#calories") return;

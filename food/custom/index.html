@@ -286,7 +286,10 @@
       <div class="tt-wrap" id="wk-tt-wrap"><table class="tt-tbl" id="wk-tt"></table></div>
 
       <div style="margin-top:26px;">
-        <h3 style="font-size:19px;margin-bottom:4px;">Consolidated 7-Day Grocery Shopping List (Actual Quantities)</h3>
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:4px;">
+          <h3 style="font-size:19px;">Consolidated 7-Day Grocery Shopping List (Actual Quantities)</h3>
+          <button type="button" class="btn-pri" id="wk-wa-groc" style="background:#25D366;color:#000;">Share Grocery List on WhatsApp</button>
+        </div>
         <p class="panel-lead" style="margin-bottom:8px;">Summed directly from every dish's adjusted ingredient quantities across all 7 days.</p>
         <div class="groc-grid" id="wk-groc"></div>
       </div>
@@ -666,7 +669,18 @@
           }).join("");
           return '<div class="groc-box"><h4>' + esc(c) + '</h4>' + items + '</div>';
         }).join("");
+        window.__nxLastGrocText = "*NAVENXA 7-Day Grocery List (" + people + (people === 1 ? " person" : " people") + ")*\n\n" + Object.keys(cats).sort().map(function (c) {
+          return "*" + c + "*\n" + cats[c].map(function (x) {
+            var qStr = x.total >= 1000 && (x.u === "g" || x.u === "ml") ? (x.total / 1000).toFixed(2).replace(/\.00$/, "") + (x.u === "g" ? " kg" : " L") : Math.round(x.total) + " " + x.u;
+            return "- " + x.name + ": " + qStr;
+          }).join("\n");
+        }).join("\n\n") + "\n\nPlan yours: https://navenxa.com/food/custom/";
       }
+      var waBtn = document.getElementById("wk-wa-groc");
+      if (waBtn) waBtn.addEventListener("click", function () {
+        if (!window.__nxLastGrocText) return;
+        window.open("https://wa.me/?text=" + encodeURIComponent(window.__nxLastGrocText), "_blank", "noopener");
+      });
 
       // Structured Report Builder (Page 1: Timetable with per-meal nutrition | Page 2: Grocery List only)
       function buildReportData() {
