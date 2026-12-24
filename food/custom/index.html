@@ -257,7 +257,6 @@
         <button type="button" class="btn-pri" id="wk-gen">Generate New Weekly Plan</button>
         <button type="button" class="btn-pri" id="wk-pdf" style="background:var(--yellow);">Download PDF</button>
         <button type="button" class="btn-sec" id="wk-print">Print</button>
-        <button type="button" class="btn-sec" id="wk-view-toggle">Cards View</button>
       </div>
 
       <div class="sum-cards" id="wk-summary"></div>
@@ -280,9 +279,7 @@
         </div>
       </div>
 
-      <div class="day-tabs" id="wk-day-tabs" role="group" aria-label="Day view"></div>
       <div class="tt-wrap" id="wk-tt-wrap"><table class="tt-tbl" id="wk-tt"></table></div>
-      <div class="wk-grid" id="wk-out" hidden></div>
 
       <div style="margin-top:26px;">
         <h3 style="font-size:19px;margin-bottom:4px;">Consolidated 7-Day Grocery Shopping List (Actual Quantities)</h3>
@@ -514,7 +511,7 @@
         document.getElementById("wk-state-rule").textContent = "Region: " + st.sub + " · Authentic Lunch Pattern: " + st.lunchRule;
       }
 
-      var wkKind = "both", activeDay = "all", wkSeed = 0, isTableView = true;
+      var wkKind = "both", wkSeed = 0;
 
       function statePool(slotKey) {
         var list = SD.getStateDishes(activeState);
@@ -577,11 +574,6 @@
       }
 
       function renderWeekly() {
-        var btns = [{ k:"all", lbl:"All 7 Days" }].concat(DAYS);
-        document.getElementById("wk-day-tabs").innerHTML = btns.map(function (b) {
-          return '<button type="button" data-day="' + b.k + '" aria-pressed="' + (activeDay === b.k) + '">' + b.lbl + '</button>';
-        }).join("");
-
         var tgtKcal = STATE.dailyCalorieTarget, mTgt = NX.macroTargets(STATE), alloc = NX.mealAllocations(STATE);
         var dTots = WEEK.map(dayTotals);
         var avg = {};
@@ -633,33 +625,17 @@
           return '<div class="bar-row"><div class="bar-top"><span>' + m.lbl + '</span><b>' + f1(avg[m.k]) + ' / ' + m.t + ' ' + m.u + ' (' + pct + '%)</b></div><div class="bar-track"><div class="bar-fill" style="width:' + pct + '%;background:' + m.col + '"></div></div></div>';
         }).join("");
 
+        // Desktop/Mobile 6-column Timetable View with full 5-macro nutrition under every meal (click dish to edit ingredients)
         var q = document.getElementById("wk-q").value.trim().toLowerCase(), goal = document.getElementById("wk-goal").value;
-        var stDishes = SD.getStateDishes(activeState);
-        document.getElementById("wk-out").innerHTML = DAYS.map(function (day, di) {
-          if (activeDay !== "all" && activeDay !== day.k) return "";
-          var dt = dTots[di], row = WEEK[di], diff = Math.round(dt.kcal - tgtKcal);
-          var diffTxt = diff === 0 ? "Exact Target" : (diff < 0 ? "Rem " + Math.abs(diff) + " kcal" : "+" + diff + " kcal");
-          var mealsHtml = SLOTS.map(function (s) {
-            var entry = row[s.k], d = BY_ID[entry.id];
-            if (!d) return "";
-            var n = NX.calcIngredients(entry.ing);
-            var cookedG = Math.round(n.rawG * (d.cookedFactor || 1));
-            var match = (!goal || d.tags.indexOf(goal) !== -1) && (!q || (d.name + " " + d.te).toLowerCase().indexOf(q) !== -1);
-            var alts = stDishes.filter(function (x) { return x.slot.indexOf(s.k) !== -1 && (wkKind !== "veg" || x.cat === "veg"); });
-            var altOpts = alts.map(function (a) { return '<option value="' + a.id + '"' + (a.id === d.id ? ' selected' : '') + '>' + esc(a.name) + '</option>'; }).join("");
-            return '<div class="meal-card" style="' + (match ? '' : 'opacity:.42;') + '">' +
-              '<div class="meal-top"><span class="item-pic" style="background:' + d.bg + '">' + d.pic + '</span>' +
-                '<div><div class="meal-slot">' + s.lbl + ' (Alloc: ' + Math.round(alloc[s.k]) + ' kcal) · ' + esc(d.cuisine) + '</div>' +
-                '<button type="button" class="meal-title" data-open="' + di + ':' + s.k + '">' + esc(d.name) + '</button>' +
-                '<div class="meal-sub">Raw: ' + Math.round(n.rawG) + 'g → Cooked: ~' + cookedG + 'g (' + esc(d.servingLabel) + ')</div></div></div>' +
-              '<div class="meal-macros"><span><b>' + Math.round(n.kcal) + '</b> kcal</span><span>P <b>' + f1(n.p) + 'g</b></span><span>C <b>' + f1(n.c) + 'g</b></span><span>F <b>' + f1(n.f) + 'g</b></span><span>Fib <b>' + f1(n.fib) + 'g</b></span></div>' +
-              '<div class="meal-actions">' +
-                '<select aria-label="Replace dish" data-swap="' + di + ':' + s.k + '">' + altOpts + '</select>' +
-                '<button type="button" data-open="' + di + ':' + s.k + '">Edit Ingredients &amp; 23 Nutrients</button>' +
-              '</div></div>';
-          }).join("");
-          return '<article class="wk-day"><h3>' + day.lbl + '<small>' + Math.round(dt.kcal) + ' / ' + tgtKcal + ' kcal (' + diffTxt + ') · P ' + f1(dt.p) + 'g</small></h3>' + mealsHtml + '</article>';
-        }).join("");
+        document.getElementById("wk-tt").innerHTML = '<thead><tr><th>Day</th>' + SLOTS.map(function (s) { return '<th>' + s.lbl + '</th>'; }).join("") + '</tr></thead><tbody>' +
+          DAYS.map(function (day, di) {
+            var row = WEEK[di], dt = dTots[di];
+            return '<tr><th>' + day.lbl.split(" ")[0] + '<small style="display:block;color:rgba(255,255,255,.65);font-weight:500;">' + Math.round(dt.kcal) + ' kcal</small></th>' + SLOTS.map(function (s) {
+              var e = row[s.k], d = BY_ID[e.id], n = NX.calcIngredients(e.ing);
+              var match = (!goal || d.tags.indexOf(goal) !== -1) && (!q || (d.name + " " + d.te).toLowerCase().indexOf(q) !== -1);
+              return '<td style="' + (match ? '' : 'opacity:.42;') + '"><button type="button" class="meal-title" data-open="' + di + ':' + s.k + '" style="font-size:13px;">' + esc(d.name) + '</button><small>' + Math.round(n.kcal) + ' kcal · P ' + f1(n.p) + 'g · C ' + f1(n.c) + 'g · F ' + f1(n.f) + 'g · Fib ' + f1(n.fib) + 'g</small></td>';
+            }).join("") + '</tr>';
+          }).join("") + '</tbody>';
 
         // Consolidated Grocery List with exact summed grams/ml scaled by People
         var people = Math.max(1, Math.min(12, Number(document.getElementById("wk-people").value) || 1));
@@ -686,16 +662,6 @@
           }).join("");
           return '<div class="groc-box"><h4>' + esc(c) + '</h4>' + items + '</div>';
         }).join("");
-
-        // Desktop/Mobile 6-column Timetable View with full 5-macro nutrition under every meal
-        document.getElementById("wk-tt").innerHTML = '<thead><tr><th>Day</th>' + SLOTS.map(function (s) { return '<th>' + s.lbl + '</th>'; }).join("") + '</tr></thead><tbody>' +
-          DAYS.map(function (day, di) {
-            var row = WEEK[di];
-            return '<tr><th>' + day.lbl.split(" ")[0] + '</th>' + SLOTS.map(function (s) {
-              var e = row[s.k], d = BY_ID[e.id], n = NX.calcIngredients(e.ing);
-              return '<td><strong>' + esc(d.name) + '</strong><small>' + Math.round(n.kcal) + ' kcal · P ' + f1(n.p) + 'g · C ' + f1(n.c) + 'g · F ' + f1(n.f) + 'g · Fib ' + f1(n.fib) + 'g</small></td>';
-            }).join("") + '</tr>';
-          }).join("") + '</tbody>';
       }
 
       // Structured Report Builder (Page 1: Timetable with per-meal nutrition | Page 2: Grocery List only)
@@ -913,23 +879,7 @@
       document.getElementById("wk-people").addEventListener("change", renderWeekly);
       document.getElementById("wk-pdf").addEventListener("click", downloadPDF);
       document.getElementById("wk-print").addEventListener("click", function () { renderPrintDoc(); window.print(); });
-      document.getElementById("wk-view-toggle").addEventListener("click", function (e) {
-        isTableView = !isTableView;
-        document.getElementById("wk-tt-wrap").hidden = !isTableView;
-        document.getElementById("wk-out").hidden = isTableView;
-        e.target.textContent = isTableView ? "Cards View" : "Table View";
-      });
-      document.getElementById("wk-day-tabs").addEventListener("click", function (e) {
-        var b = e.target.closest("[data-day]"); if (!b) return;
-        activeDay = b.getAttribute("data-day"); renderWeekly();
-      });
-      document.getElementById("wk-out").addEventListener("change", function (e) {
-        var sw = e.target.closest("[data-swap]"); if (!sw) return;
-        var p = sw.getAttribute("data-swap").split(":"), alloc = NX.mealAllocations(STATE);
-        WEEK[Number(p[0])][p[1]] = buildEntry(sw.value, alloc[p[1]]);
-        saveWeek(); renderWeekly();
-      });
-      document.getElementById("wk-out").addEventListener("click", function (e) {
+      document.getElementById("wk-tt").addEventListener("click", function (e) {
         var btn = e.target.closest("[data-open]"); if (!btn) return;
         var p = btn.getAttribute("data-open").split(":");
         activeEdit = { di: Number(p[0]), sk: p[1] };
