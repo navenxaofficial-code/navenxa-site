@@ -13,8 +13,8 @@
   <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDgwIDEwODAiPjxyZWN0IHdpZHRoPSIxMDgwIiBoZWlnaHQ9IjEwODAiIGZpbGw9IiMwMDAiLz48cGF0aCBkPSJNMzMwIDc2MCBMMzMwIDMyMCBMNzUwIDc2MCBMNzUwIDMyMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9Ijg2IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48Y2lyY2xlIGN4PSI3NTAiIGN5PSIyNTAiIHI9IjU4IiBmaWxsPSIjRkY4QzAwIi8+PC9zdmc+">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Noto+Sans+Telugu:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/logo.css?v=3">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/logo.css?v=4">
   <link rel="stylesheet" href="/assets/glass.css?v=3">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
   <script src="/assets/glass.js?v=3"></script>
@@ -25,7 +25,7 @@
   <style>
     :root { --bg:#14161B; --text:#fff; --muted:rgba(255,255,255,.72); --edge:rgba(255,255,255,.14); --accent:#FF8C00; --yellow:#FFD23F; --green:#2FBF71; --blue:#5BC0EB; --red:#E5322D; }
     * { box-sizing:border-box; margin:0; padding:0; }
-    body { background:var(--bg) radial-gradient(ellipse 80% 50% at 50% -10%, rgba(255,122,0,.22), transparent 70%) no-repeat; color:var(--text); font-family:"Inter","Noto Sans Telugu",Arial,sans-serif; line-height:1.6; }
+    body { background:var(--bg) radial-gradient(ellipse 80% 50% at 50% -10%, rgba(255,122,0,.22), transparent 70%) no-repeat; color:var(--text); font-family:"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Telugu", Arial, sans-serif; line-height:1.6; }
     a { color:inherit; }
     .wrap { max-width:1180px; margin:0 auto; padding:0 20px; }
     header { padding:18px 0; border-bottom:1px solid var(--edge); }
@@ -33,7 +33,7 @@
     header nav { display:flex; flex-wrap:wrap; gap:6px 16px; }
     header nav a { text-decoration:none; color:var(--muted); font-size:17px; font-weight:600; }
     header nav a:hover, header nav a.active { color:var(--yellow); }
-    h1 { font-size:clamp(36px,5.2vw,54px); line-height:1.15; margin:28px 0 8px; }
+    h1 { font-family:"Linux Libertine", "Georgia", "Times New Roman", "Noto Sans Telugu", serif; font-weight:600; font-size:clamp(36px,5.2vw,54px); line-height:1.15; margin:28px 0 8px; }
     h1 span { color:var(--yellow); }
     .sub { color:var(--muted); font-size:15px; max-width:820px; margin-bottom:18px; }
     .start-bar { padding:14px 18px; border-radius:16px; border:1px solid rgba(255,140,0,.4); background:rgba(255,140,0,.07); display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:18px; }
@@ -110,7 +110,7 @@
       body { background:#fff !important; color:#000 !important; font-family:Arial,Helvetica,sans-serif !important; }
       header, main, footer, dialog, #nxb, .nx-bg, .nx-gs, .lang-tile { display:none !important; }
       #tr-print-doc { display:block !important; color:#000; font-size:9.5pt; }
-      #tr-print-doc h1 { font-size:18pt; margin-bottom:4pt; }
+      #tr-print-doc h1 { font-family:"Linux Libertine", "Georgia", "Times New Roman", "Noto Sans Telugu", serif; font-weight:600; font-size:18pt; margin-bottom:4pt; }
       #tr-print-doc h2 { font-size:13pt; margin:12pt 0 5pt; border-bottom:1px solid #333; padding-bottom:2pt; }
       #tr-print-doc table { width:100%; border-collapse:collapse; margin-bottom:10pt; font-size:8.5pt; }
       #tr-print-doc th, #tr-print-doc td { border:1px solid #aaa; padding:4pt 6pt; text-align:left; }
@@ -128,7 +128,7 @@
 
   <main class="wrap">
     <h1>Bangalore <span>Travel Explorer</span></h1>
-    <p class="sub">Bengaluru city attractions &amp; verified road-trip destinations within 200 km across Karnataka, Tamil Nadu, and Andhra Pradesh — with live OSRM road routing, interactive map, itineraries, budget calculator, and PDF export.</p>
+    <p class="sub">Bengaluru city attractions &amp; verified road-trip destinations within 200 km across Karnataka, Tamil Nadu, and Andhra Pradesh - with live OSRM road routing, interactive map, itineraries, budget calculator, and PDF export.</p>
 
     <section class="start-bar glass" aria-label="Starting location">
       <strong style="font-size:13px;color:var(--yellow);">Start From:</strong>

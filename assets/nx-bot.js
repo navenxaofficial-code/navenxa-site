@@ -44,7 +44,7 @@
     { k: "b12", w: ["b12","బి12","బీ12"], t: "బి12", u: "mcg" }
   ];
 
-  function norm(s) { return (s || "").toLowerCase().replace(/(\d),(?=\d)/g, "$1").replace(/(\d)\.(?=\d)/g, "$1\u0001").replace(/[?？!.,;:()"'“”‘’‌‍]/g, " ").replace(/\s+/g, " ").replace(/\u0001/g, ".").trim(); }
+  function norm(s) { return (s || "").toLowerCase().replace(/(\d),(?=\d)/g, "$1").replace(/(\d)\.(?=\d)/g, "$1\u0001").replace(/[?？!.,;:()"'""''‌‍]/g, " ").replace(/\s+/g, " ").replace(/\u0001/g, ".").trim(); }
   function esc(t) { var d = document.createElement("div"); d.textContent = t == null ? "" : String(t); return d.innerHTML; }
   function has(q, list) { for (var i = 0; i < list.length; i++) if (q.indexOf(list[i]) !== -1) return true; return false; }
   function inr(v) { return "₹" + Math.round(v).toLocaleString("en-IN"); }
@@ -278,7 +278,7 @@
     out.sort(function (a, b) { return b.s - a.s; });
     if (!out.length) return null;
     var f = out[0].f;
-    return { html: "<p>“" + esc(f.q) + "”<br><b>" + esc(f.v) + ".</b> " + esc(f.a) + "</p>",
+    return { html: "<p>"" + esc(f.q) + ""<br><b>" + esc(f.v) + ".</b> " + esc(f.a) + "</p>",
       links: [[f.u.indexOf("youtube") !== -1 ? "వీడియో చూడండి" : "చూడండి", f.u]] };
   }
 

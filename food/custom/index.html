@@ -13,8 +13,8 @@
   <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDgwIDEwODAiPjxyZWN0IHdpZHRoPSIxMDgwIiBoZWlnaHQ9IjEwODAiIGZpbGw9IiMwMDAiLz48cGF0aCBkPSJNMzMwIDc2MCBMMzMwIDMyMCBMNzUwIDc2MCBMNzUwIDMyMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9Ijg2IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48Y2lyY2xlIGN4PSI3NTAiIGN5PSIyNTAiIHI9IjU4IiBmaWxsPSIjRkY4QzAwIi8+PC9zdmc+">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Noto+Sans+Telugu:wght@400;500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/logo.css?v=3">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/logo.css?v=4">
   <link rel="stylesheet" href="/assets/glass.css?v=3">
   <script src="/assets/glass.js?v=3"></script>
   <script src="/assets/nutrition_engine.js"></script>
@@ -25,7 +25,7 @@
   <style>
     :root { --bg:#14161B; --text:#fff; --muted:rgba(255,255,255,.7); --edge:rgba(255,255,255,.14); --accent:#FF8C00; --yellow:#FFD23F; --red:#E5322D; --veg:#2FBF71; --blue:#5BC0EB; }
     * { box-sizing:border-box; margin:0; padding:0; }
-    body { background:var(--bg) radial-gradient(ellipse 80% 50% at 50% -10%, rgba(255,122,0,.22), transparent 70%) no-repeat; color:var(--text); font-family:"Inter","Noto Sans Telugu",Arial,sans-serif; line-height:1.6; }
+    body { background:var(--bg) radial-gradient(ellipse 80% 50% at 50% -10%, rgba(255,122,0,.22), transparent 70%) no-repeat; color:var(--text); font-family:"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Telugu", Arial, sans-serif; line-height:1.6; }
     a { color:inherit; }
     .wrap { max-width:1140px; margin:0 auto; padding:0 20px; }
     header { padding:20px 0; border-bottom:1px solid var(--edge); }
@@ -33,7 +33,7 @@
     header nav a { text-decoration:none; color:var(--muted); margin-left:20px; font-size:17px; font-weight:600; }
     header nav a:hover { color:var(--text); }
     .hero-banner { position:relative; margin:24px 0 18px; padding:30px 28px; border-radius:20px; border:1px solid rgba(255,140,0,.32); background:linear-gradient(95deg, rgba(20,22,27,.92) 0%, rgba(20,22,27,.76) 50%, rgba(20,22,27,.30) 100%), url('/assets/nutrition-hero-bg.jpg') right center / cover no-repeat; overflow:hidden; box-shadow:0 16px 40px rgba(0,0,0,.35); }
-    .hero-banner h1 { font-size:clamp(38px,5.6vw,58px); line-height:1.15; margin:0 0 12px; text-shadow:0 2px 12px rgba(0,0,0,.55); }
+    .hero-banner h1 { font-family:"Linux Libertine", "Georgia", "Times New Roman", "Noto Sans Telugu", serif; font-weight:600; font-size:clamp(38px,5.6vw,58px); line-height:1.15; margin:0 0 12px; text-shadow:0 2px 12px rgba(0,0,0,.55); }
     .hero-banner h1 span { color:var(--yellow); }
     .hero-banner .sub { color:rgba(255,255,255,.86); font-size:15px; max-width:640px; margin:0; text-shadow:0 1px 8px rgba(0,0,0,.6); }
     @media(max-width:640px){ .hero-banner { padding:22px 18px; background:linear-gradient(180deg, rgba(20,22,27,.90) 0%, rgba(20,22,27,.78) 65%, rgba(20,22,27,.55) 100%), url('/assets/nutrition-hero-bg.jpg') right center / cover no-repeat; } }
@@ -158,7 +158,7 @@
       body { background:#14161B !important; color:#fff !important; font-family:Arial,Helvetica,sans-serif !important; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
       .no-print, header, main, footer, dialog, #nxb, .nx-bg, .nx-gs, .lang-tile { display:none !important; }
       #nx-print-doc { display:block !important; color:#fff; }
-      #nx-print-doc h1 { font-size:18pt; margin:0 0 4pt; color:#FFD23F; }
+      #nx-print-doc h1 { font-family:"Linux Libertine", "Georgia", "Times New Roman", "Noto Sans Telugu", serif; font-weight:600; font-size:18pt; margin:0 0 4pt; color:#FFD23F; }
       #nx-print-doc .p-sub { font-size:8.5pt; color:#d4cfc9; margin-bottom:8pt; }
       #nx-print-doc table { width:100%; border-collapse:collapse; font-size:8pt; }
       #nx-print-doc thead { display:table-header-group; }
@@ -747,7 +747,7 @@
           }).join("") + '</tbody></table>';
         var grocHtml = '<div class="p2-groc">' + R.groceryCats.map(function (gc) {
           return '<div class="p2-gbox"><h4>' + esc(gc.cat) + '</h4>' + gc.items.map(function (it) {
-            return '<div>[ ] ' + esc(it.name) + ' — <b>' + esc(it.qty) + '</b></div>';
+            return '<div>[ ] ' + esc(it.name) + ' - <b>' + esc(it.qty) + '</b></div>';
           }).join("") + '</div>';
         }).join("") + '</div>';
 
@@ -852,7 +852,7 @@
         ];
         document.getElementById("dlg-nut").innerHTML = rows.map(function (r) { return "<tr><th>" + r[0] + "</th><td>" + r[1] + "</td></tr>"; }).join("");
         document.getElementById("dlg-store").textContent = "Allergens: " + d.allergens.join(", ") + ". Storage: " + d.storage;
-        document.getElementById("dlg-alt").textContent = (d.alt || []).map(function (aid) { return BY_ID[aid] ? BY_ID[aid].name : aid; }).join(", ") || "—";
+        document.getElementById("dlg-alt").textContent = (d.alt || []).map(function (aid) { return BY_ID[aid] ? BY_ID[aid].name : aid; }).join(", ") || " - ";
       }
 
       document.getElementById("dlg-ing").addEventListener("input", function (e) {
