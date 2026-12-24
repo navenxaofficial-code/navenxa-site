@@ -32,9 +32,11 @@
     header .wrap { display:flex; justify-content:space-between; align-items:center; gap:16px; }
     header nav a { text-decoration:none; color:var(--muted); margin-left:18px; font-size:15px; }
     header nav a:hover { color:var(--text); }
-    h1 { font-size:clamp(26px,4.5vw,40px); line-height:1.25; margin:32px 0 8px; }
-    h1 span { color:var(--yellow); }
-    .sub { color:var(--muted); font-size:15px; max-width:780px; margin-bottom:18px; }
+    .hero-banner { position:relative; margin:24px 0 18px; padding:30px 28px; border-radius:20px; border:1px solid rgba(255,140,0,.32); background:linear-gradient(95deg, rgba(20,22,27,.92) 0%, rgba(20,22,27,.76) 50%, rgba(20,22,27,.30) 100%), url('/assets/nutrition-hero-bg.jpg') right center / cover no-repeat; overflow:hidden; box-shadow:0 16px 40px rgba(0,0,0,.35); }
+    .hero-banner h1 { font-size:clamp(26px,4.5vw,40px); line-height:1.25; margin:0 0 10px; text-shadow:0 2px 12px rgba(0,0,0,.55); }
+    .hero-banner h1 span { color:var(--yellow); }
+    .hero-banner .sub { color:rgba(255,255,255,.86); font-size:15px; max-width:640px; margin:0; text-shadow:0 1px 8px rgba(0,0,0,.6); }
+    @media(max-width:640px){ .hero-banner { padding:22px 18px; background:linear-gradient(180deg, rgba(20,22,27,.90) 0%, rgba(20,22,27,.78) 65%, rgba(20,22,27,.55) 100%), url('/assets/nutrition-hero-bg.jpg') right center / cover no-repeat; } }
     .cfg-box { padding:18px 20px; border-radius:18px; border:1px solid rgba(255,140,0,.4); background:rgba(255,140,0,.06); margin-bottom:20px; }
     .cfg-grid { display:grid; grid-template-columns:1fr 1.2fr 1.5fr; gap:16px; align-items:start; }
     .cfg-grp h3 { font-size:13px; text-transform:uppercase; letter-spacing:.08em; color:var(--accent); margin-bottom:8px; }
@@ -185,8 +187,10 @@
     </div>
   </header>
   <main class="wrap">
-    <h1>Fuel Your Week: <span>Smart Indian Meal &amp; Nutrition Studio</span></h1>
-    <p class="sub">Centralized calorie target, configurable macro &amp; meal percentages, and live ingredient-level calculation across all 23 nutrients (IFCT 2017 / ICMR-NIN / USDA).</p>
+    <section class="hero-banner" aria-label="Nutrition Planner Overview">
+      <h1>Fuel Your Week: <span>Smart Indian Meal &amp; Nutrition Studio</span></h1>
+      <p class="sub">Centralized calorie target, configurable macro &amp; meal percentages, and live ingredient-level calculation across all 23 nutrients (IFCT 2017 / ICMR-NIN / USDA).</p>
+    </section>
 
     <section class="cfg-box glass" aria-label="Centralized Nutrition Configuration">
       <div class="cfg-grid">
