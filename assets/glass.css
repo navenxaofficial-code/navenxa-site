@@ -67,7 +67,7 @@ html[data-glass] #nxb {
 
 /* Header right-side tools: Glass switch + Language at extreme top right */
 header .wrap { flex-wrap:wrap; }
-.nx-head-right { margin-left:auto !important; display:inline-flex; align-items:center; gap:10px; flex-wrap:nowrap; justify-content:flex-end; flex-shrink:0; }
+.nx-head-right { margin-left:18px; display:inline-flex; align-items:center; gap:10px; flex-wrap:nowrap; justify-content:flex-end; flex-shrink:0; }
 .nx-gs { order:1; }
 .lang-tile { order:2; }
 .nx-gs { display:inline-flex; align-items:center; gap:2px; padding:3px; border-radius:999px; border:1px solid rgba(255,255,255,.16); background:rgba(255,255,255,.06); vertical-align:middle; }
