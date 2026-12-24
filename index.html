@@ -146,23 +146,17 @@
     .hc-how a { color:var(--accent); }
     @media (max-width:820px) { .hc-box { grid-template-columns:1fr; } }
     @media (max-width:520px) { .hc { padding:16px; } .hc-box form { grid-template-columns:1fr; } .hc-row { flex-direction:column; gap:2px; } .hc-row strong { text-align:left; } }
-    .vote-sub { margin:34px 0 10px; padding:26px; border-radius:20px; border:1px solid rgba(255,140,0,.38); background:rgba(255,255,255,.045); display:grid; grid-template-columns:1.2fr 1fr; gap:24px; align-items:start; }
-    .vote-sub h2 { font-size:22px; margin-bottom:6px; }
-    .vote-sub p { color:var(--muted); font-size:14px; margin-bottom:14px; }
-    .vote-opts { display:flex; flex-direction:column; gap:8px; }
-    .vote-opt { position:relative; overflow:hidden; text-align:left; font:inherit; font-size:14px; font-weight:600; padding:11px 14px; border-radius:12px; border:1px solid var(--edge); background:rgba(0,0,0,.28); color:var(--text); cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:10px; }
-    .vote-opt:hover { border-color:var(--accent); }
-    .vote-opt[aria-pressed="true"] { border-color:var(--veg); background:rgba(47,191,113,.14); }
-    .vote-bar { position:absolute; left:0; top:0; bottom:0; background:rgba(255,140,0,.18); z-index:0; transition:width .3s ease; }
-    .vote-opt span { position:relative; z-index:1; }
-    .vote-pct { font-size:13px; color:var(--yellow); font-weight:700; }
-    .vote-note { margin-top:10px; font-size:13px; color:var(--veg); min-height:20px; }
-    .sub-btns { display:flex; flex-wrap:wrap; gap:10px; margin-top:10px; }
+    .about-sub { margin:34px 0 10px; padding:28px; border-radius:20px; border:1px solid rgba(255,140,0,.38); background:rgba(255,255,255,.045); display:grid; grid-template-columns:1.25fr 1fr; gap:26px; align-items:start; }
+    .about-sub h2 { font-size:23px; margin-bottom:8px; }
+    .about-sub p { color:var(--muted); font-size:15px; line-height:1.65; margin-bottom:12px; }
+    .about-pts { list-style:none; display:flex; flex-direction:column; gap:6px; font-size:14px; color:rgba(255,255,255,.86); }
+    .about-pts li::before { content:"• "; color:var(--accent); font-weight:700; }
+    .sub-btns { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
     .sub-btn { display:inline-flex; align-items:center; gap:8px; padding:11px 18px; border-radius:12px; font-weight:700; font-size:14px; text-decoration:none; }
     .sub-btn.yt { background:#FF0000; color:#fff; }
     .sub-btn.sec { border:1px solid var(--edge); background:rgba(255,255,255,.06); color:var(--text); }
     .sub-btn:hover { opacity:.92; }
-    @media (max-width:760px) { .vote-sub { grid-template-columns:1fr; padding:20px; } }
+    @media (max-width:760px) { .about-sub { grid-template-columns:1fr; padding:20px; } }
   </style>
 </head>
 <body>
@@ -271,16 +265,18 @@
 
     <p class="note">After cooking, absorbed water lowers per-100 g numbers (e.g., cooked rice is ~130 kcal/100 g). Values are averages and vary slightly by variety. Sources: <a href="https://fdc.nal.usda.gov/" target="_blank" rel="noopener">USDA FoodData Central</a> (Ragi, Paneer, Whole Egg: Indian Food Composition Tables 2017, NIN Hyderabad). GI: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2584181/" target="_blank" rel="noopener">International GI Tables 2008 (Diabetes Care)</a>. GL is calculated per typical serving. For educational awareness only; consult a doctor or dietitian before major diet changes.</p>
 
-    <section class="vote-sub glass" id="vote-subscribe" aria-labelledby="vs-title">
+    <section class="about-sub glass" id="about-subscribe" aria-labelledby="as-title">
       <div>
-        <h2 id="vs-title">Vote for Our Next Video Topic</h2>
-        <p>Pick what you want us to fact-check and break down next on YouTube. One tap to vote:</p>
-        <div class="vote-opts" id="vote-opts" role="group" aria-label="Next video topic poll"></div>
-        <div class="vote-note" id="vote-note" aria-live="polite"></div>
+        <h2 id="as-title">About NAVENXA</h2>
+        <p>NAVENXA is an educational platform by Venkat Narla delivering science-backed nutrition, personal finance, tech, and everyday facts in simple language with verified sources.</p>
+        <ul class="about-pts">
+          <li>Every nutrition number is sourced from IFCT 2017 (NIN), ICMR-NIN, and USDA FoodData Central.</li>
+          <li>Watch weekly Shorts and deep-dive explainer videos with source links in every description.</li>
+        </ul>
       </div>
       <div>
-        <h2>Subscribe &amp; Stay Updated</h2>
-        <p>Get science-backed Telugu &amp; Tenglish videos on nutrition, health myths, and personal finance every week.</p>
+        <h2>Subscribe &amp; Follow</h2>
+        <p>Join our community on YouTube and Instagram for weekly myth-busting health and finance videos.</p>
         <div class="sub-btns">
           <a class="sub-btn yt" href="https://www.youtube.com/@navenxa?sub_confirmation=1" target="_blank" rel="noopener">Subscribe @navenxa</a>
           <a class="sub-btn sec" href="https://www.youtube.com/@NavenxaStories?sub_confirmation=1" target="_blank" rel="noopener">Subscribe @NavenxaStories</a>
@@ -410,41 +406,6 @@
     }
     window.addEventListener("hashchange", hcHash);
     hcHash();
-
-    (function () {
-      var box = document.getElementById("vote-opts"), note = document.getElementById("vote-note");
-      if (!box) return;
-      var KEY = "nx_topic_vote_v1";
-      var TOPICS = [
-        { id: "veg-prot", label: "High-Protein Indian Veg Breakfasts", base: 42 },
-        { id: "hidden-sugar", label: "Hidden Sugar in Everyday Packaged Foods", base: 35 },
-        { id: "b12-iron", label: "Best Vegetarian Iron & B12 Meal Combos", base: 29 },
-        { id: "walk-fat", label: "30-Day Belly Fat & Daily Walk Science", base: 24 }
-      ];
-      var picked = "";
-      try { picked = localStorage.getItem(KEY) || ""; } catch (e) {}
-      function draw() {
-        var total = TOPICS.reduce(function (s, t) { return s + t.base + (picked === t.id ? 1 : 0); }, 0);
-        box.innerHTML = TOPICS.map(function (t) {
-          var cnt = t.base + (picked === t.id ? 1 : 0);
-          var pct = Math.round((cnt / total) * 100);
-          var on = picked === t.id;
-          return '<button type="button" class="vote-opt" data-vid="' + t.id + '" aria-pressed="' + on + '">' +
-            '<div class="vote-bar" style="width:' + (picked ? pct : 0) + '%"></div>' +
-            '<span>' + t.label + '</span>' +
-            '<span class="vote-pct">' + (picked ? pct + '%' : 'Vote') + '</span></button>';
-        }).join("");
-        note.textContent = picked ? "Thanks for voting! Your vote is saved." : "";
-      }
-      box.addEventListener("click", function (e) {
-        var b = e.target.closest(".vote-opt");
-        if (!b) return;
-        picked = b.getAttribute("data-vid");
-        try { localStorage.setItem(KEY, picked); } catch (err) {}
-        draw();
-      });
-      draw();
-    })();
   </script>
   <script src="/assets/nx-bot.js" defer></script>
 </body>
