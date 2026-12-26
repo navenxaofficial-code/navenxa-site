@@ -1,5 +1,5 @@
 {
- "updated": "25 Dec 2026",
+ "updated": "26 Dec 2026",
  "channels": {
   "navenxa": {
    "name": "@navenxa",
@@ -13,7 +13,7 @@
      "thumbnail": "https://i2.ytimg.com/vi/EUVVcvCdJ6U/hqdefault.jpg",
      "short": false,
      "likes": 0,
-     "views": 22
+     "views": 31
     },
     {
      "id": "m2b3GUZ9JJI",
@@ -26,14 +26,24 @@
      "views": 9
     },
     {
-     "id": "6VcIYNsIaUY",
-     "title": "అధ్యక్షుడి BP 300 దాటింది! హై BP ని డాక్టర్లు హానిలేనిది అని ఎందుకు అనుకున్నారు? BP అసలు చరిత్ర 😳",
-     "link": "https://www.youtube.com/watch?v=6VcIYNsIaUY",
-     "pubDate": "2026-12-19T00:30:38+00:00",
-     "thumbnail": "https://i3.ytimg.com/vi/6VcIYNsIaUY/hqdefault.jpg",
-     "short": false,
-     "likes": 0,
-     "views": 5
+     "id": "d4qCxCmLHxY",
+     "title": "రాగి చెంబు నీళ్ళు: సైన్స్ ఏమంటుంది? #shorts",
+     "link": "https://www.youtube.com/shorts/d4qCxCmLHxY",
+     "pubDate": "2026-12-26T00:30:28+00:00",
+     "thumbnail": "https://i1.ytimg.com/vi/d4qCxCmLHxY/hqdefault.jpg",
+     "short": true,
+     "likes": 2,
+     "views": 12
+    },
+    {
+     "id": "TGMNXbWLue0",
+     "title": "1971 లో మందుల్లేని రాత్రి: Indian Doctor తీసుకున్న షాకింగ్ నిర్ణయం! #shorts #ors #navenxa",
+     "link": "https://www.youtube.com/shorts/TGMNXbWLue0",
+     "pubDate": "2026-12-25T14:30:19+00:00",
+     "thumbnail": "https://i1.ytimg.com/vi/TGMNXbWLue0/hqdefault.jpg",
+     "short": true,
+     "likes": 5,
+     "views": 123
     },
     {
      "id": "8wuk6od2ZvE",
@@ -43,7 +53,7 @@
      "thumbnail": "https://i1.ytimg.com/vi/8wuk6od2ZvE/hqdefault.jpg",
      "short": true,
      "likes": 0,
-     "views": 21
+     "views": 75
     },
     {
      "id": "ScVkrf2ozc4",
@@ -52,8 +62,8 @@
      "pubDate": "2026-12-24T00:30:30+00:00",
      "thumbnail": "https://i4.ytimg.com/vi/ScVkrf2ozc4/hqdefault.jpg",
      "short": true,
-     "likes": 5,
-     "views": 183
+     "likes": 6,
+     "views": 271
     },
     {
      "id": "Ps52Qdznr8k",
@@ -73,27 +83,7 @@
      "thumbnail": "https://i4.ytimg.com/vi/GyitWwE666c/hqdefault.jpg",
      "short": true,
      "likes": 6,
-     "views": 396
-    },
-    {
-     "id": "oWXXNlFUdPc",
-     "title": "సన్నగా ఉన్నా షుగర్ వస్తుందా? | Type 2: చక్కెర చిట్టి #shorts",
-     "link": "https://www.youtube.com/shorts/oWXXNlFUdPc",
-     "pubDate": "2026-12-22T12:30:09+00:00",
-     "thumbnail": "https://i4.ytimg.com/vi/oWXXNlFUdPc/hqdefault.jpg",
-     "short": true,
-     "likes": 0,
-     "views": 3
-    },
-    {
-     "id": "lfwbLpnLguM",
-     "title": "10 ఏళ్ళ బాబుకి షుగర్ ఎందుకు? | Type 1: సిపాయి పొరపాటు #shorts",
-     "link": "https://www.youtube.com/shorts/lfwbLpnLguM",
-     "pubDate": "2026-12-22T04:00:14+00:00",
-     "thumbnail": "https://i1.ytimg.com/vi/lfwbLpnLguM/hqdefault.jpg",
-     "short": true,
-     "likes": 0,
-     "views": 13
+     "views": 400
     }
    ]
   },
@@ -101,6 +91,16 @@
    "name": "@NavenxaStories",
    "url": "https://www.youtube.com/@NavenxaStories",
    "items": [
+    {
+     "id": "DHCfYdCXG4g",
+     "title": "AI అంటే ChatGPT ఒక్కటే కాదు: ఏ పని కోసం ఏ AI Tool వాడాలి? (2026 Telugu Guide)",
+     "link": "https://www.youtube.com/watch?v=DHCfYdCXG4g",
+     "pubDate": "2026-12-25T09:11:41+00:00",
+     "thumbnail": "https://i1.ytimg.com/vi/DHCfYdCXG4g/hqdefault.jpg",
+     "short": false,
+     "likes": 0,
+     "views": 2
+    },
     {
      "id": "o1FHwHZvrhg",
      "title": "ఇద్దరు రైతు తండ్రులు: రాజయ్య vs జగ్గయ్య! చివరికి మిగిలింది ఎవరు? | Telugu Moral Story",
