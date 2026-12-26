@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="te">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/logo.css?v=4">
+  <link rel="stylesheet" href="/assets/logo.css?v=5">
   <link rel="stylesheet" href="/assets/glass.css?v=3">
   <script src="/assets/glass.js?v=3"></script>
   <script src="/assets/nutrition_engine.js"></script>
@@ -198,6 +198,7 @@
           <h3>Active Daily Calorie Target</h3>
           <div class="cfg-row">
             <label class="cfg-fld cal"><span>Calories (kcal/day)</span><input type="number" id="cfg-cal" min="800" max="6000" step="50"></label>
+            <label class="cfg-fld"><span>Iron RDA</span><select id="cfg-sex" style="padding:7px 9px;border-radius:10px;border:1px solid var(--edge);background:#1d2027;color:var(--text);font:inherit;font-size:13px;font-weight:700;"><option value="male">Male (19 mg)</option><option value="female">Female (29 mg)</option></select></label>
             <button type="button" class="btn-pri" id="cfg-apply">Apply Target &amp; Adjust Plan</button>
           </div>
           <div class="cfg-readout" id="cfg-cal-readout"></div>
@@ -360,7 +361,7 @@
   </dialog>
 
   <footer>
-    <div class="wrap">© 2026 Navenxa. Ingredient-level calculations from IFCT 2017 (ICMR-NIN) &amp; USDA FoodData Central. <a href="/food/">Full Food Table</a> · <a href="/">navenxa.com</a></div>
+    <div class="wrap">© 2026 Navenxa. Ingredient-level calculations from IFCT 2017 (ICMR-NIN) &amp; USDA FoodData Central. <a href="/">Nutrition Guide</a> · <a href="/privacy/">Privacy Policy</a> · <a href="/about/">About</a></div>
   </footer>
   <section id="nx-print-doc" aria-hidden="true"></section>
 
@@ -426,6 +427,8 @@
       // Populate Config Inputs
       function syncConfigUI() {
         document.getElementById("cfg-cal").value = STATE.dailyCalorieTarget;
+        var sx = document.getElementById("cfg-sex");
+        if (sx) sx.value = STATE.sex || "male";
         document.getElementById("cfg-mp").value = STATE.macros.proteinPercentage;
         document.getElementById("cfg-mc").value = STATE.macros.carbsPercentage;
         document.getElementById("cfg-mf").value = STATE.macros.fatPercentage;
@@ -447,6 +450,7 @@
       function applyConfig() {
         var candidate = {
           dailyCalorieTarget: Number(document.getElementById("cfg-cal").value),
+          sex: (document.getElementById("cfg-sex") ? document.getElementById("cfg-sex").value : "male"),
           macros: {
             proteinPercentage: Number(document.getElementById("cfg-mp").value),
             carbsPercentage: Number(document.getElementById("cfg-mc").value),
@@ -623,7 +627,7 @@
 
         document.getElementById("wk-micro-bars").innerHTML = [
           { k:"ca", lbl:"Calcium", t:1000, u:"mg", col:"#2FBF71" },
-          { k:"fe", lbl:"Iron", t:19, u:"mg", col:"#ff7a75" },
+          { k:"fe", lbl:"Iron", t: (STATE.sex === "female" ? 29 : 19), u:"mg", col:"#ff7a75" },
           { k:"mg", lbl:"Magnesium", t:350, u:"mg", col:"#FFD23F" },
           { k:"vc", lbl:"Vitamin C", t:80, u:"mg", col:"#A78BFA" },
           { k:"fol", lbl:"Folate", t:300, u:"µg", col:"#5BC0EB" }
@@ -640,7 +644,7 @@
             return '<tr><th>' + day.lbl.split(" ")[0] + '<small style="display:block;color:rgba(255,255,255,.65);font-weight:500;">' + Math.round(dt.kcal) + ' kcal</small></th>' + SLOTS.map(function (s) {
               var e = row[s.k], d = BY_ID[e.id], n = NX.calcIngredients(e.ing);
               var match = (!goal || d.tags.indexOf(goal) !== -1) && (!q || (d.name + " " + d.te).toLowerCase().indexOf(q) !== -1);
-              return '<td style="' + (match ? '' : 'opacity:.42;') + '"><button type="button" class="meal-title" data-open="' + di + ':' + s.k + '" style="font-size:13px;">' + esc(d.name) + '</button><small>' + Math.round(n.kcal) + ' kcal · P ' + f1(n.p) + 'g · C ' + f1(n.c) + 'g · F ' + f1(n.f) + 'g · Fib ' + f1(n.fib) + 'g</small></td>';
+              return '<td style="' + (match ? '' : 'opacity:.42;') + '"><button type="button" class="meal-title notranslate" translate="no" data-open="' + di + ':' + s.k + '" style="font-size:13px;">' + esc(d.name) + '</button><small>' + Math.round(n.kcal) + ' kcal · P ' + f1(n.p) + 'g · C ' + f1(n.c) + 'g · F ' + f1(n.f) + 'g · Fib ' + f1(n.fib) + 'g</small></td>';
             }).join("") + '</tr>';
           }).join("") + '</tbody>';
 
@@ -927,7 +931,7 @@
         document.getElementById("mc-pie").innerHTML = svgHtml || '<circle cx="60" cy="60" r="46" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="18"/>';
         document.getElementById("mc-leg").innerHTML = slices.map(function (s) { return '<div><i style="background:' + s.col + '"></i><span>' + s.lbl + '</span><b>' + f1(tot[s.k]) + 'g</b></div>'; }).join("");
         var mTgt = NX.macroTargets(STATE);
-        var T = { kcal:STATE.dailyCalorieTarget, protein:f1(mTgt.proteinG), carbs:f1(mTgt.carbsG), fat:f1(mTgt.fatG), fiber:30, calcium:1000, iron:19 };
+        var T = { kcal:STATE.dailyCalorieTarget, protein:f1(mTgt.proteinG), carbs:f1(mTgt.carbsG), fat:f1(mTgt.fatG), fiber:30, calcium:1000, iron: (STATE.sex === "female" ? 29 : 19) };
         document.getElementById("mc-bars").innerHTML = [
           { k:"kcal", lbl:"Calories (Active Target)", u:"kcal", col:"#FFD23F" },
           { k:"protein", lbl:"Protein (" + STATE.macros.proteinPercentage + "%)", u:"g", col:"#FF8C00" },
@@ -1004,6 +1008,6 @@
       buildPlans();
     })();
   </script>
-  <script src="/assets/nx-bot.js" defer></script>
+  <script src="/assets/nx-bot.js?v=2" defer></script>
 </body>
 </html>

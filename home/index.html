@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-own-glow>
+<html lang="te" data-own-glow>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -44,7 +44,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+Telugu:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/logo.css?v=4">
+  <link rel="stylesheet" href="/assets/logo.css?v=5">
   <link rel="stylesheet" href="/assets/glass.css?v=3">
   <script src="/assets/glass.js?v=3"></script>
   <style>
@@ -630,7 +630,7 @@
         </div>
       </div>
       <p class="disclaimer">ఈ వీడియోలు అవగాహన కోసం మాత్రమే. హెల్త్ విషయాల్లో డాక్టర్‌ని, డబ్బు విషయాల్లో నిపుణుడిని సంప్రదించండి.</p>
-      <div class="copy">© 2026 Navenxa. <a href="mailto:collab@navenxa.com">collab@navenxa.com</a></div>
+      <div class="copy">© 2026 Navenxa. <a href="/privacy/">Privacy Policy</a> · <a href="/about/">About</a> · <a href="mailto:collab@navenxa.com">collab@navenxa.com</a></div>
     </div>
   </footer>
 
@@ -705,12 +705,12 @@
           renderChannel(active);
           if (window.__nxSetHeroQuestions) {
             var qs = [];
-            Object.keys(data.channels).forEach(function (ck) {
-              var ch = data.channels[ck];
-              (ch.items || []).slice(0, 6).forEach(function (v) {
-                if (v.title) qs.push({ q: v.title, url: v.url || "#videos", tag: ch.name || "NAVENXA Video" });
+            var navCh = data.channels.navenxa;
+            if (navCh && navCh.items) {
+              navCh.items.slice(0, 8).forEach(function (v) {
+                if (v.title) qs.push({ q: v.title, url: v.link || "#videos", tag: "Health & Science Video (@navenxa)" });
               });
-            });
+            }
             if (qs.length) window.__nxSetHeroQuestions(qs);
           }
         } else { fallback(); }
@@ -914,6 +914,6 @@
     })();
   </script>
   <script src="/assets/suggest.js" defer></script>
-  <script src="/assets/nx-bot.js" defer></script>
+  <script src="/assets/nx-bot.js?v=2" defer></script>
 </body>
 </html>

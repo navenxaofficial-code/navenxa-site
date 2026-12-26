@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/logo.css?v=4">
+  <link rel="stylesheet" href="/assets/logo.css?v=5">
   <link rel="stylesheet" href="/assets/glass.css?v=3">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
   <script src="/assets/glass.js?v=3"></script>
@@ -303,6 +303,7 @@
 
   <footer>
     <div class="wrap">© 2026 Navenxa. Road routing powered by OSRM &amp; OpenStreetMap; confirm entry fees, forest permits &amp; timings before travel. <a href="/food/custom/">Weekly Food Planner</a> · <a href="/">navenxa.com</a></div>
+    <div class="wrap" style="padding-top:6px;font-size:13px;"><a href="/privacy/">Privacy Policy</a> · <a href="/about/">About</a></div>
   </footer>
   <section id="tr-print-doc" aria-hidden="true"></section>
 
@@ -423,16 +424,25 @@
           return true;
         }).sort(function (a, b) { return getDist(a).km - getDist(b).km; });
 
-        document.getElementById("dir-count").textContent = "Showing " + list.length + " verified destinations within " + maxD + " km by road from " + startPt.name + ".";
-        document.getElementById("dir-grid").innerHTML = list.map(function (p) {
+        function smartStartLabel(p) {
+          if (p.estKm > 25) return "Start 6:30 AM";
+          if (/10:00 AM|10 AM/i.test(p.hours || "")) return "Start 10:00 AM";
+          if (/09:|9:00|9:30/i.test(p.hours || "")) return "Start 9:30 AM";
+          return "Start 8:30 AM";
+        }
+        var dirLimit = window.__trDirLimit || 10;
+        var shownList = list.slice(0, dirLimit);
+        document.getElementById("dir-count").textContent = "Showing " + shownList.length + " of " + list.length + " verified destinations within " + maxD + " km by road from " + startPt.name + ".";
+        document.getElementById("dir-grid").innerHTML = shownList.map(function (p) {
           var d = getDist(p);
           var nearbyNames = (p.nearby || []).map(function (nid) { return BY_ID[nid] ? BY_ID[nid].name : ""; }).filter(Boolean).slice(0, 3).join(", ");
           var sampleItin = p.tripTypes.indexOf("two_day") !== -1
             ? "2-Day Plan: Morning start -> " + p.name + " (" + p.recDuration + ") -> " + (nearbyNames || "local sightseeing") + " -> Overnight stay & next-day return."
-            : "Day Plan: Start 6:30 AM -> " + p.name + " (" + p.recDuration + ") -> " + (p.activities.slice(0,2).join(", ")) + " -> Return same day.";
+            : "Day Plan: " + smartStartLabel(p) + " -> " + p.name + " (" + p.recDuration + ") -> " + (p.activities.slice(0,2).join(", ")) + " -> Return same day.";
           var wikiSlug = encodeURIComponent(p.name.split(" (")[0].replace(/\s+/g, "_"));
+          var wikiSearchUrl = "https://en.wikipedia.org/w/index.php?search=" + encodeURIComponent(p.name.split(" (")[0] + " " + p.state);
           return '<article class="place-row">' +
-            '<div class="place-thumb" data-thumb-id="' + p.id + '" data-wiki="' + wikiSlug + '"><span class="ph">' + esc(p.cat) + '<br>' + esc(p.state) + '</span></div>' +
+            '<div class="place-thumb" data-thumb-id="' + p.id + '" data-wiki="' + wikiSlug + '" data-q="' + esc(p.name.split(" (")[0] + " " + p.state) + '"><span class="ph">' + esc(p.cat) + '<br>' + esc(p.state) + '</span></div>' +
             '<div class="place-body">' +
               '<div class="place-meta">' + esc(p.cat) + ' · ' + esc(p.district) + ', ' + esc(p.state) + ' · Ref: ' + esc(p.src) + ' (Verified ' + esc(p.verifiedDate) + ')</div>' +
               '<h3>' + esc(p.name) + '</h3>' +
@@ -455,11 +465,13 @@
                 '<button type="button" class="btn-sec" data-plan-p="' + p.id + '">Build Itinerary</button>' +
                 '<button type="button" class="btn-sec" data-add-p="' + p.id + '">+ Route</button>' +
                 '<a class="btn-sec" href="https://www.google.com/maps/dir/?api=1&origin=' + startPt.lat + ',' + startPt.lng + '&destination=' + p.lat + ',' + p.lng + '&travelmode=driving" target="_blank" rel="noopener">Directions</a>' +
-                '<a class="btn-sec" href="https://en.wikipedia.org/wiki/' + wikiSlug + '" target="_blank" rel="noopener">Ref / Wiki</a>' +
+                '<a class="btn-sec" href="' + wikiSearchUrl + '" target="_blank" rel="noopener">Ref / Wiki</a>' +
               '</div>' +
             '</div>' +
           '</article>';
-        }).join("");
+        }).join("") + (list.length > dirLimit ? '<div style="text-align:center;margin:16px 0;"><button type="button" id="tr-load-more" class="btn-pri" style="border-radius:999px;padding:10px 22px;">Load more places (' + (list.length - dirLimit) + ' remaining)</button></div>' : '');
+        var lm = document.getElementById("tr-load-more");
+        if (lm) lm.addEventListener("click", function () { window.__trDirLimit = (window.__trDirLimit || 10) + 15; renderDir(); });
         loadWikiThumbs();
 
         if (map && markersLayer) {
@@ -530,14 +542,23 @@
       function loadWikiThumbs() {
         var boxes = document.querySelectorAll("[data-thumb-id]");
         boxes.forEach(function (box) {
-          var id = box.getAttribute("data-thumb-id"), slug = box.getAttribute("data-wiki");
+          var id = box.getAttribute("data-thumb-id"), slug = box.getAttribute("data-wiki"), q = box.getAttribute("data-q") || slug;
           if (thumbCache[id]) { applyThumb(box, thumbCache[id]); return; }
           if (thumbCache[id] === "") return;
           fetch("https://en.wikipedia.org/api/rest_v1/page/summary/" + slug)
             .then(function (r) { return r.ok ? r.json() : null; })
             .then(function (d) {
               var src = d && d.thumbnail && d.thumbnail.source ? d.thumbnail.source : "";
-              thumbCache[id] = src;
+              if (src) return src;
+              return fetch("https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=" + encodeURIComponent(q) + "&gsrlimit=1&prop=pageimages&pithumbsize=320&format=json&origin=*")
+                .then(function (r2) { return r2.ok ? r2.json() : null; })
+                .then(function (d2) {
+                  var pages = d2 && d2.query && d2.query.pages ? Object.values(d2.query.pages) : [];
+                  return pages[0] && pages[0].thumbnail ? pages[0].thumbnail.source : "";
+                });
+            })
+            .then(function (src) {
+              thumbCache[id] = src || "";
               try { localStorage.setItem(THUMB_KEY, JSON.stringify(thumbCache)); } catch (e) {}
               if (src) applyThumb(box, src);
             }).catch(function () {});
@@ -838,6 +859,6 @@
       if (document.readyState === "complete") initMap(); else window.addEventListener("load", function () { initMap(); fetchOSRMFromStart(); });
     })();
   </script>
-  <script src="/assets/nx-bot.js" defer></script>
+  <script src="/assets/nx-bot.js?v=2" defer></script>
 </body>
 </html>

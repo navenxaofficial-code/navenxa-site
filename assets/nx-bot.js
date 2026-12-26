@@ -278,7 +278,7 @@
     out.sort(function (a, b) { return b.s - a.s; });
     if (!out.length) return null;
     var f = out[0].f;
-    return { html: "<p>"" + esc(f.q) + ""<br><b>" + esc(f.v) + ".</b> " + esc(f.a) + "</p>",
+    return { html: "<p>&ldquo;" + esc(f.q) + "&rdquo;<br><b>" + esc(f.v) + ".</b> " + esc(f.a) + "</p>",
       links: [[f.u.indexOf("youtube") !== -1 ? "వీడియో చూడండి" : "చూడండి", f.u]] };
   }
 
@@ -290,7 +290,7 @@
     var show = lost ? t.slice(5) : t.slice().sort(function (a, b) { return score(qt, b.t + " " + b.a) - score(qt, a.t + " " + a.a); });
     return { html: (lost ? "<p><b>వెంటనే 1930 కి కాల్ చేయండి.</b> ఎంత త్వరగా చేస్తే, డబ్బు ఆగే అవకాశం అంత ఎక్కువ.</p>" : "") +
       "<ul>" + show.map(function (x) { return "<li><b>" + esc(x.t) + "</b> " + esc(x.a) + "</li>"; }).join("") + "</ul>",
-      links: [["మోసాల నుంచి జాగ్రత్త", "/#guard"], ["cybercrime.gov.in", "https://cybercrime.gov.in"]] };
+      links: [["మోసాల నుంచి జాగ్రత్త", "/about/#guard"], ["cybercrime.gov.in", "https://cybercrime.gov.in"]] };
   }
 
   function generalAnswer(qx) {

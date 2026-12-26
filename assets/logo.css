@@ -35,11 +35,9 @@ header nav a { margin: 0 !important; font-size: 16.5px !important; font-weight: 
 header nav a:hover, header nav a[aria-current="page"] { color: #FFD23F !important; }
 header .nx-head-right { margin-left: 18px !important; }
 @media (max-width: 1060px) {
-  header .wrap { flex-wrap: wrap !important; gap: 12px !important; }
-  header nav { margin-left: 0 !important; flex-wrap: wrap !important; gap: 10px 14px !important; }
-  header nav a { font-size: 15px !important; }
+  header .wrap { flex-wrap: wrap !important; gap: 10px !important; padding: 0 16px !important; }
+  header nav { order: 3; width: 100%; margin-left: 0 !important; flex-wrap: nowrap !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch; scrollbar-width: none; gap: 14px !important; padding: 4px 0 2px; }
+  header nav::-webkit-scrollbar { display: none; }
+  header nav a { font-size: 14.5px !important; flex: 0 0 auto; }
   .nx-head-right { margin-left: auto !important; }
-}
-@media (max-width: 680px) {
-  header nav a.hide-s { display: none !important; }
 }
