@@ -1,10 +1,20 @@
 {
- "updated": "27 Dec 2026",
+ "updated": "28 Dec 2026",
  "channels": {
   "navenxa": {
    "name": "@navenxa",
    "url": "https://www.youtube.com/@navenxa",
    "items": [
+    {
+     "id": "T4DHeYngncM",
+     "title": "నిద్రలో మీ Brain లో ఏం జరుగుతుంది? 8 Hours Sleep Science",
+     "link": "https://www.youtube.com/watch?v=T4DHeYngncM",
+     "pubDate": "2026-12-27T12:30:29+00:00",
+     "thumbnail": "https://i1.ytimg.com/vi/T4DHeYngncM/hqdefault.jpg",
+     "short": false,
+     "likes": 11,
+     "views": 169
+    },
     {
      "id": "EUVVcvCdJ6U",
      "title": "₹5 ORS vs ₹100 Energy Drinks: 5 కోట్ల ప్రాణాలను కాపాడిన ఆ రహస్యం ఏంటి? | NAVENXA",
@@ -13,7 +23,7 @@
      "thumbnail": "https://i2.ytimg.com/vi/EUVVcvCdJ6U/hqdefault.jpg",
      "short": false,
      "likes": 2,
-     "views": 46
+     "views": 53
     },
     {
      "id": "m2b3GUZ9JJI",
@@ -26,14 +36,24 @@
      "views": 15
     },
     {
+     "id": "5aHT5jvdztQ",
+     "title": "నిద్రలో మీ Brain ని వాష్ చేసే సీక్రెట్! #shorts",
+     "link": "https://www.youtube.com/shorts/5aHT5jvdztQ",
+     "pubDate": "2026-12-27T15:00:05+00:00",
+     "thumbnail": "https://i2.ytimg.com/vi/5aHT5jvdztQ/hqdefault.jpg",
+     "short": true,
+     "likes": 21,
+     "views": 1072
+    },
+    {
      "id": "gGO5HjltW5A",
      "title": "పింక్ సాల్ట్ లో 98% మామూలు ఉప్పే! 🧂 #shorts",
      "link": "https://www.youtube.com/shorts/gGO5HjltW5A",
      "pubDate": "2026-12-27T00:30:26+00:00",
      "thumbnail": "https://i4.ytimg.com/vi/gGO5HjltW5A/hqdefault.jpg",
      "short": true,
-     "likes": 0,
-     "views": 32
+     "likes": 5,
+     "views": 490
     },
     {
      "id": "d4qCxCmLHxY",
@@ -42,8 +62,8 @@
      "pubDate": "2026-12-26T00:30:28+00:00",
      "thumbnail": "https://i1.ytimg.com/vi/d4qCxCmLHxY/hqdefault.jpg",
      "short": true,
-     "likes": 5,
-     "views": 250
+     "likes": 6,
+     "views": 354
     },
     {
      "id": "TGMNXbWLue0",
@@ -52,8 +72,8 @@
      "pubDate": "2026-12-25T14:30:19+00:00",
      "thumbnail": "https://i1.ytimg.com/vi/TGMNXbWLue0/hqdefault.jpg",
      "short": true,
-     "likes": 7,
-     "views": 154
+     "likes": 8,
+     "views": 167
     },
     {
      "id": "8wuk6od2ZvE",
@@ -63,7 +83,7 @@
      "thumbnail": "https://i1.ytimg.com/vi/8wuk6od2ZvE/hqdefault.jpg",
      "short": true,
      "likes": 1,
-     "views": 107
+     "views": 111
     },
     {
      "id": "ScVkrf2ozc4",
@@ -73,17 +93,7 @@
      "thumbnail": "https://i4.ytimg.com/vi/ScVkrf2ozc4/hqdefault.jpg",
      "short": true,
      "likes": 6,
-     "views": 272
-    },
-    {
-     "id": "Ps52Qdznr8k",
-     "title": "సన్నగా ఉన్నా షుగర్ వస్తుందా? | Type 2: చక్కెర చిట్టి #shorts",
-     "link": "https://www.youtube.com/shorts/Ps52Qdznr8k",
-     "pubDate": "2026-12-23T04:00:07+00:00",
-     "thumbnail": "https://i1.ytimg.com/vi/Ps52Qdznr8k/hqdefault.jpg",
-     "short": true,
-     "likes": 0,
-     "views": 2
+     "views": 274
     }
    ]
   },
@@ -99,7 +109,7 @@
      "thumbnail": "https://i1.ytimg.com/vi/DHCfYdCXG4g/hqdefault.jpg",
      "short": false,
      "likes": 0,
-     "views": 5
+     "views": 6
     },
     {
      "id": "o1FHwHZvrhg",
@@ -119,7 +129,7 @@
      "thumbnail": "https://i2.ytimg.com/vi/ymOQUJQPKHw/hqdefault.jpg",
      "short": false,
      "likes": 4,
-     "views": 14
+     "views": 15
     },
     {
      "id": "aEZa4LUvuq0",
