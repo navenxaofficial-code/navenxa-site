@@ -1,5 +1,5 @@
 {
- "updated": "28 Dec 2026",
+ "updated": "29 Dec 2026",
  "channels": {
   "navenxa": {
    "name": "@navenxa",
@@ -12,8 +12,8 @@
      "pubDate": "2026-12-27T12:30:29+00:00",
      "thumbnail": "https://i1.ytimg.com/vi/T4DHeYngncM/hqdefault.jpg",
      "short": false,
-     "likes": 11,
-     "views": 169
+     "likes": 16,
+     "views": 716
     },
     {
      "id": "EUVVcvCdJ6U",
@@ -22,8 +22,8 @@
      "pubDate": "2026-12-24T11:18:03+00:00",
      "thumbnail": "https://i2.ytimg.com/vi/EUVVcvCdJ6U/hqdefault.jpg",
      "short": false,
-     "likes": 2,
-     "views": 53
+     "likes": 3,
+     "views": 55
     },
     {
      "id": "m2b3GUZ9JJI",
@@ -36,14 +36,24 @@
      "views": 15
     },
     {
+     "id": "mpM1g2z6gGc",
+     "title": "రాత్రి 2 AM కి మీ Brain మెసేజ్ పంపితే? 🧠📱 #shorts",
+     "link": "https://www.youtube.com/shorts/mpM1g2z6gGc",
+     "pubDate": "2026-12-28T13:00:34+00:00",
+     "thumbnail": "https://i2.ytimg.com/vi/mpM1g2z6gGc/hqdefault.jpg",
+     "short": true,
+     "likes": 1,
+     "views": 598
+    },
+    {
      "id": "5aHT5jvdztQ",
      "title": "నిద్రలో మీ Brain ని వాష్ చేసే సీక్రెట్! #shorts",
      "link": "https://www.youtube.com/shorts/5aHT5jvdztQ",
      "pubDate": "2026-12-27T15:00:05+00:00",
      "thumbnail": "https://i2.ytimg.com/vi/5aHT5jvdztQ/hqdefault.jpg",
      "short": true,
-     "likes": 21,
-     "views": 1072
+     "likes": 23,
+     "views": 1184
     },
     {
      "id": "gGO5HjltW5A",
@@ -52,8 +62,8 @@
      "pubDate": "2026-12-27T00:30:26+00:00",
      "thumbnail": "https://i4.ytimg.com/vi/gGO5HjltW5A/hqdefault.jpg",
      "short": true,
-     "likes": 5,
-     "views": 490
+     "likes": 6,
+     "views": 831
     },
     {
      "id": "d4qCxCmLHxY",
@@ -63,7 +73,7 @@
      "thumbnail": "https://i1.ytimg.com/vi/d4qCxCmLHxY/hqdefault.jpg",
      "short": true,
      "likes": 6,
-     "views": 354
+     "views": 356
     },
     {
      "id": "TGMNXbWLue0",
@@ -73,17 +83,7 @@
      "thumbnail": "https://i1.ytimg.com/vi/TGMNXbWLue0/hqdefault.jpg",
      "short": true,
      "likes": 8,
-     "views": 167
-    },
-    {
-     "id": "8wuk6od2ZvE",
-     "title": "పచ్చసొన పారేస్తున్నారా? ఆగండి! 🥚 #shorts",
-     "link": "https://www.youtube.com/shorts/8wuk6od2ZvE",
-     "pubDate": "2026-12-25T00:30:07+00:00",
-     "thumbnail": "https://i1.ytimg.com/vi/8wuk6od2ZvE/hqdefault.jpg",
-     "short": true,
-     "likes": 1,
-     "views": 111
+     "views": 169
     },
     {
      "id": "ScVkrf2ozc4",
@@ -93,7 +93,7 @@
      "thumbnail": "https://i4.ytimg.com/vi/ScVkrf2ozc4/hqdefault.jpg",
      "short": true,
      "likes": 6,
-     "views": 274
+     "views": 279
     }
    ]
   },
@@ -109,7 +109,7 @@
      "thumbnail": "https://i1.ytimg.com/vi/DHCfYdCXG4g/hqdefault.jpg",
      "short": false,
      "likes": 0,
-     "views": 6
+     "views": 8
     },
     {
      "id": "o1FHwHZvrhg",
@@ -129,7 +129,7 @@
      "thumbnail": "https://i2.ytimg.com/vi/ymOQUJQPKHw/hqdefault.jpg",
      "short": false,
      "likes": 4,
-     "views": 15
+     "views": 20
     },
     {
      "id": "aEZa4LUvuq0",
