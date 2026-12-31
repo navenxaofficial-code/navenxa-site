@@ -3,6 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+  // Two 200 px players (YouTube's minimum) need 432 px side by side: a narrower phone shows the page slightly smaller so both fit
+  (function () {
+    var m = document.querySelector('meta[name="viewport"]'), a = Math.min(screen.width, screen.height), b = Math.max(screen.width, screen.height), wide = matchMedia("(orientation:landscape)");
+    function fit() { m.content = (wide.matches ? b : a) < 432 ? "width=432" : "width=device-width, initial-scale=1.0"; }
+    fit(); if (wide.addEventListener) wide.addEventListener("change", fit);
+  })();
+  </script>
   <title>DJ Music: Telugu, Tamil, Hindi and English hits, mixed for you | NAVENXA</title>
   <meta name="description" content="Free two-deck party player. Telugu, Tamil, Hindi and English hits start at their best part and blend into the next song. No sign in, no payment.">
   <link rel="canonical" href="https://navenxa.com/dj/">
@@ -22,6 +30,7 @@
       --te:#FFD23F; --ta:#FF5C7A; --hi:#2FBF71; --en:#5AA9FF; --a:var(--te); --b:var(--hi);
       --serif:"Linux Libertine","Georgia","Times New Roman","Noto Sans Telugu",serif; }
     * { box-sizing:border-box; margin:0; padding:0; }
+    html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
     body { background:var(--bg); color:var(--text); font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans Telugu",Arial,sans-serif; line-height:1.5; min-height:100vh; }
     button,input { font:inherit; color:inherit; }
     button { cursor:pointer; }
@@ -116,17 +125,17 @@
     @media (max-width:760px) {
       header { padding:8px 0 !important; } header .wrap { padding:0 12px !important; gap:6px !important; } header nav { padding:6px 4px 2px !important; }
       .nx-logo svg { width:36px; height:36px; } .nx-logo span { display:none; }
-      main.wrap { display:flex; flex-direction:column; }
+      main.wrap { display:flex; flex-direction:column; padding:0 12px !important; }
       .top { order:0; padding:10px 0 8px; } h1 { font-size:30px; } .top p { display:none; }
-      .console { order:1; padding:0; margin:0 -20px; border:0; border-radius:0; background:none !important; box-shadow:none !important; }
+      .console { order:1; padding:0; margin:0; border:0; border-radius:0; background:none !important; box-shadow:none !important; }
       .choose { order:2; flex-direction:column; flex-wrap:nowrap; gap:8px; padding:0; margin:4px 0 0; border:0; background:none !important; box-shadow:none !important; -webkit-backdrop-filter:none !important; backdrop-filter:none !important; }
       .pickbar { order:3; } .crates { order:4; }
-      .decks { grid-template-columns:200px 200px; gap:12px; padding:0 20px; overflow:hidden; }
+      .decks { grid-template-columns:200px 200px; gap:8px; justify-content:space-between; }
       .decks .deck.deck { padding:0; border:0; border-radius:0; background:none !important; } .deck.live { order:-1; }
       .rig { gap:0; } .record { display:none; }
       .line { flex-direction:column-reverse; align-items:flex-start; gap:0; margin-top:6px; }
       .state { min-height:20px; } .song { font-size:20px; max-width:100%; } .deck.live .song { white-space:normal; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; }
-      .started .deck:not(.live) .song, .started .deck:not(.live) .film { max-width:calc(100vw - 252px); opacity:.75; }
+      .started .deck:not(.live) .song, .started .deck:not(.live) .film { opacity:.75; }
       .started .deck:not(.live) .seek { visibility:hidden; }
       .seek { gap:8px; } .seek input { height:40px; }
       .console:not(.started) .seek, .console:not(.started) #d1 .line { visibility:hidden; }
@@ -135,7 +144,7 @@
       .choose legend { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
       .set { flex-wrap:nowrap; gap:6px; overflow-x:auto; scrollbar-width:none; }
       .pad, .opt { flex:1 0 auto; } .pad, .opt span { padding:0 7px; min-height:44px; display:grid; place-items:center; border-radius:12px; }
-      .mixer { position:fixed; left:0; right:0; bottom:0; z-index:20; flex-wrap:wrap; gap:6px 12px; padding:8px 20px calc(12px + env(safe-area-inset-bottom)); background:#1B1D23; border-top:1px solid var(--line); }
+      .mixer { position:fixed; left:0; right:0; bottom:0; z-index:20; flex-wrap:wrap; gap:6px 12px; padding:8px 12px calc(12px + env(safe-area-inset-bottom)); background:#1B1D23; border-top:1px solid var(--line); }
       .fader { flex:0 0 100%; order:-1; } .fader input { display:none; } .next:empty { display:none; }
       .mix { flex:1; height:58px; } .mix:hover:not(:disabled) { background:var(--accent); } .mix:active:not(:disabled) { background:var(--yellow); } .play { width:58px; height:58px; }
       .pickbar { padding-top:16px; } .pickbar p { display:none; } .pickbar .queue { flex:1; min-height:46px; font-size:15px; }
