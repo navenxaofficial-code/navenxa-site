@@ -33,30 +33,30 @@
     h1 span { color:var(--yellow); }
     .top p { color:var(--muted); font-size:16px; max-width:50ch; }
 
-    .choose { display:flex; flex-wrap:wrap; justify-content:space-between; gap:14px 24px; padding:11px 18px 14px; margin-bottom:14px; }
+    .choose { display:flex; flex-wrap:wrap; justify-content:space-between; gap:14px 18px; padding:11px 18px 14px; margin-bottom:14px; }
     fieldset { border:0; min-width:0; }
     legend { font-size:13px; font-weight:600; color:var(--muted); margin-bottom:4px; }
     .set { display:flex; flex-wrap:wrap; gap:6px; }
-    .pad, .opt span { display:block; border:1px solid var(--line); background:rgba(255,255,255,.05); border-radius:999px; padding:8px 14px; font-size:14px; font-weight:600; line-height:1.4; }
+    .pad, .opt span { display:block; border:1px solid var(--line); background:rgba(255,255,255,.05); border-radius:999px; padding:8px 12px; font-size:14px; font-weight:600; line-height:1.4; }
     .pad:hover, .opt:hover span { border-color:var(--accent); }
     .pad[aria-pressed="true"], .opt input:checked + span { background:var(--accent); border-color:var(--accent); color:#14161B; }
     .opt { position:relative; }
     .opt input { position:absolute; opacity:0; inset:0; width:100%; height:100%; cursor:pointer; }
     .opt input:focus-visible + span { outline:3px solid var(--yellow); outline-offset:2px; }
 
+    fieldset:disabled { opacity:.4; }
     .console { padding:14px; }
     html[data-glass] .console { -webkit-backdrop-filter:none; backdrop-filter:none; } /* blur behind the players draws them wrong in some browsers */
     .decks { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
     .deck { container-type:inline-size; min-width:0; padding:14px 14px 8px; border-radius:14px; border:1px solid var(--line); background:radial-gradient(circle at 60% 34%, color-mix(in srgb, var(--c) 24%, transparent), transparent 62%) #0C0D11; }
     #d1 { background:radial-gradient(circle at 40% 34%, color-mix(in srgb, var(--c) 24%, transparent), transparent 62%) #0C0D11; }
     .deck:not(.live) { background:#0C0D11 !important; }
-    .rig { position:relative; display:flex; height:216px; overflow:hidden; }
+    .rig { position:relative; display:flex; align-items:center; gap:18px; height:200px; }
     #d1 .rig { flex-direction:row-reverse; }
-    /* YouTube requires a visible, uncovered player of at least 200 x 200 px: it is the record sleeve */
-    .video { position:relative; z-index:2; flex:0 0 216px; height:216px; background:#000; box-shadow:0 0 26px #000; }
+    /* YouTube requires a visible, uncovered player of at least 200 x 200 px: it sits beside the record, never over it */
+    .video { flex:0 0 200px; height:200px; background:#000; outline:1px solid var(--line); }
     .video iframe, .video > div { display:block; width:100%; height:100%; border:0; }
-    .record { position:relative; flex:0 0 216px; height:216px; margin-left:-24px; border-radius:50%; background:repeating-radial-gradient(circle, #17181D 0 2px, #26282F 2px 3px); box-shadow:inset 0 0 0 2px #34363E; }
-    #d1 .record { margin:0 -24px 0 0; }
+    .record { position:relative; flex:0 1 200px; min-width:0; aspect-ratio:1; border-radius:50%; background:repeating-radial-gradient(circle, #17181D 0 2px, #26282F 2px 3px); box-shadow:inset 0 0 0 2px #34363E; }
     .record::before { content:""; position:absolute; inset:0; border-radius:50%; background:conic-gradient(from 20deg, transparent 0 8%, rgba(255,255,255,.20) 13%, transparent 19% 58%, rgba(255,255,255,.15) 63%, transparent 69%); }
     .label { position:absolute; inset:32%; border-radius:50%; background:var(--c); display:grid; place-items:center; animation:spin 1.8s linear infinite paused; }
     .label svg { width:50%; }
@@ -66,7 +66,7 @@
     .arm::before { content:""; position:absolute; left:-7px; top:1px; width:22px; height:22px; border-radius:50%; background:#C9CCD3; box-shadow:inset 0 0 0 5px #6D7079; }
     .arm::after { content:""; position:absolute; left:2px; top:16px; width:4px; height:132px; border-radius:2px; background:linear-gradient(#C9CCD3 0 112px, var(--accent) 112px); }
     #d1 .arm { right:auto; left:8px; transform:rotate(calc(-1 * var(--arm,5deg))); }
-    @container (max-width:470px) { .arm { display:none; } }
+    @container (max-width:485px) { .arm { display:none; } }
     .line { display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin-top:8px; }
     .song { font-family:var(--serif); font-size:28px; font-weight:600; line-height:1.25; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; }
     .film { color:var(--muted); font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-height:21px; }
@@ -116,7 +116,7 @@
       .console { padding:10px; }
       .decks { grid-template-columns:1fr; gap:10px; }
       .deck { padding:10px 10px 4px; } .deck.live { order:-1; }
-      .rig, .record { height:204px; } .video { flex-basis:204px; height:204px; } .record { flex-basis:204px; }
+      .rig { gap:12px; }
       .song { font-size:23px; }
       .mixer { position:sticky; bottom:0; flex-wrap:wrap; gap:6px 10px; padding:10px 0 4px; background:#1B1D23; z-index:5; }
       .mix { flex:1; }
@@ -144,6 +144,7 @@
             <label class="opt"><input type="radio" name="mood" value="all" checked><span>Any</span></label>
             <label class="opt"><input type="radio" name="mood" value="mass"><span>Dance</span></label>
             <label class="opt"><input type="radio" name="mood" value="party"><span>Party</span></label>
+            <label class="opt"><input type="radio" name="mood" value="mashup"><span>Mashups</span></label>
             <label class="opt"><input type="radio" name="mood" value="melody"><span>Melody</span></label></div></fieldset>
       <fieldset id="cut"><legend>Play</legend><div class="set">
             <label class="opt"><input type="radio" name="cut" value="30" checked><span>Hook only</span></label>
@@ -175,7 +176,7 @@
     <div class="crates" id="crates"></div>
   </main>
   <footer>
-    <div class="wrap">Free to use. Songs play from their official YouTube videos, shown as the record sleeve. YouTube may show ads. We do not host or download any music. By playing, you agree to the <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube Terms of Service</a> and <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>. Your language choices stay in this browser.</div>
+    <div class="wrap">Free to use. Songs play from their official YouTube videos, shown beside each record. YouTube may show ads. We do not host or download any music. By playing, you agree to the <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube Terms of Service</a> and <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>. Your language choices stay in this browser.</div>
     <div class="wrap" style="padding-top:10px !important">© 2026 Navenxa. <a href="mailto:collab@navenxa.com">collab@navenxa.com</a>, <a href="/privacy/">Privacy Policy</a></div>
   </footer>
   <script>
@@ -296,8 +297,11 @@
     function say(t) { $("#msg").textContent = t || ""; }
     function fmt(s) { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ":" + ("0" + s % 60).slice(-2); }
     function pool() { return SONGS.filter(function (s) { return langs.indexOf(s.l) > -1 && (inMood(s)) && !bad[s.id]; }); }
-    function inMood(s) { return mood === "all" || (mood === "party" ? PARTY.indexOf(s.t) > -1 : s.m === mood); }
-    function startOf(s) { return cut ? s.at : 0; }
+    function inMood(s) { return mood === "all" || (mood === "party" || mash() ? PARTY.indexOf(s.t) > -1 : s.m === mood); }
+    // Mashups: two party songs trade short pieces of their hooks. Each song gets 3 turns, 6 if picked by hand
+    function mash() { return mood === "mashup"; }
+    function piece() { return mash() ? 8 : cut; }
+    function startOf(s) { return piece() ? s.at : 0; }
     function other() { return decks[1 - live]; }
 
     // Next song: a random one that is not recent and changes language when it can
@@ -314,7 +318,7 @@
     // Load a song silently on a deck and hold it, buffered, at the exact start point
     function prepare(d, song, at, go) {
       if (!song) return;
-      d.song = song; d.from = at; d.prep = true; d.ready = false; d.go = go || null; d.since = Date.now(); d.token++;
+      d.song = song; d.from = at; d.prep = true; d.ready = false; d.go = go || null; d.since = Date.now(); d.token++; d.turns = 0; d.max = 3;
       d.p.mute(); d.p.loadVideoById({ videoId: song.id, startSeconds: at });
       paint();
     }
@@ -339,8 +343,10 @@
     function finish() {
       var f = fade; fade = null; mixAt(f.to);
       var old = decks[live]; live = f.to; old.p.pauseVideo();
-      var s = decks[live].song; recent.push(s.id); if (recent.length > 40) recent.shift();
+      var s = decks[live].song; recent = recent.filter(function (id) { return id !== s.id; }); recent.push(s.id); if (recent.length > 40) recent.shift();
       say(""); if (pick) { var w = pick; pick = null; if (w.song !== s || w.hook) { playNow(w.song, w.hook); if (old.go) return; } }
+      old.turns = (old.turns || 0) + 1; decks[live].from = decks[live].p.getCurrentTime();
+      if (mash() && !f.then && old.turns < (old.max || 3) && pool().indexOf(old.song) > -1) { old.ready = true; paint(); return; }
       var n = f.then && langs.indexOf(f.then.l) > -1 ? f.then : choose(); if (n) prepare(old, n, startOf(n), null);
     }
     function mixNext(ms) {
@@ -357,7 +363,7 @@
       if (fade) { pick = { song:song, hook:hook }; return; }
       if (song === decks[live].song) { if (hook) jump(at); return; }
       if (d.song === song && Math.abs(d.from - at) < 1 && (d.ready || d.prep)) return mixNext(500);
-      prepare(d, song, at, { ms:500 });
+      prepare(d, song, at, { ms:500 }); if (mash()) d.max = 6;
       say("Bringing in " + song.t + ".");
     }
     // Jumping inside the live song: use the buffer if it is there, else bring the new spot in on the other deck
@@ -415,21 +421,21 @@
         else { var k = Math.min(1, (Date.now() - fade.t0) / fade.ms); mixAt(fade.from + (fade.to - fade.from) * k); if (k === 1) finish(); }
       } else if (!paused && !dragging && L.st === 1) {
         var t = L.p.getCurrentTime(), len = L.p.getDuration();
-        if (len && !O.go && ((cut && t - L.from >= cut) || t > len - 5)) mixNext(3500);
+        if (len && !O.go && ((piece() && t - L.from >= piece()) || t > len - 5)) mixNext(mash() ? 500 : 3500);
       }
     }
     // Seconds until the next song comes in by itself
-    function left(d) { var len = d.p.getDuration() || 0, end = Math.max(0, len - 5); if (cut) end = len ? Math.min(end, d.from + cut) : d.from + cut; return end - (d.p.getCurrentTime() || 0); }
+    function left(d) { var len = d.p.getDuration() || 0, end = Math.max(0, len - 5); if (piece()) end = len ? Math.min(end, d.from + piece()) : d.from + piece(); return end - (d.p.getCurrentTime() || 0); }
     function clock() {
       var nx = other().song, L = decks[live];
-      $("#next").textContent = !started ? "" : fade ? "Mixing in " + fade.d.song.t : paused ? "Paused" : nx ? "Next: " + nx.t + " in " + fmt(Math.ceil(left(L))) : "";
+      $("#next").textContent = !started ? "" : fade ? "Mixing in " + fade.d.song.t : paused ? "Paused" : nx && mash() ? "Mashup: " + L.song.t + " x " + nx.t + ", switching in " + fmt(Math.ceil(left(L))) : nx ? "Next: " + nx.t + " in " + fmt(Math.ceil(left(L))) : "";
       if (!started) return;
       decks.forEach(function (d) {
         if (!d.song || d.scrub) return;
         var t = d.p.getCurrentTime() || 0, len = d.p.getDuration() || 0, r = $("input", d.el);
         $(".now", d.el).textContent = fmt(t); $(".len", d.el).textContent = fmt(len);
-        var on = d.i === live, span = cut || Math.max(1, len - d.from);
-        d.el.style.setProperty("--arm", on ? 43 + 13 * Math.min(1, Math.max(0, (t - d.from) / span)) + "deg" : "5deg");
+        var on = d.i === live, span = piece() || Math.max(1, len - d.from);
+        d.el.style.setProperty("--arm", on ? 36 + 16 * Math.min(1, Math.max(0, (t - d.from) / span)) + "deg" : "5deg");
         r.value = len ? t / len * 1000 : 0; r.style.setProperty("--p", r.value / 10 + "%");
       });
     }
@@ -459,7 +465,7 @@
         list.forEach(function (s) {
           var li = el("li", bad[s.id] ? "bad" : ""); li.dataset.id = s.id;
           var b = el("button", "pick notranslate"); b.type = "button"; b.setAttribute("translate", "no"); b.appendChild(el("b", "", s.t)); b.appendChild(el("small", "", s.f)); b.setAttribute("aria-label", "Play " + s.t + " now"); b.onclick = function () { playNow(s); };
-          var q = el("button", "queue notranslate", "Play hook"); q.type = "button"; q.setAttribute("aria-label", "Play the hook of " + s.t + " now"); q.onclick = function () { playNow(s, true); };
+          var q = el("button", "queue notranslate", mash() ? "Mash it" : "Play hook"); q.type = "button"; q.setAttribute("aria-label", "Play the hook of " + s.t + " now"); q.onclick = function () { playNow(s, true); };
           b.disabled = q.disabled = !!bad[s.id]; li.appendChild(b); li.appendChild(q); ul.appendChild(li);
         });
         c.appendChild(ul); box.appendChild(c);
@@ -482,7 +488,7 @@
         if (!started || paused) return;
         if (fade) return followLang();
         refilter();
-        if (langs.indexOf(decks[live].song.l) < 0) mixNext(1200);
+        if (langs.indexOf(decks[live].song.l) < 0 || (mash() && pool().indexOf(decks[live].song) < 0)) mixNext(1200);
       }, 900);
     }
 
@@ -504,7 +510,10 @@
       $("#pads").appendChild(b);
     });
     showPads();
-    $("#mood").onchange = function (e) { mood = e.target.value; refilter(); };
+    $("#mood").onchange = function (e) {
+      mood = e.target.value; $("#cut").disabled = mash(); if (started) decks[live].from = decks[live].p.getCurrentTime();
+      say(mash() ? "Two songs trade hooks. Press Mash it on any two songs to choose your own pair." : ""); refilter(); followLang();
+    };
     $("#cut").onchange = function (e) { cut = +e.target.value; if (started) decks[live].from = decks[live].p.getCurrentTime(); refilter(true); };
     $("#mix").onclick = function () { started ? mixNext(1800) : begin(); };
     $("#play").onclick = toggle;
