@@ -112,18 +112,37 @@
     li.bad { opacity:.4; }
     footer { margin-top:26px; padding:24px 0 40px; border-top:1px solid var(--line); font-size:14px; color:var(--muted); }
     footer a { color:var(--text); }
+    /* Phone: player first, big one-tap choices, and the play buttons always under the thumb */
     @media (max-width:760px) {
-      .top { padding:18px 0 14px; }
-      .choose { padding:14px 12px; }
-      .pad, .opt span { padding:8px 12px; }
-      .console { padding:10px; }
-      .decks { grid-template-columns:1fr; gap:10px; }
-      .deck { padding:10px 10px 4px; } .deck.live { order:-1; }
-      .rig { gap:12px; }
-      .song { font-size:23px; }
-      .mixer { position:sticky; bottom:0; flex-wrap:wrap; gap:6px 10px; padding:10px 0 4px; background:#1B1D23; z-index:5; }
-      .mix { flex:1; }
-      .fader { flex:0 0 100%; order:3; }
+      header { padding:8px 0 !important; } header .wrap { padding:0 12px !important; gap:6px !important; } header nav { padding:6px 4px 2px !important; }
+      .nx-logo svg { width:36px; height:36px; } .nx-logo span { display:none; }
+      main.wrap { display:flex; flex-direction:column; }
+      .top { order:0; padding:10px 0 8px; } h1 { font-size:30px; } .top p { display:none; }
+      .console { order:1; padding:0; margin:0 -20px; border:0; border-radius:0; background:none !important; box-shadow:none !important; }
+      .choose { order:2; flex-direction:column; flex-wrap:nowrap; gap:8px; padding:0; margin:4px 0 0; border:0; background:none !important; box-shadow:none !important; -webkit-backdrop-filter:none !important; backdrop-filter:none !important; }
+      .pickbar { order:3; } .crates { order:4; }
+      .decks { grid-template-columns:200px 200px; gap:12px; padding:0 20px; overflow:hidden; }
+      .decks .deck.deck { padding:0; border:0; border-radius:0; background:none !important; } .deck.live { order:-1; }
+      .rig { gap:0; } .record { display:none; }
+      .line { flex-direction:column-reverse; align-items:flex-start; gap:0; margin-top:6px; }
+      .state { min-height:20px; } .song { font-size:20px; max-width:100%; } .deck.live .song { white-space:normal; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; }
+      .started .deck:not(.live) .song, .started .deck:not(.live) .film { max-width:calc(100vw - 252px); opacity:.75; }
+      .started .deck:not(.live) .seek { visibility:hidden; }
+      .seek { gap:8px; } .seek input { height:40px; }
+      .console:not(.started) .seek, .console:not(.started) #d1 .line { visibility:hidden; }
+      .seek input::-webkit-slider-thumb { width:22px; height:22px; margin-top:-8.5px; } .seek input::-moz-range-thumb { width:22px; height:22px; }
+      .msg:empty { display:none; }
+      .choose legend { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+      .set { flex-wrap:nowrap; gap:6px; overflow-x:auto; scrollbar-width:none; }
+      .pad, .opt { flex:1 0 auto; } .pad, .opt span { padding:0 7px; min-height:44px; display:grid; place-items:center; border-radius:12px; }
+      .mixer { position:fixed; left:0; right:0; bottom:0; z-index:20; flex-wrap:wrap; gap:6px 12px; padding:8px 20px calc(12px + env(safe-area-inset-bottom)); background:#1B1D23; border-top:1px solid var(--line); }
+      .fader { flex:0 0 100%; order:-1; } .fader input { display:none; } .next:empty { display:none; }
+      .mix { flex:1; height:58px; } .mix:hover:not(:disabled) { background:var(--accent); } .mix:active:not(:disabled) { background:var(--yellow); } .play { width:58px; height:58px; }
+      .pickbar { padding-top:16px; } .pickbar p { display:none; } .pickbar .queue { flex:1; min-height:46px; font-size:15px; }
+      .crates { gap:12px; } .crate { padding:12px 14px 4px; }
+      .crate ul { max-height:none; overflow:visible; padding-right:0; } .crate li:nth-child(n+9) { display:none; }
+      .pick { padding:11px 0; } .pick b { font-size:16px; } .crate .queue { min-height:44px; padding:0 14px; }
+      footer { padding-bottom:130px; }
     }
     @media (prefers-reduced-motion:reduce) { * { transition:none !important; animation:none !important; } }
   </style>
@@ -462,6 +481,7 @@
         $(".state", d.el).textContent = !d.song ? "" : fade ? "Mixing" : on ? (paused ? "Paused" : "Playing") : d.ready ? "Ready" : "Loading";
         $("input", d.el).disabled = !d.song || !started;
       });
+      $("#console").classList.toggle("started", started);
       var m = $("#mix"); m.disabled = !!fade || (!started && !cued); m.textContent = !started && !cued ? "Loading" : !started ? "Start music" : "Mix next";
       var p = $("#play"); p.innerHTML = paused ? ICON.play : ICON.pause; p.setAttribute("aria-label", paused ? "Play" : "Pause");
       document.querySelectorAll("#crates li").forEach(function (li) { li.classList.toggle("on", started && !!decks[live].song && li.dataset.id === decks[live].song.id); });
