@@ -94,7 +94,10 @@
     .fader input::-moz-range-thumb { width:28px; height:40px; border-radius:6px; border:0; background:linear-gradient(90deg,#fff 44%,#14161B 44% 56%,#fff 56%); }
     .msg { font-size:14px; color:var(--muted); text-align:center; min-height:21px; }
 
-    .crates { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:18px; padding:18px 0 10px; }
+    .crates { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:18px; padding:12px 0 10px; }
+    .pickbar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 20px; padding-top:20px; }
+    .pickbar p, .wait { color:var(--muted); font-size:15px; }
+    .wait { padding:4px 0 14px; }
     .crate { padding:14px 6px 6px 16px; min-width:0; }
     .crate h2 { font-family:var(--serif); font-size:25px; font-weight:600; line-height:1.3; display:flex; align-items:center; gap:10px; padding-bottom:8px; }
     .crate h2::before { content:""; width:16px; height:16px; border-radius:50%; background:radial-gradient(circle,#14161B 0 2px,var(--c) 2.5px); }
@@ -135,7 +138,7 @@
   <main class="wrap">
     <div class="top">
       <h1 class="notranslate" translate="no">DJ <span>Music</span></h1>
-      <p>Pick a language and press start. Each song plays its hook, then the next one mixes in by itself.</p>
+      <p>Songs come live from YouTube, so every visit is a new mix. Pick a language, press start, and each hook blends into the next.</p>
     </div>
 
     <div class="choose glass notranslate" translate="no">
@@ -173,6 +176,7 @@
       <p class="msg" id="msg" role="status"></p>
     </section>
 
+    <div class="pickbar"><p>A random pick from YouTube Music hit lists, old and new.</p><button class="queue" id="fresh" type="button">Show other songs</button></div>
     <div class="crates" id="crates"></div>
   </main>
   <footer>
@@ -180,111 +184,35 @@
     <div class="wrap" style="padding-top:10px !important">© 2026 Navenxa. <a href="mailto:collab@navenxa.com">collab@navenxa.com</a>, <a href="/privacy/">Privacy Policy</a></div>
   </footer>
   <script>
-  // id, language, mood, title, film or artist, best-part start (seconds)
-  var SONGS = [
-    ["4_eEgJhsBMo", "te", "mass", "Naatu Naatu", "RRR", 23],
-    ["2mDCVzruYzQ", "te", "mass", "Butta Bomma", "Ala Vaikunthapurramuloo", 27],
-    ["wFAj0pW6xX0", "te", "mass", "Ramuloo Ramulaa", "Ala Vaikunthapurramuloo", 48],
-    ["F5X694sak5U", "te", "mass", "Seeti Maar", "DJ Duvvada Jagannadham", 119],
-    ["YAscOYMTgTs", "te", "mass", "Top Lesi Poddi", "Iddarammayilatho", 21],
-    ["FmjJ-e5uGuY", "te", "mass", "Blockbuster", "Sarrainodu", 55],
-    ["gh3FyLT7WVg", "te", "mass", "Kurchi Madathapetti", "Guntur Kaaram", 43],
-    ["UYcQn_W71vw", "te", "mass", "Dabidi Dibidi", "Daaku Maharaaj", 73],
-    ["GWNrPJyRTcA", "te", "mass", "Chuttamalle", "Devara", 37],
-    ["u_wB6byrl5k", "te", "mass", "Oo Antava", "Pushpa", 19],
-    ["OCg6BWlAXSw", "te", "melody", "Samajavaragamana", "Ala Vaikunthapurramuloo", 58],
-    ["cC8AmhPUJPA", "te", "melody", "Inkem Inkem", "Geetha Govindam", 19],
-    ["txHO7PLGE3o", "te", "melody", "Srivalli", "Pushpa", 33],
-    ["KUN5Uf9mObQ", "ta", "mass", "Arabic Kuthu", "Beast", 29],
-    ["x6Q7c9RyMzk", "ta", "mass", "Rowdy Baby", "Maari 2", 134],
-    ["fRD_3vJagxk", "ta", "mass", "Vaathi Coming", "Master", 155],
-    ["lM8h5Mm6ODo", "ta", "mass", "Kaavaalaa", "Jailer", 31],
-    ["3wDiqlTNlfQ", "ta", "mass", "Naa Ready", "Leo", 77],
-    ["2ogKpj5QuSY", "ta", "mass", "Aaluma Doluma", "Vedalam", 17],
-    ["unQlCp-lL6I", "ta", "mass", "Ranjithame", "Varisu", 212],
-    ["neOasLBWoy0", "ta", "mass", "Monica", "Coolie", 26],
-    ["YR12Z8f1Dh8", "ta", "mass", "Why This Kolaveri Di", "3 (Moonu)", 170],
-    ["i1BqRYMFS08", "ta", "mass", "Appadi Podu", "Ghilli", 84],
-    ["eYq7WapuDLU", "ta", "melody", "Enjoy Enjaami", "Dhee ft. Arivu", 38],
-    ["cEWwJxEq9Lg", "ta", "melody", "Megham Karukatha", "Thiruchitrambalam", 57],
-    ["k4yXQkG2s1E", "hi", "mass", "Kala Chashma", "Baar Baar Dekho", 22],
-    ["caySD0OJJvk", "hi", "mass", "Ghungroo", "War", 49],
-    ["YxWlaYCA8MU", "hi", "mass", "Jhoome Jo Pathaan", "Pathaan", 65],
-    ["II2EO3Nw4m0", "hi", "mass", "Badtameez Dil", "Yeh Jawaani Hai Deewani", 44],
-    ["l_MyUGq7pgs", "hi", "mass", "Malhari", "Bajirao Mastani", 18],
-    ["udra3Mfw2oo", "hi", "mass", "London Thumakda", "Queen", 17],
-    ["_KhQT-LGb-4", "hi", "mass", "Aankh Marey", "Simmba", 16],
-    ["HoCwa6gnmM0", "hi", "mass", "Nashe Si Chadh Gayi", "Befikre", 19],
-    ["roz9sXFkTuE", "hi", "mass", "Aaj Ki Raat", "Stree 2", 14],
-    ["jCEdTq3j-0U", "hi", "mass", "Gallan Goodiyaan", "Dil Dhadakne Do", 20],
-    ["BddP6PYo2gs", "hi", "melody", "Kesariya", "Brahmastra", 12],
-    ["Umqb9KENgmk", "hi", "melody", "Tum Hi Ho", "Aashiqui 2", 164],
-    ["OPf0YbXqDm0", "en", "mass", "Uptown Funk", "Mark Ronson, Bruno Mars", 20],
-    ["JGwWNGJdvx8", "en", "mass", "Shape of You", "Ed Sheeran", 19],
-    ["kJQP7kiw5Fk", "en", "mass", "Despacito", "Luis Fonsi, Daddy Yankee", 122],
-    ["4NRXx6U8ABQ", "en", "mass", "Blinding Lights", "The Weeknd", 130],
-    ["TUVcZfQe-Kw", "en", "mass", "Levitating", "Dua Lipa", 16],
-    ["pRpeEdMmmQ0", "en", "mass", "Waka Waka", "Shakira", 49],
-    ["t4H_Zoh7G5A", "en", "mass", "On The Floor", "Jennifer Lopez, Pitbull", 107],
-    ["9bZkp7q19f0", "en", "mass", "Gangnam Style", "PSY", 56],
-    ["YqeW9_5kURI", "en", "mass", "Lean On", "Major Lazer, DJ Snake", 30],
-    ["IcrbM1l_BoI", "en", "mass", "Wake Me Up", "Avicii", 64],
-    ["ekr2nIex040", "en", "mass", "APT.", "ROSÉ, Bruno Mars", 19],
-    ["2Vv-BfVoq4g", "en", "melody", "Perfect", "Ed Sheeran", 23],
-    ["60ItHLz5WEA", "en", "melody", "Faded", "Alan Walker", 45],
-    ["LZXJUE9OH_0", "te", "mass", "Kissik", "Pushpa 2", 69],
-    ["m7gCn9u9bM4", "te", "mass", "Peelings", "Pushpa 2", 81],
-    ["HZ_Q20ir-gg", "te", "mass", "Ayudha Pooja", "Devara", 15],
-    ["J7Qf8bQRPuc", "te", "mass", "Mind Block", "Sarileru Neekevvaru", 19],
-    ["madsiEmiEZo", "te", "mass", "Jigelu Rani", "Rangasthalam", 25],
-    ["GWWHI7SE0KQ", "te", "mass", "Rangamma Mangamma", "Rangasthalam", 24],
-    ["GFEj1vnhvxA", "te", "mass", "Pakka Local", "Janatha Garage", 19],
-    ["Er8D49RPLCs", "te", "mass", "Boss Party", "Waltair Veerayya", 47],
-    ["BfpW9rwPwIE", "te", "mass", "Ticket Eh Konakunda", "Tillu Square", 31],
-    ["M-954V9LORI", "te", "mass", "Tillu Anna DJ Pedithe", "DJ Tillu", 15],
-    ["wmWJ5Hn0CrY", "te", "mass", "Dhoom Dhaam Dhosthaan", "Dasara", 149],
-    ["_JVghQCWnRI", "te", "melody", "Choosi Chudangane", "Chalo", 45],
-    ["Zc7SeDL-0uE", "te", "melody", "Nuvvunte Naa Jathagaa", "I (Manoharudu)", 184],
-    ["MkUIQm--UfA", "ta", "mass", "Vaathi Raid", "Master", 148],
-    ["gB2zKZxESTg", "ta", "mass", "Hukum", "Jailer", 60],
-    ["1OjZnGZjOA0", "ta", "mass", "Pathala Pathala", "Vikram", 61],
-    ["rtd_VveAEaI", "ta", "mass", "Verithanam", "Bigil", 20],
-    ["xsbLtHql4g8", "ta", "mass", "Aalaporan Thamizhan", "Mersal", 195],
-    ["88iypMO9H7g", "ta", "mass", "Marana Mass", "Petta", 17],
-    ["HfMTwkVQohM", "ta", "mass", "Jimikki Ponnu", "Varisu", 97],
-    ["NSOJzREQzsk", "ta", "mass", "Danga Maari Oodhari", "Anegan", 215],
-    ["xZ92nnR1Pt8", "ta", "mass", "Selfie Pulla", "Kaththi", 200],
-    ["tYSrY4iPX6w", "ta", "mass", "Tum Tum", "Enemy", 42],
-    ["YFYiTS46x-8", "ta", "melody", "Hosanna", "Vinnaithaandi Varuvaayaa", 86],
-    ["M4EZHGFK-1c", "hi", "mass", "Chammak Challo", "Ra.One", 156],
-    ["69CEiHfS_mc", "hi", "mass", "Lungi Dance", "Chennai Express", 17],
-    ["TRa9IMvccjg", "hi", "mass", "Dilbar", "Satyameva Jayate", 14],
-    ["_uUdJalMaF8", "hi", "mass", "O Saki Saki", "Batla House", 14],
-    ["huxhqphtDrM", "hi", "mass", "Besharam Rang", "Pathaan", 17],
-    ["wDIrpvH8MzE", "hi", "mass", "Desi Girl", "Dostana", 34],
-    ["0WtRNGubWGA", "hi", "mass", "Balam Pichkari", "Yeh Jawaani Hai Deewani", 63],
-    ["LK7-_dgAVQE", "hi", "mass", "Tauba Tauba", "Bad Newz", 102],
-    ["Rd9wF5fAnVw", "hi", "mass", "Zingaat", "Dhadak", 39],
-    ["kd5KqlmcHNo", "hi", "mass", "The Breakup Song", "Ae Dil Hai Mushkil", 21],
-    ["iwlUeXLPvf0", "hi", "mass", "Kar Gayi Chull", "Kapoor & Sons", 17],
-    ["gvyUuxdRdR4", "hi", "melody", "Raataan Lambiyan", "Shershaah", 10],
-    ["ElZfdU54Cp8", "hi", "melody", "Apna Bana Le", "Bhediya", 27],
-    ["09R8_2nJtjg", "en", "mass", "Sugar", "Maroon 5", 58],
-    ["q0hyYWKXF0Q", "en", "mass", "Dance Monkey", "Tones and I", 17],
-    ["ixkoVwKQaJg", "en", "mass", "Taki Taki", "DJ Snake, Selena Gomez, Ozuna, Cardi B", 19],
-    ["DUT5rEU6pqM", "en", "mass", "Hips Don't Lie", "Shakira, Wyclef Jean", 16],
-    ["KQ6zr6kCPj8", "en", "mass", "Party Rock Anthem", "LMFAO", 212],
-    ["hHUbLv4ThOo", "en", "mass", "Timber", "Pitbull, Kesha", 15],
-    ["CQLsdm1ZYAw", "en", "mass", "Calm Down", "Rema", 18],
-    ["UqyT8IEBkvY", "en", "mass", "24K Magic", "Bruno Mars", 18],
-    ["31crA53Dgu0", "en", "mass", "Cheap Thrills", "Sia", 18],
-    ["uSD4vsh1zDA", "en", "mass", "I Gotta Feeling", "The Black Eyed Peas", 39],
-    ["JRfuAukYTKg", "en", "mass", "Titanium", "David Guetta, Sia", 45],
-    ["euCqAq6BRa4", "en", "melody", "Let Me Love You", "DJ Snake, Justin Bieber", 27],
-    ["0zGcUoRlhmw", "en", "melody", "Closer", "The Chainsmokers, Halsey", 57]
-  ].map(function (s) { return { id:s[0], l:s[1], m:s[2], t:s[3], f:s[4], at:s[5] }; });
-  // The "Party" mood: floor fillers. They stay in Dance too.
-  var PARTY = "Ramuloo Ramulaa|Seeti Maar|Top Lesi Poddi|Blockbuster|Kurchi Madathapetti|Dabidi Dibidi|Oo Antava|Kissik|Peelings|Mind Block|Jigelu Rani|Pakka Local|Boss Party|Ticket Eh Konakunda|Tillu Anna DJ Pedithe|Arabic Kuthu|Rowdy Baby|Kaavaalaa|Ranjithame|Monica|Appadi Podu|Danga Maari Oodhari|Selfie Pulla|Jimikki Ponnu|Tum Tum|Kala Chashma|Ghungroo|Badtameez Dil|London Thumakda|Aankh Marey|Nashe Si Chadh Gayi|Aaj Ki Raat|Gallan Goodiyaan|Chammak Challo|Lungi Dance|Dilbar|O Saki Saki|Besharam Rang|Desi Girl|Balam Pichkari|Tauba Tauba|The Breakup Song|Kar Gayi Chull|Uptown Funk|Despacito|Levitating|On The Floor|Gangnam Style|APT.|Taki Taki|Hips Don't Lie|Party Rock Anthem|Timber|24K Magic|Cheap Thrills|I Gotta Feeling|Sugar".split("|");
+  // No songs are stored here. These are YouTube Music's own playlists, which YouTube keeps up to date.
+  // language, moods it fits, playlist (all start with RDCLAK5uy_)
+  var LISTS = [
+    ["te", ["mass", "party"], "n0a1W54UyoGGn07f8CqYeQoXt2bhmgRPM"],   // Tollywood Dance Hitlist
+    ["te", [], "kYpEUFxXNvVCmbwPpDsBg0wCSuLsqeLVM"],                  // Telugu Hits 2026
+    ["te", [], "kNVZmuXhmEKIMMdOtksUzOwpJ98rZMvo8"],                  // Iconic Tollywood Hits
+    ["te", [], "mjmO4BkT8fIPdlNLaoJxTVCsVGuabnQT8"],                  // Telugu Hits 2025
+    ["te", ["melody"], "kL4hvjxBLCelSl5FAxkEl_fDMbXrGzdQM"],          // Tollywood Romance Essentials
+    ["te", ["melody"], "mobUQoWWE7bCp6QlBYKVF3TPITZUhvTM8"],          // Tollywood Romance
+    ["ta", ["mass"], "kNfw-ZAY4EUIaID3bIjJz9KElpywxkI7o"],            // Kollywood Dance Hitlist
+    ["ta", ["party", "mass"], "kxyDfb8adHA-cigfDo_m-thB3GIvSiQSQ"],   // Kollywood Party
+    ["ta", ["mass", "party"], "mONI8R419TGO-Shho1pq495gCsEVTi6D4"],   // Kollywood Kuthu
+    ["ta", [], "kGe1PylaE2pmTrZZZh8PWLlh7eelpeZwo"],                  // Iconic Kollywood Hits
+    ["ta", [], "nTbyVypdXPQd00z15bTWjZr7pG-26yyQ4"],                  // Kollywood Hitlist
+    ["ta", ["melody"], "mXUrV3_kqn3WUflvb3nZr35f3F5Q049H0"],          // Kollywood Romance Hitlist
+    ["hi", ["mass"], "kjNBBWqyQ_Cy14B0P4xrcKgd39CRjXXKk"],            // Bollywood Dance Hitlist
+    ["hi", ["mass"], "m1SfwuulEBVcweY5bCV8jJ6ZCn8M2gKGM"],            // Bollywood Dance Essentials
+    ["hi", ["mass"], "kkmYQJUx6MqEE1Uj3Y0UhBxzwOfAWpHm0"],            // 10s Bollywood Dance
+    ["hi", ["party"], "l_Bj8rMsjkhFMMs-eLrA17_zjr9r6g_Eg"],           // Bollywood Party
+    ["hi", ["party", "mass"], "nbTnrBv4CxZys35IAzhO0-fFCiKD58qzo"],   // Bollywood Fire
+    ["hi", ["melody"], "mgEm8q7vw-VJ8DeKUOCZqKgileRj9GnQ4"],          // Bollywood Romance Essentials
+    ["hi", ["melody"], "mypHeJ-B5f7-OgrxJcXeiHSotjIJ_UDhQ"],          // Bollywood Romance Hitlist
+    ["en", ["mass", "party"], "mkXiaMATud8GJQ3aX7f0nCeCqvehA9wTQ"],   // Dance Party Hits
+    ["en", ["party"], "nvu_HUY0DPNpbB_V0moUfs9s5zABAF8xQ"],           // Ultimate '90s Party
+    ["en", [], "nmS3YoxSwVVQk9lEQJ0UX4ZCjXsW_psU8"],                  // Pop's Biggest Hits
+    ["en", ["melody"], "n8uk1Fcot716E7mchDmOSViUixZn-FwlQ"]           // Happy Love Songs
+  ].map(function (x) { return { l:x[0], m:x[1], id:"RDCLAK5uy_" + x[2] }; });
+  var SONGS = [], BYID = {};
+  var HOOK = 45; // seconds: where the best-loved part has usually begun
   var LANG = { te:"Telugu", ta:"Tamil", hi:"Hindi", en:"English" };
   (function () {
     var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -297,12 +225,89 @@
     function say(t) { $("#msg").textContent = t || ""; }
     function fmt(s) { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ":" + ("0" + s % 60).slice(-2); }
     function pool() { return SONGS.filter(function (s) { return langs.indexOf(s.l) > -1 && (inMood(s)) && !bad[s.id]; }); }
-    function inMood(s) { return mood === "all" || (mood === "party" || mash() ? PARTY.indexOf(s.t) > -1 : s.m === mood); }
+    // Works for a song and for a playlist
+    function inMood(o) { return mood === "all" || (mash() ? o.m.indexOf("party") > -1 || o.m.indexOf("mass") > -1 : o.m.indexOf(mood) > -1); }
     // Mashups: two party songs trade short pieces of their hooks. Each song gets 3 turns, 6 if picked by hand
     function mash() { return mood === "mashup"; }
     function piece() { return mash() ? 8 : cut; }
     function startOf(s) { return piece() ? s.at : 0; }
     function other() { return decks[1 - live]; }
+
+    function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+    LISTS = shuffle(LISTS);
+
+    // Song names come from YouTube too, only for the songs on screen
+    function tidy(s) {
+      return s.replace(/[(\[][^)\]]*(video|audio|lyric|official|visuali[sz]er|4k|8k|hindi|telugu|tamil)[^)\]]*[)\]]/gi, " ")
+        .replace(/\b(full|official|lyrical|lyrics?|video|audio|songs?|music|4k|8k|hd|with|telugu|tamil|visuali[sz]er)\b/gi, " ")
+        .replace(/\(\s*\)|\[\s*\]/g, " ").replace(/பாடல்வரிகள்|பாடல்|தமிழ்/g, " ").replace(/#/g, " ").replace(/\s+/g, " ").replace(/^[\s:,.\/\-–"“”|]+|[\s:,\/\-–"“”|]+$/g, "");
+    }
+    function names(title, by, lang) {
+      var m = title.match(/\(from "([^"]+)"\)/i), topic = / - Topic$/.test(by), who = by.replace(/ - Topic$/, "").replace(/VEVO$/, "");
+      if (m) return [tidy(title.replace(m[0], "")) || title, m[1]];
+      if (topic) return [tidy(title) || title, who === "Release" ? "" : who];
+      var seg = title.split(/\s*\|+\s*|\s+II\s+/).filter(Boolean), head = seg[0], raw = head.split(/\s+[-–]\s*|\s*[-–]\s+|:\s+/).filter(tidy), parts = raw.map(tidy);
+      var film = seg[1] ? tidy(seg[1]) : ""; if (film.length > 34) film = "";
+      if (parts.length > 1) { // "Film - Song Video", "Song - Film", "FILM: Song", "Artist - Song"
+        var hint = raw.map(function (x) { return /\b(song|video|lyrical)\b|பாடல்/i.test(x.replace(/\(.*?\)/g, "")); }), k = hint.indexOf(true);
+        if (k < 0 || hint.lastIndexOf(true) !== k) k = lang === "en" || lang === "ta" || /^[^-–]*:\s/.test(head) && tidy(head.split(":")[0]) ? 1 : 0;
+        return [parts[k], parts[k ? 0 : 1]];
+      }
+      return [parts[0] || tidy(title) || title, film || who];
+    }
+    function meta(s) {
+      if (s.asked) return; s.asked = true;
+      fetch("https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v=" + s.id).then(function (r) {
+        if (r.ok) return r.json().then(function (j) { var n = names(j.title, j.author_name || "", s.l); s.t = n[0]; s.f = n[1]; });
+        if (r.status < 500 && r.status !== 429) bad[s.id] = 1;
+      }).catch(function () { s.asked = false; }).then(function () {
+        document.querySelectorAll('#crates li[data-id="' + s.id + '"]').forEach(function (li) { if (bad[s.id]) li.remove(); else label(li, s); });
+        paint();
+      });
+    }
+
+    // Ask a deck that is not on air for a playlist; YouTube answers with the ids in it today.
+    // Its first answer still holds the playlist asked for before, so ask twice and keep the second.
+    function loadOn(d, list) {
+      return new Promise(function (done) {
+        var tk = ++d.token, t0, round = 0; d.busy = true; d.ready = d.prep = false;
+        function ask() { round++; t0 = Date.now(); d.p.cuePlaylist({ listType:"playlist", list:list.id }); }
+        ask();
+        var iv = setInterval(function () {
+          if (d.token !== tk) { clearInterval(iv); return done(); }
+          var p = d.p.getPlaylist() || [], age = Date.now() - t0;
+          if (age < 60 || (!p.length && age < (round === 1 ? 1500 : 5000))) return;
+          if (round === 1) return ask();
+          clearInterval(iv); d.busy = false; list.done = true; list.got = p.length;
+          p.forEach(function (id) {
+            var s = BYID[id]; if (!s) { s = BYID[id] = { id:id, l:list.l, m:[], t:"Loading title", f:"", at:HOOK }; SONGS.push(s); }
+            list.m.forEach(function (m) { if (s.m.indexOf(m) < 0) s.m.push(m); });
+          });
+          done();
+        }, 30);
+      });
+    }
+    // Playlists are in random order. Two for every chosen language and mood, a third before the music starts
+    function wanted() {
+      for (var n = 1; n < (started ? 3 : 4); n++) for (var k = 0; k < langs.length; k++) {
+        var fit = LISTS.filter(function (x) { return x.l === langs[k] && inMood(x); });
+        if (fit.filter(function (x) { return x.done; }).length < Math.min(n, fit.length)) return fit.filter(function (x) { return !x.done; })[0];
+      }
+      return null;
+    }
+    var pumping = false;
+    function pump() {
+      if (pumping || ready < 2) return;
+      var x = wanted();
+      if (!x) { if (started && !fade && !other().prep && !other().ready && !other().busy) { var n = choose(); if (n) prepare(other(), n, startOf(n), null); } return; }
+      if (started && (fade || other().go)) { setTimeout(pump, 300); return; }
+      pumping = true;
+      loadOn(started ? other() : decks[1], x).then(function () {
+        pumping = false;
+        if (!started && !cued) { cued = choose(); if (cued) { meta(cued); decks[0].p.cueVideoById({ videoId:cued.id, startSeconds:startOf(cued) }); } }
+        crates(); setTimeout(pump, 0);
+      });
+    }
 
     // Next song: a random one that is not recent and changes language when it can
     function choose() {
@@ -318,12 +323,13 @@
     // Load a song silently on a deck and hold it, buffered, at the exact start point
     function prepare(d, song, at, go) {
       if (!song) return;
-      d.song = song; d.from = at; d.prep = true; d.ready = false; d.go = go || null; d.since = Date.now(); d.token++; d.turns = 0; d.max = 3;
+      meta(song); d.busy = false; d.song = song; d.from = at; d.prep = true; d.ready = false; d.go = go || null; d.since = Date.now(); d.token++; d.turns = 0; d.max = 3;
       d.p.mute(); d.p.loadVideoById({ videoId: song.id, startSeconds: at });
       paint();
     }
     function held(d) { // called when the prepared video is really running at its start point
       d.prep = false; d.ready = true; d.since = 0;
+      if (d.p.getDuration() > 480) { var g0 = d.go; bad[d.song.id] = 1; var nx = choose(); if (nx) return prepare(d, nx, startOf(nx), g0); } // a jukebox, not a song
       if (d.go) { var g = d.go; d.go = null; switchTo(d, g.ms, g.then); }
       else d.p.pauseVideo();
       paint();
@@ -351,7 +357,7 @@
     }
     function mixNext(ms) {
       if (!started || fade) return;
-      var d = other();
+      var d = other(); if (d.busy) return;
       if (d.ready) switchTo(d, ms); else if (d.prep) { d.go = { ms:ms }; say("Next song is loading. This one keeps playing."); }
       else { var n = choose(); if (n) prepare(d, n, startOf(n), { ms:ms }); }
       paint();
@@ -376,9 +382,9 @@
     }
     function begin(song, at) {
       if (started || ready < 2) return;
-      song = song || (cued && pool().indexOf(cued) > -1 ? cued : choose()); if (!song) return say("No songs match. Turn on another language or mood.");
+      song = song || (cued && pool().indexOf(cued) > -1 ? cued : choose()); if (!song) return say("Songs are still loading. Try again in a second.");
       started = true; var d = decks[live];
-      d.song = song; d.from = at == null ? startOf(song) : at; recent.push(song.id);
+      d.song = song; d.from = at == null ? startOf(song) : at; recent.push(song.id); meta(song);
       d.p.unMute(); d.p.setVolume(100); d.g = 1; d.p.loadVideoById({ videoId:song.id, startSeconds:d.from }); d.since = Date.now();
       $("#play").hidden = false; $("#fader").disabled = false; paint(); keepAwake();
     }
@@ -397,12 +403,13 @@
       if (s === 1 && d.i === live && !fade && paused) { paused = false; }
       if (s === 2 && d.i === live && !fade && !d.prep && started) { paused = true; }
       if (s === 1 && d.i !== live && !d.prep && !fade) d.p.pauseVideo();
-      if (s === 1 && d.i === live && !other().song) { d.since = 0; var n = choose(); prepare(other(), n, n ? startOf(n) : 0, null); }
+      if (s === 1 && d.i === live && !other().song && !other().busy) { d.since = 0; var n = choose(); prepare(other(), n, n ? startOf(n) : 0, null); }
       if (s === 0 && d.i === live && !fade) mixNext(300);
       paint();
     }
     function onError(d) {
-      if (!started) { if (cued) bad[cued.id] = 1; cued = choose(); if (cued) d.p.cueVideoById({ videoId:cued.id, startSeconds:startOf(cued) }); crates(); return; }
+      if (d.busy) return;
+      if (!started) { if (cued) bad[cued.id] = 1; cued = choose(); if (cued) { meta(cued); d.p.cueVideoById({ videoId:cued.id, startSeconds:startOf(cued) }); } crates(); return; }
       if (d.song) { bad[d.song.id] = 1; say(d.song.t + " is not available here, so it was skipped."); crates(); }
       var go = d.go, n = choose(); if (!n) return;
       if (fade && fade.d === d) { fade = null; mixAt(live); go = { ms:900 }; }
@@ -451,30 +458,41 @@
         $(".state", d.el).textContent = !d.song ? "" : fade ? "Mixing" : on ? (paused ? "Paused" : "Playing") : d.ready ? "Ready" : "Loading";
         $("input", d.el).disabled = !d.song || !started;
       });
-      var m = $("#mix"); m.disabled = ready < 2 || !!fade; m.textContent = ready < 2 ? "Loading" : !started ? "Start music" : "Mix next";
+      var m = $("#mix"); m.disabled = !!fade || (!started && !cued); m.textContent = !started && !cued ? "Loading" : !started ? "Start music" : "Mix next";
       var p = $("#play"); p.innerHTML = paused ? ICON.play : ICON.pause; p.setAttribute("aria-label", paused ? "Play" : "Pause");
       document.querySelectorAll("#crates li").forEach(function (li) { li.classList.toggle("on", started && !!decks[live].song && li.dataset.id === decks[live].song.id); });
     }
     function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+    // 24 random songs per language are listed; the mix itself picks from everything in the playlists
+    var shown = {}, SHOW = 24;
+    function label(li, s) {
+      $("b", li).textContent = s.t; $("small", li).textContent = s.f;
+      $(".pick", li).setAttribute("aria-label", "Play " + s.t + " now"); $(".queue", li).setAttribute("aria-label", "Play the hook of " + s.t + " now");
+    }
     function crates() {
       var box = $("#crates"); box.textContent = "";
       Object.keys(LANG).filter(function (l) { return langs.indexOf(l) > -1; }).forEach(function (l) {
-        var list = SONGS.filter(function (s) { return s.l === l && (inMood(s)); }); if (!list.length) return;
+        var fit = LISTS.filter(function (x) { return x.l === l && inMood(x); }), key = l + mood;
+        var full = fit.filter(function (x) { return x.done; }).length >= Math.min(2, fit.length);
+        if (!shown[key] && full) shown[key] = shuffle(SONGS.filter(function (s) { return s.l === l && inMood(s) && !bad[s.id]; })).slice(0, SHOW);
         var c = el("section", "crate glass"); c.style.setProperty("--c", "var(--" + l + ")"); c.appendChild(el("h2", "", LANG[l]));
+        if (!shown[key]) { c.appendChild(el("p", "wait", "Getting songs from YouTube")); box.appendChild(c); return; }
         var ul = el("ul");
-        list.forEach(function (s) {
-          var li = el("li", bad[s.id] ? "bad" : ""); li.dataset.id = s.id;
-          var b = el("button", "pick notranslate"); b.type = "button"; b.setAttribute("translate", "no"); b.appendChild(el("b", "", s.t)); b.appendChild(el("small", "", s.f)); b.setAttribute("aria-label", "Play " + s.t + " now"); b.onclick = function () { playNow(s); };
-          var q = el("button", "queue notranslate", mash() ? "Mash it" : "Play hook"); q.type = "button"; q.setAttribute("aria-label", "Play the hook of " + s.t + " now"); q.onclick = function () { playNow(s, true); };
-          b.disabled = q.disabled = !!bad[s.id]; li.appendChild(b); li.appendChild(q); ul.appendChild(li);
+        shown[key].forEach(function (s) {
+          if (bad[s.id]) return;
+          var li = el("li"); li.dataset.id = s.id;
+          var b = el("button", "pick notranslate"); b.type = "button"; b.setAttribute("translate", "no"); b.appendChild(el("b")); b.appendChild(el("small")); b.onclick = function () { playNow(s); };
+          var q = el("button", "queue notranslate", mash() ? "Mash it" : "Play hook"); q.type = "button"; q.onclick = function () { playNow(s, true); };
+          li.appendChild(b); li.appendChild(q); label(li, s); ul.appendChild(li); meta(s);
         });
         c.appendChild(ul); box.appendChild(c);
       });
       paint();
     }
+    $("#fresh").onclick = function () { shown = {}; crates(); };
     function refilter(force) {
-      crates(); var d = other();
-      if (!started && ready && cued && (force || pool().indexOf(cued) < 0)) { cued = pool().indexOf(cued) > -1 ? cued : choose(); if (cued) decks[0].p.cueVideoById({ videoId:cued.id, startSeconds:startOf(cued) }); paint(); }
+      crates(); pump(); var d = other(); if (d.busy) return;
+      if (!started && ready && cued && (force || pool().indexOf(cued) < 0)) { cued = pool().indexOf(cued) > -1 ? cued : choose(); if (cued) { meta(cued); decks[0].p.cueVideoById({ videoId:cued.id, startSeconds:startOf(cued) }); } paint(); }
       if (!started || fade || !d.song) return;
       var fits = pool().indexOf(d.song) > -1;
       if (fits && (!force || d.go)) return;
@@ -543,7 +561,7 @@
     window.onYouTubeIframeAPIReady = function () {
       decks.forEach(function (d) {
         d.p = new YT.Player("yt" + d.i, { width:"100%", height:"100%", playerVars:{ playsinline:1, rel:0, origin:location.origin },
-          events:{ onReady:function () { ready++; if (!d.i && !started) { cued = choose(); if (cued) d.p.cueVideoById({ videoId:cued.id, startSeconds:startOf(cued) }); } paint(); }, onStateChange:function (e) { if (d.manual) { d.st = e.data; return; } onState(d, e.data); }, onError:function () { onError(d); } } });
+          events:{ onReady:function () { ready++; pump(); paint(); }, onStateChange:function (e) { if (d.manual) { d.st = e.data; return; } onState(d, e.data); }, onError:function () { onError(d); } } });
       });
       setInterval(tick, 60); setInterval(clock, 300);
     };
