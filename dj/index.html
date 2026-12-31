@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en" data-own-glow>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DJ Music: Telugu, Tamil, Hindi and English hits, mixed for you | NAVENXA</title>
+  <meta name="description" content="Free two-deck party player. Telugu, Tamil, Hindi and English hits start at their best part and blend into the next song. No sign in, no payment.">
+  <link rel="canonical" href="https://navenxa.com/dj/">
+  <meta property="og:title" content="DJ Music | NAVENXA">
+  <meta property="og:description" content="Free two-deck party player for Telugu, Tamil, Hindi and English hits.">
+  <meta property="og:url" content="https://navenxa.com/dj/">
+  <meta property="og:image" content="https://navenxa.com/navenxa-banner.png">
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDgwIDEwODAiPjxyZWN0IHdpZHRoPSIxMDgwIiBoZWlnaHQ9IjEwODAiIGZpbGw9IiMwMDAiLz48cGF0aCBkPSJNMzMwIDc2MCBMMzMwIDMyMCBMNzUwIDc2MCBMNzUwIDMyMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9Ijg2IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48Y2lyY2xlIGN4PSI3NTAiIGN5PSIyNTAiIHI9IjU4IiBmaWxsPSIjRkY4QzAwIi8+PC9zdmc+">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Tammudu+2:wght@500;700;800&family=Noto+Sans+Telugu:wght@400;500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/logo.css?v=5">
+  <link rel="stylesheet" href="/assets/glass.css?v=3">
+  <script src="/assets/glass.js?v=3"></script>
+  <style>
+    :root { --bg:#1D1033; --panel:#2B1A49; --well:#140A26; --text:#FFF6E6; --muted:#C9BBDD; --line:#4A3570;
+      --te:#FFB31A; --ta:#FF5C8F; --hi:#2ED3B7; --en:#8FA8FF; --a:var(--te); --b:var(--hi); }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--bg); color:var(--text); font-family:Inter,"Noto Sans Telugu",Arial,sans-serif; line-height:1.5; min-height:100vh; }
+    button,input { font:inherit; color:inherit; }
+    button { cursor:pointer; }
+    [hidden] { display:none !important; }
+    :focus-visible { outline:3px solid var(--text); outline-offset:2px; }
+    h1,h2,.song,.mix,.pad { font-family:"Baloo Tammudu 2","Noto Sans Telugu",sans-serif; }
+    .top { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px 32px; padding:26px 0 18px; }
+    h1 { font-size:clamp(40px,6vw,64px); font-weight:800; line-height:1; padding-top:.22em; margin-bottom:-.12em; }
+    .top p { color:var(--muted); font-size:16px; max-width:46ch; }
+    .pads { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; }
+    .pad { border:2px solid var(--c); background:transparent; color:var(--c); border-radius:10px; padding:11px 18px 4px; font-size:20px; font-weight:700; line-height:1.3; }
+    .pad[aria-pressed="true"] { background:var(--c); color:#1D1033; }
+
+    .console { background:var(--panel); border-radius:22px; padding:18px; }
+    .decks { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+    .deck { min-width:0; display:grid; grid-template-columns:200px minmax(0,1fr); border-radius:12px; background:var(--well); border-left:8px solid var(--c); overflow:hidden; transition:border-color .3s; }
+    /* YouTube requires a visible player of at least 200 x 200 px, so it sits here like a cover */
+    .video { width:200px; height:200px; background:#000; }
+    .video iframe, .video > div { display:block; width:100%; height:100%; border:0; }
+    .info { min-width:0; padding:14px 18px 10px; display:flex; flex-direction:column; }
+    .bars { flex:1; min-height:34px; display:flex; align-items:flex-end; gap:4px; padding:8px 0 4px; }
+    .bars i { flex:1; max-width:14px; height:100%; border-radius:3px 3px 0 0; background:var(--c); transform:scaleY(.08); transform-origin:bottom; transition:transform .3s; }
+    .deck.sound .bars i { animation:beat .9s ease-in-out infinite alternate; }
+    .bars i:nth-child(3n+1) { animation-duration:.62s !important; animation-delay:-.4s !important; }
+    .bars i:nth-child(4n+2) { animation-duration:.78s !important; animation-delay:-.7s !important; }
+    .bars i:nth-child(5n+3) { animation-duration:.5s !important; animation-delay:-.2s !important; }
+    @keyframes beat { from { transform:scaleY(.14); } to { transform:scaleY(1); } }
+    .line { display:flex; align-items:baseline; justify-content:space-between; gap:10px; }
+    .song { font-size:29px; font-weight:700; line-height:1.15; padding-top:.15em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; }
+    .film { color:var(--muted); font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-height:21px; }
+    .state { flex:0 0 auto; font-size:13px; font-weight:600; color:var(--muted); }
+    .deck.live .state { color:var(--c); }
+    .seek { display:flex; align-items:center; gap:10px; font-size:13px; color:var(--muted); font-variant-numeric:tabular-nums; }
+    input[type=range] { -webkit-appearance:none; appearance:none; background:transparent; height:32px; width:100%; cursor:pointer; touch-action:pan-y; }
+    .seek input::-webkit-slider-runnable-track { height:6px; border-radius:3px; background:linear-gradient(90deg,var(--c) var(--p,0%),var(--line) var(--p,0%)); }
+    .seek input::-moz-range-track { height:6px; border-radius:3px; background:linear-gradient(90deg,var(--c) var(--p,0%),var(--line) var(--p,0%)); }
+    .seek input::-webkit-slider-thumb { -webkit-appearance:none; width:16px; height:16px; margin-top:-5px; border-radius:50%; background:var(--text); }
+    .seek input::-moz-range-thumb { width:16px; height:16px; border:0; border-radius:50%; background:var(--text); }
+
+    .mixer { display:flex; align-items:center; gap:22px; padding-top:18px; }
+    .mix { border:0; border-radius:14px; background:var(--text); color:#1D1033; font-size:24px; font-weight:800; line-height:1.2; padding:18px 28px 9px; min-width:172px; }
+    .mix:disabled { opacity:.55; cursor:wait; }
+    .play { border:2px solid var(--line); background:transparent; border-radius:14px; width:58px; height:58px; display:grid; place-items:center; }
+    .play svg { width:24px; height:24px; fill:currentColor; }
+    .fader { flex:1; min-width:0; }
+    .fader input { height:56px; touch-action:none; }
+    .fader input::-webkit-slider-runnable-track { height:14px; border-radius:7px; background:linear-gradient(90deg,var(--a),var(--b)); }
+    .fader input::-moz-range-track { height:14px; border-radius:7px; background:linear-gradient(90deg,var(--a),var(--b)); }
+    .fader input::-webkit-slider-thumb { -webkit-appearance:none; width:34px; height:52px; margin-top:-19px; border-radius:7px; border:0; background:linear-gradient(90deg,#fff6e6 44%,#1D1033 44% 56%,#fff6e6 56%); box-shadow:0 4px 10px #0008; }
+    .fader input::-moz-range-thumb { width:34px; height:52px; border-radius:7px; border:0; background:linear-gradient(90deg,#fff6e6 44%,#1D1033 44% 56%,#fff6e6 56%); }
+    .opts { display:flex; flex-wrap:wrap; gap:10px 28px; padding-top:16px; }
+    fieldset { border:0; display:flex; align-items:center; gap:4px; flex-wrap:wrap; }
+    legend { float:left; font-size:14px; color:var(--muted); margin-right:8px; }
+    .opt { position:relative; }
+    .opt input { position:absolute; opacity:0; inset:0; width:100%; height:100%; cursor:pointer; }
+    .opt span { display:block; padding:7px 12px; border-radius:8px; font-size:14px; font-weight:600; }
+    .opt input:checked + span { background:var(--line); }
+    .opt input:focus-visible + span { outline:3px solid var(--text); }
+    .msg { min-height:24px; padding-top:12px; font-size:15px; color:var(--muted); }
+
+    .crates { display:grid; grid-template-columns:repeat(auto-fit,minmax(232px,1fr)); gap:8px 26px; padding:30px 0 10px; }
+    .crate h2 { font-size:27px; font-weight:700; color:var(--c); line-height:1.2; padding-top:.15em; border-bottom:3px solid var(--c); }
+    .crate ul { list-style:none; }
+    .crate li { display:flex; align-items:center; border-bottom:1px solid #38255A; }
+    .pick { flex:1; min-width:0; text-align:left; background:none; border:0; padding:9px 4px; }
+    .pick b { display:block; font-weight:600; font-size:16px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .pick small { display:block; font-size:13px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .pick:hover b, li.on .pick b { color:var(--c); }
+    .queue { flex:0 0 auto; border:1px solid var(--line); background:none; border-radius:8px; font-size:13px; padding:8px 10px; min-height:40px; }
+    .queue:hover { border-color:var(--c); color:var(--c); }
+    li.bad { opacity:.4; }
+    footer { margin-top:26px; padding:24px 0 40px; border-top:1px solid var(--line); font-size:14px; color:var(--muted); }
+    footer a { color:var(--text); }
+    @media (max-width:760px) {
+      .top { padding:16px 0 12px; }
+      .pads { width:100%; }
+      .pad { padding:9px 2px 4px; font-size:17px; }
+      .console { padding:10px; margin:0 -10px; border-radius:16px; }
+      .decks { grid-template-columns:1fr; gap:10px; }
+      .deck.live { order:-1; }
+      .line { flex-direction:column-reverse; align-items:flex-start; gap:0; }
+      .song { font-size:21px; max-width:100%; white-space:normal; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
+      .info { padding:10px 10px 4px; } .bars i:nth-child(n+10) { display:none; } .seek { gap:6px; }
+      .mixer { position:sticky; bottom:0; flex-wrap:wrap; gap:4px 10px; padding:10px 0 4px; background:var(--panel); z-index:5; }
+      .mix { flex:1; }
+      .fader { flex:0 0 100%; order:3; }
+    }
+    @media (prefers-reduced-motion:reduce) { * { transition:none !important; animation:none !important; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="nx-logo notranslate" translate="no" href="/" aria-label="Navenxa home"><svg viewBox="0 0 1080 1080" aria-hidden="true"><path d="M330 760 L330 320 L750 760 L750 320" fill="none" stroke="#FFFFFF" stroke-width="86" stroke-linecap="round" stroke-linejoin="round"/><circle cx="750" cy="250" r="58" fill="#FF8C00"/></svg><span>NAVENXA</span></a>
+      <nav><a href="/">Nutrition</a><a href="/food/custom/">Weekly Planner</a><a href="/home/">YouTube</a><a class="hide-s" href="/travel/">Travel</a><a class="hide-s" href="/calculators/">Calculators</a><a class="hide-s" href="/calendar/">Calendar</a><a href="/about/">About</a></nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="top">
+      <div>
+        <h1>DJ Music</h1>
+        <p>Choose your languages and press start. Songs open at their best part and blend into the next one.</p>
+      </div>
+      <div class="pads notranslate" translate="no" id="pads" role="group" aria-label="Languages"></div>
+    </div>
+
+    <section class="console notranslate" translate="no" id="console" aria-label="DJ console">
+      <div class="decks">
+        <div class="deck" id="d0"><div class="video"><div id="yt0"></div></div>
+          <div class="info"><div class="line"><div class="song notranslate" translate="no">Left deck</div><div class="state"></div></div><div class="film notranslate" translate="no"></div>
+          <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="seek"><span class="now">0:00</span><input type="range" min="0" max="1000" value="0" aria-label="Position, left deck" disabled><span class="len">0:00</span></div></div></div>
+        <div class="deck" id="d1"><div class="video"><div id="yt1"></div></div>
+          <div class="info"><div class="line"><div class="song notranslate" translate="no">Right deck</div><div class="state"></div></div><div class="film notranslate" translate="no"></div>
+          <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="seek"><span class="now">0:00</span><input type="range" min="0" max="1000" value="0" aria-label="Position, right deck" disabled><span class="len">0:00</span></div></div></div>
+      </div>
+      <div class="mixer">
+        <button class="play" id="play" type="button" aria-label="Pause" hidden></button>
+        <div class="fader"><input id="fader" type="range" min="0" max="100" value="0" aria-label="Crossfader: left deck to right deck" disabled></div>
+        <button class="mix" id="mix" type="button" disabled>Loading</button>
+      </div>
+      <div class="opts">
+        <fieldset id="cut"><legend>Play each song for</legend>
+          <label class="opt"><input type="radio" name="cut" value="60"><span>1 minute</span></label>
+          <label class="opt"><input type="radio" name="cut" value="100" checked><span>Best part</span></label>
+          <label class="opt"><input type="radio" name="cut" value="0"><span>Full song</span></label></fieldset>
+        <fieldset id="mood"><legend>Mood</legend>
+          <label class="opt"><input type="radio" name="mood" value="all" checked><span>Everything</span></label>
+          <label class="opt"><input type="radio" name="mood" value="mass"><span>Dance</span></label>
+          <label class="opt"><input type="radio" name="mood" value="melody"><span>Melody</span></label></fieldset>
+      </div>
+      <p class="msg" id="msg" role="status"></p>
+    </section>
+
+    <div class="crates" id="crates"></div>
+  </main>
+  <footer>
+    <div class="wrap">Free to use. Songs play from their official YouTube videos, shown small beside each title. YouTube may show ads. We do not host or download any music. By playing, you agree to the <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube Terms of Service</a> and <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>. Your language choices stay in this browser.</div>
+    <div class="wrap" style="padding-top:10px !important">© 2026 Navenxa. <a href="mailto:collab@navenxa.com">collab@navenxa.com</a>, <a href="/privacy/">Privacy Policy</a></div>
+  </footer>
+  <script>
+  // id, language, mood, title, film or artist, best-part start (seconds)
+  var SONGS = [
+    ["4_eEgJhsBMo", "te", "mass", "Naatu Naatu", "RRR", 23],
+    ["2mDCVzruYzQ", "te", "mass", "Butta Bomma", "Ala Vaikunthapurramuloo", 27],
+    ["wFAj0pW6xX0", "te", "mass", "Ramuloo Ramulaa", "Ala Vaikunthapurramuloo", 48],
+    ["F5X694sak5U", "te", "mass", "Seeti Maar", "DJ Duvvada Jagannadham", 119],
+    ["YAscOYMTgTs", "te", "mass", "Top Lesi Poddi", "Iddarammayilatho", 21],
+    ["FmjJ-e5uGuY", "te", "mass", "Blockbuster", "Sarrainodu", 55],
+    ["gh3FyLT7WVg", "te", "mass", "Kurchi Madathapetti", "Guntur Kaaram", 43],
+    ["UYcQn_W71vw", "te", "mass", "Dabidi Dibidi", "Daaku Maharaaj", 73],
+    ["GWNrPJyRTcA", "te", "mass", "Chuttamalle", "Devara", 37],
+    ["u_wB6byrl5k", "te", "mass", "Oo Antava", "Pushpa", 19],
+    ["OCg6BWlAXSw", "te", "melody", "Samajavaragamana", "Ala Vaikunthapurramuloo", 58],
+    ["cC8AmhPUJPA", "te", "melody", "Inkem Inkem", "Geetha Govindam", 19],
+    ["txHO7PLGE3o", "te", "melody", "Srivalli", "Pushpa", 33],
+    ["KUN5Uf9mObQ", "ta", "mass", "Arabic Kuthu", "Beast", 29],
+    ["x6Q7c9RyMzk", "ta", "mass", "Rowdy Baby", "Maari 2", 134],
+    ["fRD_3vJagxk", "ta", "mass", "Vaathi Coming", "Master", 155],
+    ["lM8h5Mm6ODo", "ta", "mass", "Kaavaalaa", "Jailer", 31],
+    ["3wDiqlTNlfQ", "ta", "mass", "Naa Ready", "Leo", 77],
+    ["2ogKpj5QuSY", "ta", "mass", "Aaluma Doluma", "Vedalam", 17],
+    ["unQlCp-lL6I", "ta", "mass", "Ranjithame", "Varisu", 212],
+    ["neOasLBWoy0", "ta", "mass", "Monica", "Coolie", 26],
+    ["YR12Z8f1Dh8", "ta", "mass", "Why This Kolaveri Di", "3 (Moonu)", 170],
+    ["i1BqRYMFS08", "ta", "mass", "Appadi Podu", "Ghilli", 84],
+    ["eYq7WapuDLU", "ta", "melody", "Enjoy Enjaami", "Dhee ft. Arivu", 38],
+    ["cEWwJxEq9Lg", "ta", "melody", "Megham Karukatha", "Thiruchitrambalam", 57],
+    ["k4yXQkG2s1E", "hi", "mass", "Kala Chashma", "Baar Baar Dekho", 22],
+    ["caySD0OJJvk", "hi", "mass", "Ghungroo", "War", 49],
+    ["YxWlaYCA8MU", "hi", "mass", "Jhoome Jo Pathaan", "Pathaan", 65],
+    ["II2EO3Nw4m0", "hi", "mass", "Badtameez Dil", "Yeh Jawaani Hai Deewani", 44],
+    ["l_MyUGq7pgs", "hi", "mass", "Malhari", "Bajirao Mastani", 18],
+    ["udra3Mfw2oo", "hi", "mass", "London Thumakda", "Queen", 17],
+    ["_KhQT-LGb-4", "hi", "mass", "Aankh Marey", "Simmba", 16],
+    ["HoCwa6gnmM0", "hi", "mass", "Nashe Si Chadh Gayi", "Befikre", 19],
+    ["roz9sXFkTuE", "hi", "mass", "Aaj Ki Raat", "Stree 2", 14],
+    ["jCEdTq3j-0U", "hi", "mass", "Gallan Goodiyaan", "Dil Dhadakne Do", 20],
+    ["BddP6PYo2gs", "hi", "melody", "Kesariya", "Brahmastra", 12],
+    ["Umqb9KENgmk", "hi", "melody", "Tum Hi Ho", "Aashiqui 2", 164],
+    ["OPf0YbXqDm0", "en", "mass", "Uptown Funk", "Mark Ronson, Bruno Mars", 20],
+    ["JGwWNGJdvx8", "en", "mass", "Shape of You", "Ed Sheeran", 19],
+    ["kJQP7kiw5Fk", "en", "mass", "Despacito", "Luis Fonsi, Daddy Yankee", 122],
+    ["4NRXx6U8ABQ", "en", "mass", "Blinding Lights", "The Weeknd", 130],
+    ["TUVcZfQe-Kw", "en", "mass", "Levitating", "Dua Lipa", 16],
+    ["pRpeEdMmmQ0", "en", "mass", "Waka Waka", "Shakira", 49],
+    ["t4H_Zoh7G5A", "en", "mass", "On The Floor", "Jennifer Lopez, Pitbull", 107],
+    ["9bZkp7q19f0", "en", "mass", "Gangnam Style", "PSY", 56],
+    ["YqeW9_5kURI", "en", "mass", "Lean On", "Major Lazer, DJ Snake", 30],
+    ["IcrbM1l_BoI", "en", "mass", "Wake Me Up", "Avicii", 64],
+    ["ekr2nIex040", "en", "mass", "APT.", "ROSÉ, Bruno Mars", 19],
+    ["2Vv-BfVoq4g", "en", "melody", "Perfect", "Ed Sheeran", 23],
+    ["60ItHLz5WEA", "en", "melody", "Faded", "Alan Walker", 45],
+    ["LZXJUE9OH_0", "te", "mass", "Kissik", "Pushpa 2", 69],
+    ["m7gCn9u9bM4", "te", "mass", "Peelings", "Pushpa 2", 81],
+    ["HZ_Q20ir-gg", "te", "mass", "Ayudha Pooja", "Devara", 15],
+    ["J7Qf8bQRPuc", "te", "mass", "Mind Block", "Sarileru Neekevvaru", 19],
+    ["madsiEmiEZo", "te", "mass", "Jigelu Rani", "Rangasthalam", 25],
+    ["GWWHI7SE0KQ", "te", "mass", "Rangamma Mangamma", "Rangasthalam", 24],
+    ["GFEj1vnhvxA", "te", "mass", "Pakka Local", "Janatha Garage", 19],
+    ["Er8D49RPLCs", "te", "mass", "Boss Party", "Waltair Veerayya", 47],
+    ["BfpW9rwPwIE", "te", "mass", "Ticket Eh Konakunda", "Tillu Square", 31],
+    ["M-954V9LORI", "te", "mass", "Tillu Anna DJ Pedithe", "DJ Tillu", 15],
+    ["wmWJ5Hn0CrY", "te", "mass", "Dhoom Dhaam Dhosthaan", "Dasara", 149],
+    ["_JVghQCWnRI", "te", "melody", "Choosi Chudangane", "Chalo", 45],
+    ["Zc7SeDL-0uE", "te", "melody", "Nuvvunte Naa Jathagaa", "I (Manoharudu)", 184],
+    ["MkUIQm--UfA", "ta", "mass", "Vaathi Raid", "Master", 148],
+    ["gB2zKZxESTg", "ta", "mass", "Hukum", "Jailer", 60],
+    ["1OjZnGZjOA0", "ta", "mass", "Pathala Pathala", "Vikram", 61],
+    ["rtd_VveAEaI", "ta", "mass", "Verithanam", "Bigil", 20],
+    ["xsbLtHql4g8", "ta", "mass", "Aalaporan Thamizhan", "Mersal", 195],
+    ["88iypMO9H7g", "ta", "mass", "Marana Mass", "Petta", 17],
+    ["HfMTwkVQohM", "ta", "mass", "Jimikki Ponnu", "Varisu", 97],
+    ["NSOJzREQzsk", "ta", "mass", "Danga Maari Oodhari", "Anegan", 215],
+    ["xZ92nnR1Pt8", "ta", "mass", "Selfie Pulla", "Kaththi", 200],
+    ["tYSrY4iPX6w", "ta", "mass", "Tum Tum", "Enemy", 42],
+    ["YFYiTS46x-8", "ta", "melody", "Hosanna", "Vinnaithaandi Varuvaayaa", 86],
+    ["M4EZHGFK-1c", "hi", "mass", "Chammak Challo", "Ra.One", 156],
+    ["69CEiHfS_mc", "hi", "mass", "Lungi Dance", "Chennai Express", 17],
+    ["TRa9IMvccjg", "hi", "mass", "Dilbar", "Satyameva Jayate", 14],
+    ["_uUdJalMaF8", "hi", "mass", "O Saki Saki", "Batla House", 14],
+    ["huxhqphtDrM", "hi", "mass", "Besharam Rang", "Pathaan", 17],
+    ["wDIrpvH8MzE", "hi", "mass", "Desi Girl", "Dostana", 34],
+    ["0WtRNGubWGA", "hi", "mass", "Balam Pichkari", "Yeh Jawaani Hai Deewani", 63],
+    ["LK7-_dgAVQE", "hi", "mass", "Tauba Tauba", "Bad Newz", 102],
+    ["Rd9wF5fAnVw", "hi", "mass", "Zingaat", "Dhadak", 39],
+    ["kd5KqlmcHNo", "hi", "mass", "The Breakup Song", "Ae Dil Hai Mushkil", 21],
+    ["iwlUeXLPvf0", "hi", "mass", "Kar Gayi Chull", "Kapoor & Sons", 17],
+    ["gvyUuxdRdR4", "hi", "melody", "Raataan Lambiyan", "Shershaah", 10],
+    ["ElZfdU54Cp8", "hi", "melody", "Apna Bana Le", "Bhediya", 27],
+    ["09R8_2nJtjg", "en", "mass", "Sugar", "Maroon 5", 58],
+    ["q0hyYWKXF0Q", "en", "mass", "Dance Monkey", "Tones and I", 17],
+    ["ixkoVwKQaJg", "en", "mass", "Taki Taki", "DJ Snake, Selena Gomez, Ozuna, Cardi B", 19],
+    ["DUT5rEU6pqM", "en", "mass", "Hips Don't Lie", "Shakira, Wyclef Jean", 16],
+    ["KQ6zr6kCPj8", "en", "mass", "Party Rock Anthem", "LMFAO", 212],
+    ["hHUbLv4ThOo", "en", "mass", "Timber", "Pitbull, Kesha", 15],
+    ["CQLsdm1ZYAw", "en", "mass", "Calm Down", "Rema", 18],
+    ["UqyT8IEBkvY", "en", "mass", "24K Magic", "Bruno Mars", 18],
+    ["31crA53Dgu0", "en", "mass", "Cheap Thrills", "Sia", 18],
+    ["uSD4vsh1zDA", "en", "mass", "I Gotta Feeling", "The Black Eyed Peas", 39],
+    ["JRfuAukYTKg", "en", "mass", "Titanium", "David Guetta, Sia", 45],
+    ["euCqAq6BRa4", "en", "melody", "Let Me Love You", "DJ Snake, Justin Bieber", 27],
+    ["0zGcUoRlhmw", "en", "melody", "Closer", "The Chainsmokers, Halsey", 57]
+  ].map(function (s) { return { id:s[0], l:s[1], m:s[2], t:s[3], f:s[4], at:s[5] }; });
+  var LANG = { te:"Telugu", ta:"Tamil", hi:"Hindi", en:"English" };
+  (function () {
+    var $ = function (s, r) { return (r || document).querySelector(s); };
+    var iOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    var langs = ["te","ta","hi","en"], mood = "all", cut = 100;
+    try { var sv = JSON.parse(localStorage.getItem("nx-dj") || "{}"); if (Array.isArray(sv.langs)) { var ok = sv.langs.filter(function (l) { return LANG[l]; }); if (ok.length) langs = ok; } } catch (e) {}
+    var started = false, paused = false, live = 0, fade = null, recent = [], forced = [], cued = null, bad = {}, dragging = false, ready = 0, lock = null;
+    var decks = [0, 1].map(function (i) { return { i:i, el:$("#d" + i), p:null, song:null, from:0, token:0, prep:false, ready:false, go:null, st:-1, scrub:false }; });
+
+    function say(t) { $("#msg").textContent = t || ""; }
+    function fmt(s) { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ":" + ("0" + s % 60).slice(-2); }
+    function pool() { return SONGS.filter(function (s) { return langs.indexOf(s.l) > -1 && (mood === "all" || s.m === mood) && !bad[s.id]; }); }
+    function startOf(s) { return cut ? s.at : 0; }
+    function other() { return decks[1 - live]; }
+
+    // Next song: queued picks first, then a random one that is not recent and changes language when it can
+    function choose() {
+      while (forced.length) { var f = forced.shift(); if (!bad[f.id]) return f; }
+      var all = pool(); if (!all.length) return null;
+      var fresh = all.filter(function (s) { return recent.slice(-Math.min(recent.length, all.length - 1)).indexOf(s.id) < 0; });
+      if (!fresh.length) fresh = all;
+      var last = decks[live].song, sw = last ? fresh.filter(function (s) { return s.l !== last.l; }) : fresh;
+      var from = sw.length ? sw : fresh, ls = from.map(function (s) { return s.l; }).filter(function (l, i, a) { return a.indexOf(l) === i; });
+      var l = ls[Math.floor(Math.random() * ls.length)]; from = from.filter(function (s) { return s.l === l; });
+      return from[Math.floor(Math.random() * from.length)];
+    }
+
+    // Load a song silently on a deck and hold it, buffered, at the exact start point
+    function prepare(d, song, at, go) {
+      if (!song) return;
+      d.song = song; d.from = at; d.prep = true; d.ready = false; d.go = go || null; d.since = Date.now(); d.token++;
+      d.p.mute(); d.p.loadVideoById({ videoId: song.id, startSeconds: at });
+      paint();
+    }
+    function held(d) { // called when the prepared video is really running at its start point
+      d.prep = false; d.ready = true; d.since = 0;
+      if (d.go) { var g = d.go; d.go = null; switchTo(d, g.ms, g.then); }
+      else d.p.pauseVideo();
+      paint();
+    }
+    function gain(d, g) { d.g = g; if (iOS) { if (g > .5) d.p.unMute(); else d.p.mute(); } else { d.p.setVolume(Math.round(g * 100)); if (g > 0) d.p.unMute(); else d.p.mute(); } }
+    function mixAt(x) { gain(decks[0], x >= 1 ? 0 : Math.cos(x * Math.PI / 2)); gain(decks[1], x <= 0 ? 0 : Math.sin(x * Math.PI / 2)); $("#fader").value = x * 100; }
+    function pos() { return +$("#fader").value / 100; }
+
+    // The old song keeps playing until the new one is running, so there is no silence
+    function switchTo(d, ms, then) {
+      if (d.i === live) return;
+      if (paused) { paused = false; decks[live].p.playVideo(); }
+      gain(d, 0.001); d.p.playVideo(); d.ready = false;
+      fade = { d:d, ms:ms, from:pos(), to:d.i, t0:0, then:then, asked:Date.now() };
+      paint();
+    }
+    function finish() {
+      var f = fade; fade = null; mixAt(f.to);
+      var old = decks[live]; live = f.to; old.p.pauseVideo();
+      var s = decks[live].song; recent.push(s.id); if (recent.length > 40) recent.shift();
+      say(""); var n = f.then || choose(); if (n) prepare(old, n, startOf(n), null);
+    }
+    function mixNext(ms) {
+      if (!started || fade) return;
+      var d = other();
+      if (d.ready) switchTo(d, ms); else if (d.prep) { d.go = { ms:ms }; say("Next song is loading. This one keeps playing."); }
+      else { var n = choose(); if (n) prepare(d, n, startOf(n), { ms:ms }); }
+      paint();
+    }
+    function playNow(song) {
+      if (!started) return begin(song);
+      if (fade) return;
+      if (song === decks[live].song) return;
+      var d = other();
+      if (d.song === song && (d.ready || d.prep)) return mixNext(900);
+      prepare(d, song, startOf(song), { ms:900 });
+      say("Bringing in " + song.t + ".");
+    }
+    function playNext(song) {
+      if (!started) { begin(null, song); return; }
+      if (other().go || fade) { forced.unshift(song); }
+      else prepare(other(), song, startOf(song), null);
+      say(song.t + " plays next.");
+    }
+    // Jumping inside the live song: use the buffer if it is there, else bring the new spot in on the other deck
+    function jump(t) {
+      var d = decks[live], now = d.p.getCurrentTime(), end = d.p.getVideoLoadedFraction() * d.p.getDuration();
+      if (fade) return;
+      d.from = t;
+      if (paused || (t > now && t < end - 3)) { d.p.seekTo(t, true); return; }
+      var keep = other().song; prepare(other(), d.song, t, { ms:350, then:keep });
+    }
+    function begin(song, next) {
+      if (started || ready < 2) return;
+      song = song || (cued && pool().indexOf(cued) > -1 ? cued : choose()); if (!song) return say("No songs match. Turn on another language or mood.");
+      started = true; var d = decks[live];
+      d.song = song; d.from = startOf(song); recent.push(song.id); if (next) forced.unshift(next);
+      d.p.unMute(); d.p.setVolume(100); d.g = 1; d.p.loadVideoById({ videoId:song.id, startSeconds:d.from }); d.since = Date.now();
+      $("#play").hidden = false; $("#fader").disabled = false; paint(); keepAwake();
+    }
+    function toggle() {
+      if (!started) return begin();
+      paused = !paused;
+      if (paused) { if (fade) finish(); decks[live].p.pauseVideo(); } else { decks[live].p.playVideo(); keepAwake(); }
+      paint();
+    }
+    function keepAwake() { if (navigator.wakeLock) navigator.wakeLock.request("screen").then(function (l) { lock = l; }, function () {}); }
+    document.addEventListener("visibilitychange", function () { if (!document.hidden && started && !paused) keepAwake(); });
+
+    function onState(d, s) {
+      d.st = s;
+      if (!started) { if (s === 1 && !d.i && cued) { started = true; d.song = cued; d.from = startOf(cued); d.g = 1; recent.push(cued.id); $("#play").hidden = false; $("#fader").disabled = false; keepAwake(); } else return; }
+      if (s === 1 && d.i === live && !fade && paused) { paused = false; }
+      if (s === 2 && d.i === live && !fade && !d.prep && started) { paused = true; }
+      if (s === 1 && d.i !== live && !d.prep && !fade) d.p.pauseVideo();
+      if (s === 1 && d.i === live && !other().song) { d.since = 0; var n = choose(); prepare(other(), n, n ? startOf(n) : 0, null); }
+      if (s === 0 && d.i === live && !fade) mixNext(300);
+      paint();
+    }
+    function onError(d) {
+      if (!started) { if (cued) bad[cued.id] = 1; cued = choose(); if (cued) d.p.cueVideoById({ videoId:cued.id, startSeconds:startOf(cued) }); crates(); return; }
+      if (d.song) { bad[d.song.id] = 1; say(d.song.t + " is not available here, so it was skipped."); crates(); }
+      var go = d.go, n = choose(); if (!n) return;
+      if (fade && fade.d === d) { fade = null; mixAt(live); go = { ms:900 }; }
+      if (d.i === live && !fade) { d.song = n; d.from = startOf(n); d.p.loadVideoById({ videoId:n.id, startSeconds:d.from }); paint(); }
+      else prepare(d, n, startOf(n), go);
+    }
+
+    function tick() {
+      if (!started) return;
+      var L = decks[live], O = other();
+      if (O.prep && O.st === 1 && O.p.getCurrentTime() >= O.from - 1 && O.p.getCurrentTime() > 0) held(O);
+      if (O.prep && O.since && Date.now() - O.since > 45000) onError(O);
+      if (fade) {
+        var d = fade.d;
+        if (!fade.t0) { if (d.st === 1) fade.t0 = Date.now(); else if (Date.now() - fade.asked > 6000) { fade = null; mixAt(live); d.ready = true; say("Your browser held the next song. Press Mix next again."); paint(); } }
+        else { var k = Math.min(1, (Date.now() - fade.t0) / fade.ms); mixAt(fade.from + (fade.to - fade.from) * k); if (k === 1) finish(); }
+      } else if (!paused && !dragging && L.st === 1) {
+        var t = L.p.getCurrentTime(), len = L.p.getDuration();
+        if (len && !O.go && ((cut && t - L.from >= cut) || t > len - 5)) mixNext(3500);
+      }
+    }
+    function clock() {
+      if (!started) return;
+      decks.forEach(function (d) {
+        if (!d.song || d.scrub) return;
+        var t = d.p.getCurrentTime() || 0, len = d.p.getDuration() || 0, r = $("input", d.el);
+        $(".now", d.el).textContent = fmt(t); $(".len", d.el).textContent = fmt(len);
+        r.value = len ? t / len * 1000 : 0; r.style.setProperty("--p", r.value / 10 + "%");
+      });
+    }
+
+    var ICON = { pause:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h5v18H5zM14 3h5v18h-5z"/></svg>', play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l15 9-15 9z"/></svg>' };
+    function paint() {
+      decks.forEach(function (d) {
+        var on = started && d.i === live, sg = d.song || (!started && !d.i ? cued : null), c = sg ? "var(--" + sg.l + ")" : "var(--line)";
+        d.el.classList.toggle("live", on); d.el.classList.toggle("sound", on && !paused || !!fade); d.el.style.setProperty("--c", c);
+        $("#console").style.setProperty(d.i ? "--b" : "--a", c);
+        $(".song", d.el).textContent = sg ? sg.t : (d.i ? "Right deck" : "Left deck");
+        $(".film", d.el).textContent = sg ? sg.f : "";
+        $(".state", d.el).textContent = !d.song ? "" : fade ? "Mixing" : on ? (paused ? "Paused" : "Playing") : d.ready ? "Ready" : "Loading";
+        $("input", d.el).disabled = !d.song || !started;
+      });
+      var m = $("#mix"); m.disabled = ready < 2 || !!fade; m.textContent = ready < 2 ? "Loading" : !started ? "Start music" : "Mix next";
+      var p = $("#play"); p.innerHTML = paused ? ICON.play : ICON.pause; p.setAttribute("aria-label", paused ? "Play" : "Pause");
+      document.querySelectorAll("#crates li").forEach(function (li) { li.classList.toggle("on", started && !!decks[live].song && li.dataset.id === decks[live].song.id); });
+    }
+    function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+    function crates() {
+      var box = $("#crates"); box.textContent = "";
+      Object.keys(LANG).filter(function (l) { return langs.indexOf(l) > -1; }).forEach(function (l) {
+        var list = SONGS.filter(function (s) { return s.l === l && (mood === "all" || s.m === mood); }); if (!list.length) return;
+        var c = el("section", "crate"); c.style.setProperty("--c", "var(--" + l + ")"); c.appendChild(el("h2", "", LANG[l]));
+        var ul = el("ul");
+        list.forEach(function (s) {
+          var li = el("li", bad[s.id] ? "bad" : ""); li.dataset.id = s.id;
+          var b = el("button", "pick notranslate"); b.type = "button"; b.setAttribute("translate", "no"); b.appendChild(el("b", "", s.t)); b.appendChild(el("small", "", s.f)); b.setAttribute("aria-label", "Play " + s.t + " now"); b.onclick = function () { playNow(s); };
+          var q = el("button", "queue notranslate", "Play next"); q.type = "button"; q.setAttribute("aria-label", "Play " + s.t + " next"); q.onclick = function () { playNext(s); };
+          b.disabled = q.disabled = !!bad[s.id]; li.appendChild(b); li.appendChild(q); ul.appendChild(li);
+        });
+        c.appendChild(ul); box.appendChild(c);
+      });
+      paint();
+    }
+    function refilter(force) {
+      crates(); var d = other();
+      if (!started && ready && cued && (force || pool().indexOf(cued) < 0)) { cued = pool().indexOf(cued) > -1 ? cued : choose(); if (cued) decks[0].p.cueVideoById({ videoId:cued.id, startSeconds:startOf(cued) }); paint(); }
+      if (!started || fade || d.go || !d.song) return;
+      if (force || pool().indexOf(d.song) < 0) { var n = force && pool().indexOf(d.song) > -1 ? d.song : choose(); if (n) prepare(d, n, startOf(n), null); }
+    }
+
+    Object.keys(LANG).forEach(function (l) {
+      var b = el("button", "pad", LANG[l]); b.type = "button"; b.style.setProperty("--c", "var(--" + l + ")"); b.setAttribute("aria-pressed", langs.indexOf(l) > -1);
+      b.onclick = function () {
+        var i = langs.indexOf(l);
+        if (i > -1 && langs.length === 1) return say("Keep at least one language on.");
+        if (i > -1) langs.splice(i, 1); else langs.push(l);
+        b.setAttribute("aria-pressed", i < 0); say("");
+        try { localStorage.setItem("nx-dj", JSON.stringify({ langs:langs })); } catch (e) {}
+        refilter();
+      };
+      $("#pads").appendChild(b);
+    });
+    $("#mood").onchange = function (e) { mood = e.target.value; refilter(); };
+    $("#cut").onchange = function (e) { cut = +e.target.value; if (started) decks[live].from = decks[live].p.getCurrentTime(); refilter(true); };
+    $("#mix").onclick = function () { started ? mixNext(1800) : begin(); };
+    $("#play").onclick = toggle;
+    decks.forEach(function (d) {
+      var r = $("input", d.el), at = function () { return r.value / 1000 * d.p.getDuration(); };
+      r.oninput = function () { d.scrub = true; $(".now", d.el).textContent = fmt(at()); r.style.setProperty("--p", r.value / 10 + "%"); };
+      r.onchange = function () { var t = at(); d.scrub = false; if (d.i === live) jump(t); else if (!fade && !d.go) prepare(d, d.song, t, null); };
+    });
+    var F = $("#fader");
+    F.oninput = function () {
+      var x = pos(), o = other(); if (fade && !dragging) return;
+      if (!o.ready && !dragging) { F.value = live * 100; return say("The other deck is still loading."); }
+      if (!dragging) { dragging = true; o.p.playVideo(); fade = null; o.manual = true; }
+      mixAt(x);
+    };
+    F.onchange = function () {
+      if (!dragging) return; dragging = false; var x = pos(), o = other(), to = x > .5 ? 1 : 0; o.manual = false;
+      if (to === live) { mixAt(live); o.p.pauseVideo(); paint(); }
+      else { o.ready = false; fade = { d:o, ms:500, from:x, to:to, t0:0, asked:Date.now() }; paint(); }
+    };
+    document.addEventListener("keydown", function (e) {
+      if (/^(INPUT|BUTTON|A|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.code === "Space") { e.preventDefault(); toggle(); } else if (e.key === "n") mixNext(1800);
+    });
+
+    crates();
+    window.onYouTubeIframeAPIReady = function () {
+      decks.forEach(function (d) {
+        d.p = new YT.Player("yt" + d.i, { width:"100%", height:"100%", playerVars:{ playsinline:1, rel:0, origin:location.origin },
+          events:{ onReady:function () { ready++; if (!d.i && !started) { cued = choose(); if (cued) d.p.cueVideoById({ videoId:cued.id, startSeconds:startOf(cued) }); } paint(); }, onStateChange:function (e) { if (d.manual) { d.st = e.data; return; } onState(d, e.data); }, onError:function () { onError(d); } } });
+      });
+      setInterval(tick, 60); setInterval(clock, 300);
+    };
+    var s = document.createElement("script"); s.src = "https://www.youtube.com/iframe_api"; s.onerror = function () { say("YouTube did not load. Check your connection and reload the page."); }; document.head.appendChild(s);
+    setTimeout(function () { if (ready < 2) say("YouTube is taking long to load. Check your connection or turn off the ad blocker for this page."); }, 12000);
+    window.nxdj = { decks:decks, get live() { return live; }, get fade() { return fade; } };
+  })();
+  </script>
+</body>
+</html>
