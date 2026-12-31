@@ -39,6 +39,7 @@ pages = [
     {"t": "Bangalore Travel Explorer", "u": "/travel/", "d": "Bengaluru city attractions and verified road-trip destinations within 200 km across Karnataka, Tamil Nadu & Andhra Pradesh.", "k": "bangalore bengaluru travel explorer road trip nandi hills mysuru lepakshi hogenakkal budget itinerary map"},
     {"t": "BMI & Daily Calories", "u": "/#health", "d": "Calculate your BMI, daily calorie needs, and protein target.", "k": "bmi calorie calories కేలరీలు బరువు weight diet డైట్ ప్రోటీన్"},
     {"t": "2027 Calendar & Holidays", "u": "/calendar/", "d": "AP, Telangana, and Central Government holidays and long weekends.", "k": "calendar holiday holidays క్యాలెండర్ సెలవు సెలవులు హాలిడే పండగ 2027"},
+    {"t": "DJ Music", "u": "/dj/", "d": "Free party player with 100 Telugu, Tamil, Hindi and English hits that blend into each other.", "k": "dj music songs party పాటలు మ్యూజిక్ డీజే సాంగ్స్"},
     {"t": "Myth vs Fact Quiz", "u": "/home/#facts", "d": "Quick myth-vs-fact quiz on everyday health and science topics.", "k": "quiz myth fact క్విజ్ నిజమా"},
     {"t": "Online Fraud & Safety Tips", "u": "/about/#guard", "d": "How to spot fake messages and scam links. Cyber Crime 1930.", "k": "fraud scam fake otp cyber మోసం ఫేక్ సైబర్ లింక్"},
     {"t": "About NAVENXA", "u": "/about/", "d": "About NAVENXA, CEO voice, official sources, YouTube channels, and online scam safety.", "k": "about navenxa ceo voice subscribe"},
