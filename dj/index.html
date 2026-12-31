@@ -122,7 +122,7 @@
     <div class="top">
       <div>
         <h1>DJ Music</h1>
-        <p>Pick one language or more and press start. Only those songs play, from their best part, each blending into the next.</p>
+        <p>Pick one language or more and press start. Each song plays its hook, then the next one comes in by itself.</p>
       </div>
       <div class="pads notranslate" translate="no" id="pads" role="group" aria-label="Languages"></div>
     </div>
@@ -143,8 +143,8 @@
       </div>
       <div class="opts">
         <fieldset id="cut"><legend>Play each song for</legend>
+          <label class="opt"><input type="radio" name="cut" value="30" checked><span>Hook only</span></label>
           <label class="opt"><input type="radio" name="cut" value="60"><span>1 minute</span></label>
-          <label class="opt"><input type="radio" name="cut" value="100" checked><span>Best part</span></label>
           <label class="opt"><input type="radio" name="cut" value="0"><span>Full song</span></label></fieldset>
         <fieldset id="mood"><legend>Mood</legend>
           <label class="opt"><input type="radio" name="mood" value="all" checked><span>Everything</span></label>
@@ -268,7 +268,7 @@
   (function () {
     var $ = function (s, r) { return (r || document).querySelector(s); };
     var iOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-    var langs = ["te","ta","hi","en"], mood = "all", cut = 100;
+    var langs = ["te","ta","hi","en"], mood = "all", cut = 30;
     try { var sv = JSON.parse(localStorage.getItem("nx-dj") || "{}"); if (Array.isArray(sv.langs)) { var ok = sv.langs.filter(function (l) { return LANG[l]; }); if (ok.length) langs = ok; } } catch (e) {}
     var started = false, paused = false, live = 0, fade = null, recent = [], pick = null, cued = null, bad = {}, dragging = false, ready = 0, lock = null;
     var decks = [0, 1].map(function (i) { return { i:i, el:$("#d" + i), p:null, song:null, from:0, token:0, prep:false, ready:false, go:null, st:-1, scrub:false }; });
