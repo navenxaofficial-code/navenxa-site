@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-own-glow>
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -13,98 +13,112 @@
   <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDgwIDEwODAiPjxyZWN0IHdpZHRoPSIxMDgwIiBoZWlnaHQ9IjEwODAiIGZpbGw9IiMwMDAiLz48cGF0aCBkPSJNMzMwIDc2MCBMMzMwIDMyMCBMNzUwIDc2MCBMNzUwIDMyMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9Ijg2IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48Y2lyY2xlIGN4PSI3NTAiIGN5PSIyNTAiIHI9IjU4IiBmaWxsPSIjRkY4QzAwIi8+PC9zdmc+">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Baloo+Tammudu+2:wght@500;700;800&family=Noto+Sans+Telugu:wght@400;500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/logo.css?v=6">
   <link rel="stylesheet" href="/assets/glass.css?v=3">
   <script src="/assets/glass.js?v=3"></script>
   <style>
-    :root { --bg:#1D1033; --panel:#2B1A49; --well:#140A26; --text:#FFF6E6; --muted:#C9BBDD; --line:#4A3570;
-      --te:#FFB31A; --ta:#FF5C8F; --hi:#2ED3B7; --en:#8FA8FF; --a:var(--te); --b:var(--hi); }
+    :root { --bg:#14161B; --text:#fff; --muted:rgba(255,255,255,.70); --line:rgba(255,255,255,.14); --accent:#FF8C00; --yellow:#FFD23F;
+      --te:#FFD23F; --ta:#FF5C7A; --hi:#2FBF71; --en:#5AA9FF; --a:var(--te); --b:var(--hi);
+      --serif:"Linux Libertine","Georgia","Times New Roman","Noto Sans Telugu",serif; }
     * { box-sizing:border-box; margin:0; padding:0; }
-    body { background:var(--bg); color:var(--text); font-family:Inter,"Noto Sans Telugu",Arial,sans-serif; line-height:1.5; min-height:100vh; }
+    body { background:var(--bg); color:var(--text); font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans Telugu",Arial,sans-serif; line-height:1.5; min-height:100vh; }
     button,input { font:inherit; color:inherit; }
     button { cursor:pointer; }
     [hidden] { display:none !important; }
-    :focus-visible { outline:3px solid var(--text); outline-offset:2px; }
-    h1,h2,.song,.mix,.pad { font-family:"Baloo Tammudu 2","Noto Sans Telugu",sans-serif; }
-    .top { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px 32px; padding:26px 0 18px; }
-    h1 { font-size:clamp(40px,6vw,64px); font-weight:800; line-height:1; padding-top:.22em; margin-bottom:-.12em; }
-    .top p { color:var(--muted); font-size:16px; max-width:46ch; }
-    .pads { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; }
-    .pad { border:2px solid var(--c); background:transparent; color:var(--c); border-radius:10px; padding:11px 18px 4px; font-size:20px; font-weight:700; line-height:1.3; }
-    .pad[aria-pressed="true"] { background:var(--c); color:#1D1033; }
+    :focus-visible { outline:3px solid var(--yellow); outline-offset:2px; }
+    .glass { border:1px solid var(--line); border-radius:20px; }
+    .top { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:4px 40px; padding:14px 0; }
+    h1 { font-family:var(--serif); font-weight:600; font-size:clamp(40px,5vw,56px); line-height:1.1; }
+    h1 span { color:var(--yellow); }
+    .top p { color:var(--muted); font-size:16px; max-width:50ch; }
 
-    .console { background:var(--panel); border-radius:22px; padding:18px; }
-    .decks { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
-    .deck { min-width:0; display:grid; grid-template-columns:200px minmax(0,1fr); border-radius:12px; background:var(--well); border-left:8px solid var(--c); overflow:hidden; transition:border-color .3s; }
-    /* YouTube requires a visible player of at least 200 x 200 px, so it sits here like a cover */
-    .video { width:200px; height:200px; background:#000; }
-    .video iframe, .video > div { display:block; width:100%; height:100%; border:0; }
-    .info { min-width:0; padding:14px 18px 10px; display:flex; flex-direction:column; }
-    .bars { flex:1; min-height:34px; display:flex; align-items:flex-end; gap:4px; padding:8px 0 4px; }
-    .bars i { flex:1; max-width:14px; height:100%; border-radius:3px 3px 0 0; background:var(--c); transform:scaleY(.08); transform-origin:bottom; transition:transform .3s; }
-    .deck.sound .bars i { animation:beat .9s ease-in-out infinite alternate; }
-    .bars i:nth-child(3n+1) { animation-duration:.62s !important; animation-delay:-.4s !important; }
-    .bars i:nth-child(4n+2) { animation-duration:.78s !important; animation-delay:-.7s !important; }
-    .bars i:nth-child(5n+3) { animation-duration:.5s !important; animation-delay:-.2s !important; }
-    @keyframes beat { from { transform:scaleY(.14); } to { transform:scaleY(1); } }
-    .line { display:flex; align-items:baseline; justify-content:space-between; gap:10px; }
-    .song { font-size:29px; font-weight:700; line-height:1.15; padding-top:.15em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; }
-    .film { color:var(--muted); font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-height:21px; }
-    .state { flex:0 0 auto; font-size:13px; font-weight:600; color:var(--muted); }
-    .deck.live .state { color:var(--c); }
-    .seek { display:flex; align-items:center; gap:10px; font-size:13px; color:var(--muted); font-variant-numeric:tabular-nums; }
-    input[type=range] { -webkit-appearance:none; appearance:none; background:transparent; height:32px; width:100%; cursor:pointer; touch-action:pan-y; }
-    .seek input::-webkit-slider-runnable-track { height:6px; border-radius:3px; background:linear-gradient(90deg,var(--c) var(--p,0%),var(--line) var(--p,0%)); }
-    .seek input::-moz-range-track { height:6px; border-radius:3px; background:linear-gradient(90deg,var(--c) var(--p,0%),var(--line) var(--p,0%)); }
-    .seek input::-webkit-slider-thumb { -webkit-appearance:none; width:16px; height:16px; margin-top:-5px; border-radius:50%; background:var(--text); }
-    .seek input::-moz-range-thumb { width:16px; height:16px; border:0; border-radius:50%; background:var(--text); }
-
-    .mixer { display:flex; align-items:center; gap:22px; padding-top:18px; }
-    .mix { border:0; border-radius:14px; background:var(--text); color:#1D1033; font-size:24px; font-weight:800; line-height:1.2; padding:18px 28px 9px; min-width:172px; }
-    .mix:disabled { opacity:.55; cursor:wait; }
-    .play { border:2px solid var(--line); background:transparent; border-radius:14px; width:58px; height:58px; display:grid; place-items:center; }
-    .play svg { width:24px; height:24px; fill:currentColor; }
-    .fader { flex:1; min-width:0; }
-    .fader input { height:56px; touch-action:none; }
-    .fader input::-webkit-slider-runnable-track { height:14px; border-radius:7px; background:linear-gradient(90deg,var(--a),var(--b)); }
-    .fader input::-moz-range-track { height:14px; border-radius:7px; background:linear-gradient(90deg,var(--a),var(--b)); }
-    .fader input::-webkit-slider-thumb { -webkit-appearance:none; width:34px; height:52px; margin-top:-19px; border-radius:7px; border:0; background:linear-gradient(90deg,#fff6e6 44%,#1D1033 44% 56%,#fff6e6 56%); box-shadow:0 4px 10px #0008; }
-    .fader input::-moz-range-thumb { width:34px; height:52px; border-radius:7px; border:0; background:linear-gradient(90deg,#fff6e6 44%,#1D1033 44% 56%,#fff6e6 56%); }
-    .opts { display:flex; flex-wrap:wrap; gap:10px 28px; padding-top:16px; }
-    fieldset { border:0; display:flex; align-items:center; gap:4px; flex-wrap:wrap; }
-    legend { float:left; font-size:14px; color:var(--muted); margin-right:8px; }
+    .choose { display:flex; flex-wrap:wrap; justify-content:space-between; gap:14px 24px; padding:11px 18px 14px; margin-bottom:14px; }
+    fieldset { border:0; min-width:0; }
+    legend { font-size:13px; font-weight:600; color:var(--muted); margin-bottom:4px; }
+    .set { display:flex; flex-wrap:wrap; gap:6px; }
+    .pad, .opt span { display:block; border:1px solid var(--line); background:rgba(255,255,255,.05); border-radius:999px; padding:8px 14px; font-size:14px; font-weight:600; line-height:1.4; }
+    .pad:hover, .opt:hover span { border-color:var(--accent); }
+    .pad[aria-pressed="true"], .opt input:checked + span { background:var(--accent); border-color:var(--accent); color:#14161B; }
     .opt { position:relative; }
     .opt input { position:absolute; opacity:0; inset:0; width:100%; height:100%; cursor:pointer; }
-    .opt span { display:block; padding:7px 12px; border-radius:8px; font-size:14px; font-weight:600; }
-    .opt input:checked + span { background:var(--line); }
-    .opt input:focus-visible + span { outline:3px solid var(--text); }
-    .msg { min-height:24px; padding-top:12px; font-size:15px; color:var(--muted); }
+    .opt input:focus-visible + span { outline:3px solid var(--yellow); outline-offset:2px; }
 
-    .crates { display:grid; grid-template-columns:repeat(auto-fit,minmax(232px,1fr)); gap:8px 26px; padding:30px 0 10px; }
-    .crate h2 { font-size:27px; font-weight:700; color:var(--c); line-height:1.2; padding-top:.15em; border-bottom:3px solid var(--c); }
-    .crate ul { list-style:none; }
-    .crate li { display:flex; align-items:center; border-bottom:1px solid #38255A; }
-    .pick { flex:1; min-width:0; text-align:left; background:none; border:0; padding:9px 4px; }
-    .pick b { display:block; font-weight:600; font-size:16px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .console { padding:14px; }
+    html[data-glass] .console { -webkit-backdrop-filter:none; backdrop-filter:none; } /* blur behind the players draws them wrong in some browsers */
+    .decks { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    .deck { container-type:inline-size; min-width:0; padding:14px 14px 8px; border-radius:14px; border:1px solid var(--line); background:radial-gradient(circle at 60% 34%, color-mix(in srgb, var(--c) 24%, transparent), transparent 62%) #0C0D11; }
+    #d1 { background:radial-gradient(circle at 40% 34%, color-mix(in srgb, var(--c) 24%, transparent), transparent 62%) #0C0D11; }
+    .deck:not(.live) { background:#0C0D11 !important; }
+    .rig { position:relative; display:flex; height:216px; overflow:hidden; }
+    #d1 .rig { flex-direction:row-reverse; }
+    /* YouTube requires a visible, uncovered player of at least 200 x 200 px: it is the record sleeve */
+    .video { position:relative; z-index:2; flex:0 0 216px; height:216px; background:#000; box-shadow:0 0 26px #000; }
+    .video iframe, .video > div { display:block; width:100%; height:100%; border:0; }
+    .record { position:relative; flex:0 0 216px; height:216px; margin-left:-24px; border-radius:50%; background:repeating-radial-gradient(circle, #17181D 0 2px, #26282F 2px 3px); box-shadow:inset 0 0 0 2px #34363E; }
+    #d1 .record { margin:0 -24px 0 0; }
+    .record::before { content:""; position:absolute; inset:0; border-radius:50%; background:conic-gradient(from 20deg, transparent 0 8%, rgba(255,255,255,.20) 13%, transparent 19% 58%, rgba(255,255,255,.15) 63%, transparent 69%); }
+    .label { position:absolute; inset:32%; border-radius:50%; background:var(--c); display:grid; place-items:center; animation:spin 1.8s linear infinite paused; }
+    .label svg { width:50%; }
+    .deck.sound .label { animation-play-state:running; }
+    @keyframes spin { to { transform:rotate(360deg); } }
+    .arm { position:absolute; z-index:1; top:4px; right:8px; width:8px; height:148px; transform-origin:4px 12px; transform:rotate(var(--arm,5deg)); transition:transform .5s; }
+    .arm::before { content:""; position:absolute; left:-7px; top:1px; width:22px; height:22px; border-radius:50%; background:#C9CCD3; box-shadow:inset 0 0 0 5px #6D7079; }
+    .arm::after { content:""; position:absolute; left:2px; top:16px; width:4px; height:132px; border-radius:2px; background:linear-gradient(#C9CCD3 0 112px, var(--accent) 112px); }
+    #d1 .arm { right:auto; left:8px; transform:rotate(calc(-1 * var(--arm,5deg))); }
+    @container (max-width:470px) { .arm { display:none; } }
+    .line { display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin-top:8px; }
+    .song { font-family:var(--serif); font-size:28px; font-weight:600; line-height:1.25; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; }
+    .film { color:var(--muted); font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-height:21px; }
+    .state { flex:0 0 auto; font-size:13px; font-weight:600; color:var(--muted); }
+    .deck.live .state { color:var(--yellow); }
+    .seek { display:flex; align-items:center; gap:10px; font-size:13px; color:var(--muted); font-variant-numeric:tabular-nums; }
+    input[type=range] { -webkit-appearance:none; appearance:none; background:transparent; height:34px; width:100%; cursor:pointer; touch-action:pan-y; }
+    .seek input::-webkit-slider-runnable-track { height:5px; border-radius:3px; background:linear-gradient(90deg,var(--accent) var(--p,0%),#3A3D46 var(--p,0%)); }
+    .seek input::-moz-range-track { height:5px; border-radius:3px; background:linear-gradient(90deg,var(--accent) var(--p,0%),#3A3D46 var(--p,0%)); }
+    .seek input::-webkit-slider-thumb { -webkit-appearance:none; width:16px; height:16px; margin-top:-5.5px; border-radius:50%; background:#fff; }
+    .seek input::-moz-range-thumb { width:16px; height:16px; border:0; border-radius:50%; background:#fff; }
+
+    .mixer { display:flex; align-items:center; gap:20px; padding-top:12px; }
+    .mix { border:0; border-radius:999px; background:var(--accent); color:#14161B; font-size:18px; font-weight:700; height:56px; padding:0 30px; min-width:164px; }
+    .mix:hover:not(:disabled) { background:var(--yellow); }
+    .mix:disabled { opacity:.55; cursor:wait; }
+    .play { flex:0 0 auto; border:0; background:#fff; color:#14161B; border-radius:50%; width:56px; height:56px; display:grid; place-items:center; }
+    .play svg { width:22px; height:22px; fill:currentColor; }
+    .fader { flex:1; min-width:0; }
+    .next { font-size:15px; font-weight:600; text-align:center; min-height:23px; font-variant-numeric:tabular-nums; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .fader input { height:42px; touch-action:none; }
+    .fader input::-webkit-slider-runnable-track { height:8px; border-radius:4px; background:linear-gradient(90deg,var(--a),var(--b)); }
+    .fader input::-moz-range-track { height:8px; border-radius:4px; background:linear-gradient(90deg,var(--a),var(--b)); }
+    .fader input::-webkit-slider-thumb { -webkit-appearance:none; width:28px; height:40px; margin-top:-16px; border-radius:6px; border:0; background:linear-gradient(90deg,#fff 44%,#14161B 44% 56%,#fff 56%); box-shadow:0 4px 12px #000a; }
+    .fader input::-moz-range-thumb { width:28px; height:40px; border-radius:6px; border:0; background:linear-gradient(90deg,#fff 44%,#14161B 44% 56%,#fff 56%); }
+    .msg { font-size:14px; color:var(--muted); text-align:center; min-height:21px; }
+
+    .crates { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:18px; padding:18px 0 10px; }
+    .crate { padding:14px 6px 6px 16px; min-width:0; }
+    .crate h2 { font-family:var(--serif); font-size:25px; font-weight:600; line-height:1.3; display:flex; align-items:center; gap:10px; padding-bottom:8px; }
+    .crate h2::before { content:""; width:16px; height:16px; border-radius:50%; background:radial-gradient(circle,#14161B 0 2px,var(--c) 2.5px); }
+    .crate ul { list-style:none; display:grid; grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr)); gap:0 28px; max-height:480px; overflow-y:auto; padding-right:10px; scrollbar-width:thin; scrollbar-color:#4A4D57 transparent; }
+    .crate li { display:flex; align-items:center; gap:8px; border-top:1px solid rgba(255,255,255,.09); min-width:0; }
+    .pick { flex:1; min-width:0; text-align:left; background:none; border:0; padding:8px 0; }
+    .pick b { display:block; font-weight:600; font-size:15px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
     .pick small { display:block; font-size:13px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-    .pick:hover b, li.on .pick b { color:var(--c); }
-    .queue { flex:0 0 auto; border:1px solid var(--line); background:none; border-radius:8px; font-size:13px; padding:8px 10px; min-height:40px; }
-    .queue:hover { border-color:var(--c); color:var(--c); }
+    .pick:hover b, li.on .pick b { color:var(--yellow); }
+    .queue { flex:0 0 auto; border:1px solid var(--line); background:none; border-radius:999px; font-size:13px; font-weight:600; padding:6px 11px; min-height:36px; }
+    .queue:hover, li.on .queue { background:var(--accent); border-color:var(--accent); color:#14161B; }
     li.bad { opacity:.4; }
     footer { margin-top:26px; padding:24px 0 40px; border-top:1px solid var(--line); font-size:14px; color:var(--muted); }
     footer a { color:var(--text); }
     @media (max-width:760px) {
-      .top { padding:16px 0 12px; }
-      .pads { width:100%; }
-      .pads { gap:6px; } .pad { padding:10px 0 5px; font-size:15.5px; }
-      .console { padding:10px; margin:0 -10px; border-radius:16px; }
+      .top { padding:18px 0 14px; }
+      .choose { padding:14px 12px; }
+      .pad, .opt span { padding:8px 12px; }
+      .console { padding:10px; }
       .decks { grid-template-columns:1fr; gap:10px; }
-      .deck.live { order:-1; }
-      .line { flex-direction:column-reverse; align-items:flex-start; gap:0; }
-      .song { font-size:21px; max-width:100%; white-space:normal; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
-      .info { padding:10px 10px 4px; } .bars i:nth-child(n+10) { display:none; } .seek { gap:6px; }
-      .mixer { position:sticky; bottom:0; flex-wrap:wrap; gap:4px 10px; padding:10px 0 4px; background:var(--panel); z-index:5; }
+      .deck { padding:10px 10px 4px; } .deck.live { order:-1; }
+      .rig, .record { height:204px; } .video { flex-basis:204px; height:204px; } .record { flex-basis:204px; }
+      .song { font-size:23px; }
+      .mixer { position:sticky; bottom:0; flex-wrap:wrap; gap:6px 10px; padding:10px 0 4px; background:#1B1D23; z-index:5; }
       .mix { flex:1; }
       .fader { flex:0 0 100%; order:3; }
     }
@@ -120,36 +134,40 @@
   </header>
   <main class="wrap">
     <div class="top">
-      <div>
-        <h1>DJ Music</h1>
-        <p>Pick one language or more and press start. Each song plays its hook, then the next one comes in by itself.</p>
-      </div>
-      <div class="pads notranslate" translate="no" id="pads" role="group" aria-label="Languages"></div>
+      <h1 class="notranslate" translate="no">DJ <span>Music</span></h1>
+      <p>Pick a language and press start. Each song plays its hook, then the next one mixes in by itself.</p>
     </div>
 
-    <section class="console notranslate" translate="no" id="console" aria-label="DJ console">
+    <div class="choose glass notranslate" translate="no">
+      <fieldset><legend>Language</legend><div class="set" id="pads"></div></fieldset>
+      <fieldset id="mood"><legend>Mood</legend><div class="set">
+            <label class="opt"><input type="radio" name="mood" value="all" checked><span>Any</span></label>
+            <label class="opt"><input type="radio" name="mood" value="mass"><span>Dance</span></label>
+            <label class="opt"><input type="radio" name="mood" value="party"><span>Party</span></label>
+            <label class="opt"><input type="radio" name="mood" value="melody"><span>Melody</span></label></div></fieldset>
+      <fieldset id="cut"><legend>Play</legend><div class="set">
+            <label class="opt"><input type="radio" name="cut" value="30" checked><span>Hook only</span></label>
+            <label class="opt"><input type="radio" name="cut" value="60"><span>1 minute</span></label>
+            <label class="opt"><input type="radio" name="cut" value="0"><span>Full song</span></label></div></fieldset>
+    </div>
+
+    <section class="console glass notranslate" translate="no" id="console" aria-label="DJ console">
       <div class="decks">
-        <div class="deck" id="d0"><div class="video"><div id="yt0"></div></div>
-          <div class="info"><div class="line"><div class="song notranslate" translate="no">Left deck</div><div class="state"></div></div><div class="film notranslate" translate="no"></div>
-          <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="seek"><span class="now">0:00</span><input type="range" min="0" max="1000" value="0" aria-label="Position, left deck" disabled><span class="len">0:00</span></div></div></div>
-        <div class="deck" id="d1"><div class="video"><div id="yt1"></div></div>
-          <div class="info"><div class="line"><div class="song notranslate" translate="no">Right deck</div><div class="state"></div></div><div class="film notranslate" translate="no"></div>
-          <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="seek"><span class="now">0:00</span><input type="range" min="0" max="1000" value="0" aria-label="Position, right deck" disabled><span class="len">0:00</span></div></div></div>
+        <div class="deck" id="d0">
+          <div class="rig"><div class="video"><div id="yt0"></div></div>
+            <div class="record" aria-hidden="true"><div class="label"><svg viewBox="280 170 550 640"><path d="M330 760 L330 320 L750 760 L750 320" fill="none" stroke="#14161B" stroke-width="86" stroke-linecap="round" stroke-linejoin="round"/><circle cx="750" cy="235" r="54" fill="#14161B"/></svg></div></div><div class="arm" aria-hidden="true"></div></div>
+          <div class="line"><div class="song">Left deck</div><div class="state"></div></div><div class="film"></div>
+          <div class="seek"><span class="now">0:00</span><input type="range" min="0" max="1000" value="0" aria-label="Position, left deck" disabled><span class="len">0:00</span></div></div>
+        <div class="deck" id="d1">
+          <div class="rig"><div class="video"><div id="yt1"></div></div>
+            <div class="record" aria-hidden="true"><div class="label"><svg viewBox="280 170 550 640"><path d="M330 760 L330 320 L750 760 L750 320" fill="none" stroke="#14161B" stroke-width="86" stroke-linecap="round" stroke-linejoin="round"/><circle cx="750" cy="235" r="54" fill="#14161B"/></svg></div></div><div class="arm" aria-hidden="true"></div></div>
+          <div class="line"><div class="song">Right deck</div><div class="state"></div></div><div class="film"></div>
+          <div class="seek"><span class="now">0:00</span><input type="range" min="0" max="1000" value="0" aria-label="Position, right deck" disabled><span class="len">0:00</span></div></div>
       </div>
       <div class="mixer">
         <button class="play" id="play" type="button" aria-label="Pause" hidden></button>
-        <div class="fader"><input id="fader" type="range" min="0" max="100" value="0" aria-label="Crossfader: left deck to right deck" disabled></div>
+        <div class="fader"><div class="next" id="next"></div><input id="fader" type="range" min="0" max="100" value="0" aria-label="Crossfader: left deck to right deck" disabled></div>
         <button class="mix" id="mix" type="button" disabled>Loading</button>
-      </div>
-      <div class="opts">
-        <fieldset id="cut"><legend>Play each song for</legend>
-          <label class="opt"><input type="radio" name="cut" value="30" checked><span>Hook only</span></label>
-          <label class="opt"><input type="radio" name="cut" value="60"><span>1 minute</span></label>
-          <label class="opt"><input type="radio" name="cut" value="0"><span>Full song</span></label></fieldset>
-        <fieldset id="mood"><legend>Mood</legend>
-          <label class="opt"><input type="radio" name="mood" value="all" checked><span>Everything</span></label>
-          <label class="opt"><input type="radio" name="mood" value="mass"><span>Dance</span></label>
-          <label class="opt"><input type="radio" name="mood" value="melody"><span>Melody</span></label></fieldset>
       </div>
       <p class="msg" id="msg" role="status"></p>
     </section>
@@ -157,7 +175,7 @@
     <div class="crates" id="crates"></div>
   </main>
   <footer>
-    <div class="wrap">Free to use. Songs play from their official YouTube videos, shown small beside each title. YouTube may show ads. We do not host or download any music. By playing, you agree to the <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube Terms of Service</a> and <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>. Your language choices stay in this browser.</div>
+    <div class="wrap">Free to use. Songs play from their official YouTube videos, shown as the record sleeve. YouTube may show ads. We do not host or download any music. By playing, you agree to the <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube Terms of Service</a> and <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>. Your language choices stay in this browser.</div>
     <div class="wrap" style="padding-top:10px !important">© 2026 Navenxa. <a href="mailto:collab@navenxa.com">collab@navenxa.com</a>, <a href="/privacy/">Privacy Policy</a></div>
   </footer>
   <script>
@@ -264,6 +282,8 @@
     ["euCqAq6BRa4", "en", "melody", "Let Me Love You", "DJ Snake, Justin Bieber", 27],
     ["0zGcUoRlhmw", "en", "melody", "Closer", "The Chainsmokers, Halsey", 57]
   ].map(function (s) { return { id:s[0], l:s[1], m:s[2], t:s[3], f:s[4], at:s[5] }; });
+  // The "Party" mood: floor fillers. They stay in Dance too.
+  var PARTY = "Ramuloo Ramulaa|Seeti Maar|Top Lesi Poddi|Blockbuster|Kurchi Madathapetti|Dabidi Dibidi|Oo Antava|Kissik|Peelings|Mind Block|Jigelu Rani|Pakka Local|Boss Party|Ticket Eh Konakunda|Tillu Anna DJ Pedithe|Arabic Kuthu|Rowdy Baby|Kaavaalaa|Ranjithame|Monica|Appadi Podu|Danga Maari Oodhari|Selfie Pulla|Jimikki Ponnu|Tum Tum|Kala Chashma|Ghungroo|Badtameez Dil|London Thumakda|Aankh Marey|Nashe Si Chadh Gayi|Aaj Ki Raat|Gallan Goodiyaan|Chammak Challo|Lungi Dance|Dilbar|O Saki Saki|Besharam Rang|Desi Girl|Balam Pichkari|Tauba Tauba|The Breakup Song|Kar Gayi Chull|Uptown Funk|Despacito|Levitating|On The Floor|Gangnam Style|APT.|Taki Taki|Hips Don't Lie|Party Rock Anthem|Timber|24K Magic|Cheap Thrills|I Gotta Feeling|Sugar".split("|");
   var LANG = { te:"Telugu", ta:"Tamil", hi:"Hindi", en:"English" };
   (function () {
     var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -275,7 +295,8 @@
 
     function say(t) { $("#msg").textContent = t || ""; }
     function fmt(s) { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ":" + ("0" + s % 60).slice(-2); }
-    function pool() { return SONGS.filter(function (s) { return langs.indexOf(s.l) > -1 && (mood === "all" || s.m === mood) && !bad[s.id]; }); }
+    function pool() { return SONGS.filter(function (s) { return langs.indexOf(s.l) > -1 && (inMood(s)) && !bad[s.id]; }); }
+    function inMood(s) { return mood === "all" || (mood === "party" ? PARTY.indexOf(s.t) > -1 : s.m === mood); }
     function startOf(s) { return cut ? s.at : 0; }
     function other() { return decks[1 - live]; }
 
@@ -397,12 +418,18 @@
         if (len && !O.go && ((cut && t - L.from >= cut) || t > len - 5)) mixNext(3500);
       }
     }
+    // Seconds until the next song comes in by itself
+    function left(d) { var len = d.p.getDuration() || 0, end = Math.max(0, len - 5); if (cut) end = len ? Math.min(end, d.from + cut) : d.from + cut; return end - (d.p.getCurrentTime() || 0); }
     function clock() {
+      var nx = other().song, L = decks[live];
+      $("#next").textContent = !started ? "" : fade ? "Mixing in " + fade.d.song.t : paused ? "Paused" : nx ? "Next: " + nx.t + " in " + fmt(Math.ceil(left(L))) : "";
       if (!started) return;
       decks.forEach(function (d) {
         if (!d.song || d.scrub) return;
         var t = d.p.getCurrentTime() || 0, len = d.p.getDuration() || 0, r = $("input", d.el);
         $(".now", d.el).textContent = fmt(t); $(".len", d.el).textContent = fmt(len);
+        var on = d.i === live, span = cut || Math.max(1, len - d.from);
+        d.el.style.setProperty("--arm", on ? 43 + 13 * Math.min(1, Math.max(0, (t - d.from) / span)) + "deg" : "5deg");
         r.value = len ? t / len * 1000 : 0; r.style.setProperty("--p", r.value / 10 + "%");
       });
     }
@@ -426,8 +453,8 @@
     function crates() {
       var box = $("#crates"); box.textContent = "";
       Object.keys(LANG).filter(function (l) { return langs.indexOf(l) > -1; }).forEach(function (l) {
-        var list = SONGS.filter(function (s) { return s.l === l && (mood === "all" || s.m === mood); }); if (!list.length) return;
-        var c = el("section", "crate"); c.style.setProperty("--c", "var(--" + l + ")"); c.appendChild(el("h2", "", LANG[l]));
+        var list = SONGS.filter(function (s) { return s.l === l && (inMood(s)); }); if (!list.length) return;
+        var c = el("section", "crate glass"); c.style.setProperty("--c", "var(--" + l + ")"); c.appendChild(el("h2", "", LANG[l]));
         var ul = el("ul");
         list.forEach(function (s) {
           var li = el("li", bad[s.id] ? "bad" : ""); li.dataset.id = s.id;
