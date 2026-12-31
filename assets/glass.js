@@ -4,10 +4,11 @@
   var KEY = "nx-glass", root = document.documentElement, mode = "tinted";
   try {
     if (localStorage.getItem(KEY) === "clear") mode = "clear";
-    if (!localStorage.getItem("nx-lang-picked")) {
-      document.cookie = "googtrans=/te/en; path=/";
-    }
   } catch (e) {}
+  // The site has its own language choice, so the browser need not offer to translate each page
+  if (!document.querySelector('meta[name="google"]')) {
+    var gm = document.createElement("meta"); gm.name = "google"; gm.content = "notranslate"; document.head.appendChild(gm);
+  }
   root.setAttribute("data-glass", mode);
 
   var ICON = {
