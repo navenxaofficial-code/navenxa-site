@@ -212,7 +212,8 @@
     ["en", ["melody"], "n8uk1Fcot716E7mchDmOSViUixZn-FwlQ"]           // Happy Love Songs
   ].map(function (x) { return { l:x[0], m:x[1], id:"RDCLAK5uy_" + x[2] }; });
   var SONGS = [], BYID = {};
-  var HOOK = 45; // seconds: where the best-loved part has usually begun
+  // hooks.json holds [start, length] in seconds of the most replayed part, by video id. No song list, only timings.
+  var HOOK = [45, 30], HOOKS = {}; // a song too new for the file starts at 45 s, where the best part has usually begun
   var LANG = { te:"Telugu", ta:"Tamil", hi:"Hindi", en:"English" };
   (function () {
     var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -229,7 +230,7 @@
     function inMood(o) { return mood === "all" || (mash() ? o.m.indexOf("party") > -1 || o.m.indexOf("mass") > -1 : o.m.indexOf(mood) > -1); }
     // Mashups: two party songs trade short pieces of their hooks. Each song gets 3 turns, 6 if picked by hand
     function mash() { return mood === "mashup"; }
-    function piece() { return mash() ? 8 : cut; }
+    function piece(s) { return mash() ? 8 : cut === 30 && s ? s.len : cut; } // "Hook only" lasts as long as that song's hook
     function startOf(s) { return piece() ? s.at : 0; }
     function other() { return decks[1 - live]; }
 
@@ -280,7 +281,7 @@
           if (round === 1) return ask();
           clearInterval(iv); d.busy = false; list.done = true; list.got = p.length;
           p.forEach(function (id) {
-            var s = BYID[id]; if (!s) { s = BYID[id] = { id:id, l:list.l, m:[], t:"Loading title", f:"", at:HOOK }; SONGS.push(s); }
+            var s = BYID[id]; if (!s) { s = BYID[id] = { id:id, l:list.l, m:[], t:"Loading title", f:"", at:(HOOKS[id] || HOOK)[0], len:(HOOKS[id] || HOOK)[1] }; SONGS.push(s); }
             list.m.forEach(function (m) { if (s.m.indexOf(m) < 0) s.m.push(m); });
           });
           done();
@@ -295,9 +296,12 @@
       }
       return null;
     }
-    var pumping = false;
+    var pumping = false, timed = false;
+    function go() { if (!timed) { timed = true; pump(); } }
+    fetch("hooks.json").then(function (r) { return r.json(); }).then(function (j) { HOOKS = j; }).catch(function () {}).then(go);
+    setTimeout(go, 3000); // never wait long for the timings
     function pump() {
-      if (pumping || ready < 2) return;
+      if (pumping || !timed || ready < 2) return;
       var x = wanted();
       if (!x) { if (started && !fade && !other().prep && !other().ready && !other().busy) { var n = choose(); if (n) prepare(other(), n, startOf(n), null); } return; }
       if (started && (fade || other().go)) { setTimeout(pump, 300); return; }
@@ -428,11 +432,11 @@
         else { var k = Math.min(1, (Date.now() - fade.t0) / fade.ms); mixAt(fade.from + (fade.to - fade.from) * k); if (k === 1) finish(); }
       } else if (!paused && !dragging && L.st === 1) {
         var t = L.p.getCurrentTime(), len = L.p.getDuration();
-        if (len && !O.go && ((piece() && t - L.from >= piece()) || t > len - 5)) mixNext(mash() ? 500 : 3500);
+        if (len && !O.go && ((piece() && t - L.from >= piece(L.song)) || t > len - 5)) mixNext(mash() ? 500 : 3500);
       }
     }
     // Seconds until the next song comes in by itself
-    function left(d) { var len = d.p.getDuration() || 0, end = Math.max(0, len - 5); if (piece()) end = len ? Math.min(end, d.from + piece()) : d.from + piece(); return end - (d.p.getCurrentTime() || 0); }
+    function left(d) { var len = d.p.getDuration() || 0, end = Math.max(0, len - 5); if (piece()) end = len ? Math.min(end, d.from + piece(d.song)) : d.from + piece(d.song); return end - (d.p.getCurrentTime() || 0); }
     function clock() {
       var nx = other().song, L = decks[live];
       $("#next").textContent = !started ? "" : fade ? "Mixing in " + fade.d.song.t : paused ? "Paused" : nx && mash() ? "Mashup: " + L.song.t + " x " + nx.t + ", switching in " + fmt(Math.ceil(left(L))) : nx ? "Next: " + nx.t + " in " + fmt(Math.ceil(left(L))) : "";
@@ -441,7 +445,7 @@
         if (!d.song || d.scrub) return;
         var t = d.p.getCurrentTime() || 0, len = d.p.getDuration() || 0, r = $("input", d.el);
         $(".now", d.el).textContent = fmt(t); $(".len", d.el).textContent = fmt(len);
-        var on = d.i === live, span = piece() || Math.max(1, len - d.from);
+        var on = d.i === live, span = piece(d.song) || Math.max(1, len - d.from);
         d.el.style.setProperty("--arm", on ? 36 + 16 * Math.min(1, Math.max(0, (t - d.from) / span)) + "deg" : "5deg");
         r.value = len ? t / len * 1000 : 0; r.style.setProperty("--p", r.value / 10 + "%");
       });
