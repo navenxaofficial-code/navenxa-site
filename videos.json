@@ -1,5 +1,5 @@
 {
- "updated": "1 Jan 2027",
+ "updated": "2 Jan 2027",
  "channels": {
   "navenxa": {
    "name": "@navenxa",
@@ -13,7 +13,7 @@
      "thumbnail": "https://i4.ytimg.com/vi/wEUopvS8Zxc/hqdefault.jpg",
      "short": false,
      "likes": 6,
-     "views": 191
+     "views": 195
     },
     {
      "id": "T4DHeYngncM",
@@ -22,8 +22,8 @@
      "pubDate": "2026-12-27T12:30:29+00:00",
      "thumbnail": "https://i1.ytimg.com/vi/T4DHeYngncM/hqdefault.jpg",
      "short": false,
-     "likes": 17,
-     "views": 807
+     "likes": 20,
+     "views": 889
     },
     {
      "id": "EUVVcvCdJ6U",
@@ -33,7 +33,17 @@
      "thumbnail": "https://i2.ytimg.com/vi/EUVVcvCdJ6U/hqdefault.jpg",
      "short": false,
      "likes": 5,
-     "views": 66
+     "views": 67
+    },
+    {
+     "id": "Z_4mjGLou58",
+     "title": "పచ్చసొన పారేస్తున్నారా? ఆగండి! 🥚 #shorts",
+     "link": "https://www.youtube.com/shorts/Z_4mjGLou58",
+     "pubDate": "2027-01-02T00:30:39+00:00",
+     "thumbnail": "https://i3.ytimg.com/vi/Z_4mjGLou58/hqdefault.jpg",
+     "short": true,
+     "likes": 0,
+     "views": 27
     },
     {
      "id": "C97ARf6r-A4",
@@ -43,7 +53,7 @@
      "thumbnail": "https://i4.ytimg.com/vi/C97ARf6r-A4/hqdefault.jpg",
      "short": true,
      "likes": 3,
-     "views": 1518
+     "views": 1578
     },
     {
      "id": "IDK0p4s8ZgE",
@@ -53,11 +63,11 @@
      "thumbnail": "https://i2.ytimg.com/vi/IDK0p4s8ZgE/hqdefault.jpg",
      "short": true,
      "likes": 5,
-     "views": 1219
+     "views": 1242
     },
     {
      "id": "mpM1g2z6gGc",
-     "title": "రాత్రి 2 AM కి మీ Brain మెసేజ్ పంపితే? 🧠📱 #shorts #telugu #telugufacts #latestnews",
+     "title": "రాత్రి 2 AM కి మీ Brain మెసేజ్ పంపితే? 🧠📱 #shorts #telugu #telugufacts",
      "link": "https://www.youtube.com/shorts/mpM1g2z6gGc",
      "pubDate": "2026-12-28T13:00:34+00:00",
      "thumbnail": "https://i2.ytimg.com/vi/mpM1g2z6gGc/hqdefault.jpg",
@@ -73,7 +83,7 @@
      "thumbnail": "https://i2.ytimg.com/vi/5aHT5jvdztQ/hqdefault.jpg",
      "short": true,
      "likes": 23,
-     "views": 1232
+     "views": 1234
     },
     {
      "id": "gGO5HjltW5A",
@@ -82,18 +92,8 @@
      "pubDate": "2026-12-27T00:30:26+00:00",
      "thumbnail": "https://i4.ytimg.com/vi/gGO5HjltW5A/hqdefault.jpg",
      "short": true,
-     "likes": 6,
-     "views": 837
-    },
-    {
-     "id": "d4qCxCmLHxY",
-     "title": "రాగి చెంబు నీళ్ళు: సైన్స్ ఏమంటుంది? #shorts",
-     "link": "https://www.youtube.com/shorts/d4qCxCmLHxY",
-     "pubDate": "2026-12-26T00:30:28+00:00",
-     "thumbnail": "https://i1.ytimg.com/vi/d4qCxCmLHxY/hqdefault.jpg",
-     "short": true,
-     "likes": 6,
-     "views": 360
+     "likes": 7,
+     "views": 838
     }
    ]
   },
@@ -109,7 +109,7 @@
      "thumbnail": "https://i3.ytimg.com/vi/6bfJjLh4zn8/hqdefault.jpg",
      "short": false,
      "likes": 1,
-     "views": 11
+     "views": 12
     },
     {
      "id": "DHCfYdCXG4g",
@@ -129,7 +129,7 @@
      "thumbnail": "https://i4.ytimg.com/vi/o1FHwHZvrhg/hqdefault.jpg",
      "short": false,
      "likes": 0,
-     "views": 3
+     "views": 4
     },
     {
      "id": "aEZa4LUvuq0",
